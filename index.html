@@ -1,173 +1,1259 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jayant Singh Bisht</title>
-  <meta name="description" content="Associate Product Manager at Super Trading App (SuperInvesting), an AI research platform for 5,000+ Indian stocks." />
-  <meta property="og:title" content="Jayant Singh Bisht" />
-  <meta property="og:description" content="Associate Product Manager at Super Trading App (SuperInvesting), an AI research platform for 5,000+ Indian stocks." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://jayantsinghbisht.vercel.app/" />
-  <meta property="og:image" content="https://jayantsinghbisht.vercel.app/og.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="627" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://jayantsinghbisht.vercel.app/og.jpg" />
-  <meta name="theme-color" content="#0c0d0f" />
-  <script>try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="icon" href="/img/jayant.jpg" />
-  <script src="/site.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to Content</a>
-
-<div class="shell">
-  <header class="side" data-stagger>
-    <div>
-      <div class="who" data-reveal>
-        <img src="/img/jayant.jpg" width="52" height="52" alt="" />
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="/img/jayant.jpg" /><link
+    rel="canonical"
+    href="https://jayantsinghbisht.vercel.app/"
+  /><meta
+    property="og:title"
+    content="Jayant Singh Bisht · AI product and engineering"
+  /><meta
+    property="og:description"
+    content="Four case studies and three interactive demos."
+  /><meta
+    property="og:image"
+    content="https://jayantsinghbisht.vercel.app/og.jpg"
+  /><meta name="twitter:card" content="summary_large_image" /><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f6f4ed;
+      color: #182c2a;
+      font: 16px/1.55 system-ui;
+    }
+    main {
+      max-width: 1050px;
+      padding: clamp(18px, 4vw, 52px);
+      margin: auto;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0 0 0.8em;
+    }
+    h1,
+    h2 {
+      font: 500 clamp(31px, 5vw, 57px)/1.05 Georgia;
+      letter-spacing: -0.04em;
+    }
+    h3 {
+      font-size: 19px;
+    }
+    small,
+    label {
+      font-size: 13px;
+    }
+    header,
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid #bcc6be;
+      margin-bottom: 24px;
+    }
+    a {
+      color: #075950;
+      text-underline-offset: 4px;
+    }
+    button,
+    select,
+    input,
+    textarea {
+      color: inherit;
+      background: white;
+      padding: 10px 13px;
+      border: 1px solid #728783;
+      border-radius: 6px;
+      font: inherit;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button:hover,
+    button[aria-pressed="true"],
+    .primary {
+      background: #104b43;
+      color: white;
+    }
+    article {
+      margin: 22px 0;
+      padding: 20px;
+      background: white;
+      border: 1px solid #d4d8cf;
+      border-radius: 10px;
+    }
+    strong,
+    b {
+      color: #104d46;
+    }
+    summary {
+      cursor: pointer;
+      padding: 16px 0;
+      font-weight: 600;
+    }
+    details {
+      border-top: 1px solid #bfc9c1;
+    }
+    p {
+      max-width: 68ch;
+    }
+    textarea {
+      width: 100%;
+      font: 14px/1.55 monospace;
+    }
+    *:focus-visible {
+      outline: 3px solid #ae5416;
+      outline-offset: 3px;
+    }
+    output {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    .tag {
+      font: 600 12px/1.3 monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #755025;
+    }</style
+  ><style>
+    #paper {
+      background: white;
+      color: #152929;
+      margin-top: 22px;
+      padding: 5%;
+      font: 16px/1.45 Georgia;
+      overflow-wrap: anywhere;
+    }
+    #paper h3 {
+      border-bottom: 1px solid;
+      margin: 16px 0 5px;
+      font: 600 16px/1.6 system-ui;
+    }
+    #paper p {
+      margin: 8px 0;
+      max-width: none;
+    }
+    #paper ul {
+      padding-left: 19px;
+      margin: 6px 0 12px;
+    }
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    @media print {
+      body,
+      main,
+      #paper {
+        margin: 0;
+        padding: 0;
+        background: white;
+      }
+      #paper {
+        font-size: 10.5pt;
+        line-height: 1.3;
+      }
+      #paper h2 {
+        font-size: 22pt;
+      }
+      #paper h3 {
+        font-size: 12pt;
+      }
+      main > *:not(#paper) {
+        display: none !important;
+      }
+      a {
+        text-decoration: none;
+      }
+    }</style
+  ><style>
+    #lab output {
+      margin: 16px 0 0;
+      padding: 15px;
+      background: #eff3eb;
+      white-space: pre-wrap;
+      font: 14px/1.75 monospace;
+    }
+    #lab button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    #lab label {
+      display: inline-block;
+      max-width: 100%;
+      margin-bottom: 10px;
+    }
+    #lab label:has(textarea) {
+      width: 100%;
+    }
+    #lab input,
+    #lab select {
+      display: block;
+      margin-top: 6px;
+    }</style
+  ><title>Jayant Singh Bisht | AI product and engineering</title
+  ><meta
+    name="description"
+    content="Product work at SuperInvesting, contributions to Promptfoo and OpenSRE, and three interactive engineering demonstrations."
+  /><style>
+    body {
+      background: #f7f5ef;
+    }
+    h1 {
+      font-size: clamp(42px, 7vw, 80px);
+      max-width: 17ch;
+    }
+    header a,
+    footer a {
+      font-size: 14px;
+    }
+    .hero {
+      padding: 32px 0 42px;
+    }
+    .hero p {
+      font-size: clamp(17px, 2.2vw, 21px);
+      max-width: 55ch;
+    }
+    .cta {
+      background: #124b41;
+      color: white;
+      display: inline-block;
+      padding: 11px 17px;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .tag {
+      display: block;
+      margin-bottom: 13px;
+    }
+    details > summary {
+      font-size: clamp(19px, 2.8vw, 27px);
+      font-family: Georgia;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    details[open] > summary {
+      color: #116354;
+    }
+    details p {
+      max-width: 69ch;
+    }
+    section {
+      margin: 30px 0 48px;
+      scroll-margin-top: 12px;
+    }
+    .jump {
+      position: absolute;
+      top: -90px;
+    }
+    .jump:focus {
+      top: 6px;
+      background: white;
+    }
+    footer {
+      border-top: 1px solid;
+      padding-top: 18px;
+      font-size: 14px;
+    }
+    #paper {
+      display: none;
+    }
+    #resume[open] + #paper {
+      display: block;
+    }
+    #work h3 {
+      margin: 20px 0 7px;
+    }
+    .line {
+      border-top: 1px solid #94a59f;
+      padding: 18px 0;
+    }
+    .demo {
+      background: #e9ede5;
+      padding: clamp(11px, 3vw, 28px);
+      border-radius: 10px;
+    }
+    button {
+      min-height: 44px;
+    }
+    #theme {
+      margin-left: auto;
+    }
+    body.dark {
+      background: #102822;
+      color: #f2f4ed;
+    }
+    .dark :is(a, b, strong, .tag, details[open] > summary) {
+      color: #ffcf90;
+    }
+    .dark
+      :is(
+        article,
+        .demo,
+        button,
+        select,
+        textarea,
+        input,
+        #paper,
+        #lab output
+      ) {
+      background: #1a3832;
+      color: #fafbf7;
+    }
+    .dark button[aria-pressed="true"] {
+      background: #ffd391;
+      color: #142e29;
+    }
+    .dark .jump:focus {
+      background: #123;
+    }
+    @media print {
+      #paper,
+      .dark #paper {
+        display: block !important;
+        background: white;
+        color: black;
+      }
+      body.dark,
+      .dark #paper :is(a, b) {
+        background: white;
+        color: black;
+      }
+      .jump {
+        display: none;
+      }
+    }</style
+  ><style>
+    nav {
+      max-width: 100%;
+    }
+    label,
+    select {
+      min-width: 0;
+    }
+    h1 {
+      font-size: clamp(39px, 5.8vw, 72px);
+      max-width: 19ch;
+    }
+    #work summary {
+      padding-block: 23px;
+    }
+    .hero {
+      padding: 18px 0 10px;
+    }
+    .hero p {
+      max-width: 52ch;
+    }
+    .hero nav {
+      gap: 16px;
+    }
+    .hero a {
+      font-size: 15px;
+    }
+    #paper h2 {
+      font-size: 36px;
+    }
+    #theme {
+      min-width: 70px;
+    }
+    body {
+      overflow-wrap: anywhere;
+    }
+    .dark .cta {
+      color: white;
+    }
+    details[open] p {
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .dark .demo {
+      border: 1px solid #87aea6;
+    }
+    @media (max-width: 550px) {
+      header nav {
+        width: 100%;
+        font-size: 14px;
+      }
+      .hero {
+        padding-top: 5px;
+      }
+      .hero nav {
+        gap: 12px;
+      }
+      #lab button {
+        padding: 9px;
+        font-size: 14px;
+      }
+      .demo article {
+        padding: 13px;
+      }
+      #theme {
+        min-width: 0;
+      }
+      .hero .tag {
+        font-size: 11px;
+      }
+      #lab nav {
+        gap: 6px;
+      }
+    }
+    @media print {
+      #paper h2 {
+        font-size: 22pt;
+      }
+    }
+  </style>
+  <body>
+    <a href="#work" class="jump">Skip to work</a>
+    <main>
+      <header>
+        <b style="display: flex; align-items: center; gap: 12px"
+          ><img
+            alt=""
+            width="48"
+            height="48"
+            style="border-radius: 50%; object-fit: cover"
+            src="/img/jayant.jpg"
+          />Jayant Singh Bisht</b
+        >
+        <nav>
+          <a href="#work">Work</a><a href="#demos">Demos</a
+          ><a href="#resume">Résumé</a
+          ><button id="theme" aria-label="Dark theme" aria-pressed="false">
+            Dark
+          </button>
+        </nav>
+      </header>
+      <div class="hero">
+        <span class="tag">Associate Product Manager · SuperInvesting</span>
+        <h1>I build and evaluate AI tools for investors.</h1>
+        <p>
+          I started by tracing errors between research agents. At SuperInvesting
+          I now work on what each answer costs and how customers get help when
+          something goes wrong.
+        </p>
+        <nav style="justify-content: flex-start">
+          <a href="#resume" class="cta">View résumé</a>
+          <a href="/Jayant_Singh_Bisht_Resume.pdf" download>Download PDF</a>
+          <a href="mailto:iamjayant246@gmail.com">Email Jayant</a> ·
+          <a href="https://github.com/KindaJayant">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/jayantsinghbisht/">LinkedIn</a>
+        </nav>
       </div>
-      <h1 data-reveal>Jayant Singh Bisht</h1>
-      <p class="role" data-reveal>Associate Product Manager at Super Trading App (SuperInvesting)</p>
-      <nav aria-label="Sections">
-        <ul class="toc" data-reveal>
-          <li><a href="#about">About</a></li>
-          <li><a href="#work">Case Studies</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-        </ul>
-      </nav>
-    </div>
-    <ul class="socials" aria-label="Elsewhere" data-reveal>
-      <li><a href="https://github.com/KindaJayant" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
-      <li><a href="https://www.linkedin.com/in/jayantsinghbisht/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg></a></li>
-      <li><a href="https://x.com/kindajayant" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg></a></li>
-      <li><a href="mailto:iamjayant246@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></li>
-      <li><button class="theme-toggle" type="button" aria-label="Switch theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></li>
-    </ul>
-  </header>
-
-  <main id="main" class="content">
-    <section id="about" class="block about" aria-label="About" data-stagger>
-      <h2 class="block-title">About</h2>
-      <p data-reveal>I lead product for <a href="https://superinvesting.ai" target="_blank" rel="noopener" translate="no">SuperInvesting</a>, an AI research platform covering 5,000+ Indian stocks. I work with a team of 8 across engineering, design, QA and analytics, and own the weekly business review, AI cost, and the support experience.</p>
-      <p data-reveal>I came to product from the engineering side of the same platform. As an AI engineer I evaluated agents, fixed prompts and co-authored a <a href="https://arxiv.org/abs/2603.08704" target="_blank" rel="noopener">benchmark paper</a> comparing SuperInvesting with GPT, Gemini, Claude and Perplexity. It means I know how the AI behaves with real users, not just in demos.</p>
-      <div class="stats" data-reveal>
-        <div class="stat"><strong class="num">−90%</strong><span>AI cost per question <span class="was">$48 → $5 per 1K</span></span></div>
-        <div class="stat"><strong class="num">90K</strong><span>AI questions a month <span class="was">from 29K</span></span></div>
-        <div class="stat"><strong class="num">12.8K</strong><span>paid users <span class="was">from 5.4K, with the ET partnership</span></span></div>
-        <div class="stat"><strong class="num">~$0</strong><span>per scoring run <span class="was">from about $1,000</span></span></div>
-      </div>
-    </section>
-
-    <section id="work" class="block" aria-label="Case studies">
-      <h2 class="block-title">Case Studies</h2>
-      <ul class="cards" data-stagger>
-        <li class="card" data-reveal>
-          <div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><line class="line" x1="24" y1="86" x2="136" y2="86"/><rect class="mute" x="40" y="30" width="32" height="56" rx="4"/><text class="big" x="56" y="22" text-anchor="middle" font-size="15">$48</text><rect class="acc" x="88" y="76" width="32" height="10" rx="3"/><text class="acc-t" x="104" y="68" text-anchor="middle" font-size="15">$5</text></svg></div>
-          <div>
-            <h3><a href="/case-studies/ai-cost.html">Cutting AI cost per question by 90% <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>We were spending ~$300 a day on AI, and every chat question fanned out to up to 7 LLM agents. I made the case to replace them with one model calling tools, then ran the testing.</p>
-            <ul class="chips"><li>AI cost</li><li>Architecture</li><li>Launch testing</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="16" y="16" width="92" height="30" rx="15"/><rect class="mute" x="30" y="28" width="52" height="6" rx="3"/><rect class="acc" x="52" y="54" width="92" height="30" rx="15"/><circle class="dot" cx="86" cy="69" r="3"/><circle class="dot" cx="98" cy="69" r="3"/><circle class="dot" cx="110" cy="69" r="3"/></svg></div>
-          <div>
-            <h3><a href="/case-studies/help-support.html">Rebuilding customer support from a dead-end form <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>Users could only “report a problem” and agents closed tickets without a reply. I redesigned it into a help centre with English and Hindi video guides, screenshot uploads, two-way ticket threads and AI ticket analysis.</p>
-            <ul class="chips"><li>Support UX</li><li>Self-serve</li><li>Ops tooling</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="14" y="12" width="132" height="22" rx="5"/><text x="136" y="27" text-anchor="end" font-size="11">10</text><rect class="mute" x="22" y="20" width="56" height="6" rx="3"/><rect class="tile" x="14" y="39" width="132" height="22" rx="5"/><text x="136" y="54" text-anchor="end" font-size="11">5</text><rect class="mute" x="22" y="47" width="44" height="6" rx="3"/><rect class="acc" x="14" y="66" width="132" height="22" rx="5"/><text class="on-acc" x="136" y="81" text-anchor="end" font-size="12">✓</text><rect class="dot" x="22" y="74" width="66" height="6" rx="3"/></svg></div>
-          <div>
-            <h3><a href="/case-studies/stock-scoring.html">SCOPE: rescoring 8,000 stocks for almost nothing <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>A full rescoring cost about $1,000. I designed an internal tool that runs the scoring pipeline locally on teammates’ devices with existing AI plans: red flags, sector rubrics and five investor personas, for near zero.</p>
-            <ul class="chips"><li>System design</li><li>AI cost</li><li>Internal tools</li></ul>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section id="experience" class="block" aria-label="Experience">
-      <h2 class="block-title">Experience</h2>
-      <ul class="cards" data-stagger>
-        <li class="card" data-reveal>
-          <div class="aside num">Jun 2026 — Now</div>
-          <div>
-            <h3>Associate Product Manager · Super Trading App (SuperInvesting)</h3>
-            <ul class="points">
-              <li>Cut AI cost per 1,000 questions by 90% ($48 to $5) while monthly AI questions tripled.</li>
-              <li>Lead a cross-functional team of 8, reporting to the founder and growth lead. Built cohort usage analytics for the Economic Times partnership.</li>
-              <li>Redesigned customer support end to end: help centre, screenshot uploads, two-way ticket threads and AI ticket analysis.</li>
-              <li>Designed SCOPE, an internal AI stock-scoring tool, cutting the cost of a scoring run from about $1,000 to near zero.</li>
-            </ul>
-            <ul class="chips"><li>Product roadmap</li><li>Product analytics</li><li>SQL</li><li>A/B testing</li><li>AI cost</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="aside num">Jan — Jun 2026</div>
-          <div>
-            <h3>AI Engineer Intern · The Future University</h3>
-            <ul class="points">
-              <li>Raised agent eval pass rates from 21–57% to 75–100% across a 7-agent platform.</li>
-              <li>Built a 350+ test Promptfoo eval suite and LLM cost tracking in PostHog.</li>
-              <li>Built a pipeline for 100+ fully AI-generated investing shorts.</li>
-              <li>Fixes merged into <a class="inline-link" href="https://github.com/promptfoo/promptfoo/pull/8330" target="_blank" rel="noopener" translate="no">Promptfoo</a> and <a class="inline-link" href="https://github.com/Tracer-Cloud/opensre/pull/297" target="_blank" rel="noopener" translate="no">OpenSRE</a>.</li>
-            </ul>
-            <ul class="chips"><li>LLM evaluation</li><li>Promptfoo</li><li>PostHog</li><li>n8n</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="aside num">2022 — 2026</div>
-          <div>
-            <h3>BE, Computer Science &amp; Business Systems · Thapar Institute</h3>
-            <p>Headed URJA 2025, Thapar’s inter-college sports fest: a 200+ person team and participation up 40% year on year. Executive committee for Saturnalia 2024.</p>
-          </div>
-        </li>
-      </ul>
-      <a class="more" href="/Jayant_Singh_Bisht_Resume.pdf" target="_blank" rel="noopener">View Full Résumé <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section id="projects" class="block" aria-label="Projects">
-      <h2 class="block-title">Projects</h2>
-      <ul class="cards" data-stagger>
-        <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/researchagent.webp" width="1440" height="900" alt="ResearchAgent: an investment brief generated for an Indian stock" decoding="async" /></div>
-          <div>
-            <h3><a href="https://analyst-project-ten.vercel.app/" target="_blank" rel="noopener">ResearchAgent <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>A 6-section investment brief on any of 5,000+ Indian stocks in under 60 seconds, from free data sources.</p>
-            <ul class="chips"><li>Next.js</li><li>Gemini</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/promptops.webp" width="1440" height="900" alt="PromptOps: prompt versions, eval results and release gates" decoding="async" /></div>
-          <div>
-            <h3><a href="https://prompt-ops-tool.vercel.app/" target="_blank" rel="noopener">PromptOps <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>Version, test and safely release AI prompts, with diffs, eval suites and release gates.</p>
-            <ul class="chips"><li>React</li><li>FastAPI</li><li>PostgreSQL</li></ul>
-          </div>
-        </li>
-        <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/onboarding.webp" width="1440" height="900" alt="Codebase Onboarding Agent: a GitHub repo mapped and explained" decoding="async" /></div>
-          <div>
-            <h3><a href="https://github.com/KindaJayant/codebase-onboarding-agent" target="_blank" rel="noopener">Codebase Onboarding Agent <span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>Maps and explains any GitHub repo for new engineers, locally, so no code leaves the machine.</p>
-            <ul class="chips"><li>LangGraph</li><li>Tree-sitter</li><li>ChromaDB</li></ul>
-          </div>
-        </li>
-      </ul>
-      <a class="more" href="https://github.com/KindaJayant" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">→</span></a>
-    </section>
-
-    <p class="foot">Chandigarh, India · © 2026</p>
-  </main>
-</div>
-</body>
+      <section id="work">
+        <span class="tag">01 / Selected work</span>
+        <details id="ai-cost">
+          <summary>
+            <small class="tag">01 · AI economics</small>What changed when we
+            stopped asking seven agents to write one answer?
+          </summary>
+          <p>
+            <b
+              >I owned the cost investigation, proposed a simpler architecture
+              and ran launch testing. Vaibhav Kumar Singh implemented the new
+              chat system.</b
+            >
+          </p>
+          <h3>The expensive part of a question</h3>
+          <p>
+            A user comparing companies could trigger several specialists. Each
+            specialist wrote a response. An orchestrator then read those answers
+            and wrote another one. The flow gave us a useful division of labour,
+            but we were paying for intermediate prose that nobody outside the
+            system read.
+          </p>
+          <h3>The first change was smaller than the rebuild</h3>
+          <p>
+            In September we replaced one specialist with a code-based screener.
+            That made the distinction tangible. If the task is to filter
+            companies by a numeric rule, the writer needs the matching records.
+            A second model writing a paragraph about the list adds another
+            opportunity to change a number.
+          </p>
+          <h3>Why a single writer</h3>
+          <p>
+            A cheaper model could lower the price of every call while leaving
+            the duplication in place. I argued for one model to decide which
+            tools it needed and write the answer from the returned evidence. It
+            could still make several inference calls. The design removed
+            specialist write-ups, not every intermediate step.
+          </p>
+          <h3>The rollout exposed a trade-off</h3>
+          <p>
+            The team enabled the new route on 9 October. A follow-up change on
+            16 October addressed cases where the new chat stopped investigating
+            too early. A sources panel followed on 21 October. My launch work
+            covered staging and local checks. The most important question was
+            whether the model chose the correct tool and carried its evidence
+            through to the final answer. I do not have a matched historical
+            quality scorecard to publish.
+          </p>
+          <h3>What the numbers can establish</h3>
+          <p>
+            The growth came first. Recorded user messages rose from about 29,000
+            in June to 90,000 in September. Provider spend fell after the
+            October change, when traffic also declined. Model choice, caching
+            and access rules changed too. The workspace contained other
+            products. Reporting a precise chat saving from its total would give
+            the architecture credit for changes outside its scope.
+          </p>
+          <h3>How I would measure the next release</h3>
+          <p>
+            I would log a request ID from the customer question through each
+            inference and tool call. I would replay the same mix of screenings,
+            filings and comparisons through both systems, including questions
+            neither should answer. My decision metric would be cost per correct,
+            supported answer, with missing citations, early exits and tail
+            latency reported separately.
+          </p>
+          <p><a href="#work">All studies ↑</a></p>
+        </details>
+        <details id="help-support">
+          <summary>
+            <small class="tag">02 · Customer operations</small>A ticket could
+            close before the customer saw an answer
+          </summary>
+          <p>
+            <b
+              >I designed the customer journey and the support queue for
+              SuperInvesting. Engineering implemented the ticket service and
+              interfaces.</b
+            >
+          </p>
+          <h3>Where the conversation broke</h3>
+          <p>
+            A customer could describe a portfolio mismatch in a form. An agent
+            could enter a resolution. In the legacy workflow I worked with, that
+            action closed the issue. The customer had no thread in which to see
+            the reasoning or point out that the mismatch remained.
+          </p>
+          <h3>A reply needed to change the queue</h3>
+          <p>
+            The first requirement was a visible conversation. A screenshot could
+            show an incorrect quantity. An agent could ask which import produced
+            it. If the customer replied after closure, the same ticket needed to
+            return to active work with its previous messages intact. Otherwise
+            we would have built a chat interface on top of the same broken
+            process.
+          </p>
+          <h3>Two sides of the workflow</h3>
+          <p>
+            In late September the team introduced ticket threads, attachments
+            and a queue for staff. I wanted the queue to answer one operational
+            question. Who owes the next reply? A ticket awaiting a customer and
+            a new complaint can both be active while requiring different
+            actions.
+          </p>
+          <h3>Help came later</h3>
+          <p>
+            In October we added topic-based help with English and Hindi video
+            guides. Escalating from a topic carries its category into the
+            request. The admin tools also gained analysis and on-demand draft
+            suggestions. A draft still needs a person to decide whether it
+            answers the problem.
+          </p>
+          <h3>The evidence I trust</h3>
+          <p>
+            The event history distinguishes customer replies that reopen a
+            thread from staff actions. Customers initiated most recorded
+            reopenings. That tells me the return path was used. It says nothing
+            about whether the original answer was good. The old system could not
+            record the same behaviour, so the two reopen rates would be
+            incomparable.
+          </p>
+          <h3>The next test</h3>
+          <p>
+            I would pair first human response time with the share of problems
+            that recur within seven days. For a portfolio help page, I would
+            check whether the customer completed the import afterward. Someone
+            who left without creating a ticket may have given up.
+          </p>
+          <p><a href="#work">All studies ↑</a></p>
+        </details>
+        <details id="stock-scoring">
+          <summary>
+            <small class="tag">03 · System design</small>When is a stock score
+            too old to reuse?
+          </summary>
+          <p>
+            <b
+              >I defined requirements for SCOPE, an internal stock-scoring
+              workflow. This is a design study. Full-run economics and
+              predictive accuracy remain unverified.</b
+            >
+          </p>
+          <h3>A conflict in the brief</h3>
+          <p>
+            Full rescoring required repeated model calls. Reusing a score
+            reduced the work, but the date of the last financial statement was a
+            poor test of freshness. Imagine a company whose auditor resigns a
+            week after it reports results. Its financial statements are
+            identical. Its risk profile has changed.
+          </p>
+          <h3>What the system should remember</h3>
+          <p>
+            I proposed screening for red flags, applying sector-specific
+            criteria and evaluating companies through five investor
+            perspectives. A bank and a manufacturer should not receive identical
+            treatment for the same leverage ratio. The design separates model
+            judgements from the code that applies weights and caps.
+          </p>
+          <h3>Where repeatability ends</h3>
+          <p>
+            The first-layer specification rates companies independently across
+            ten criteria. A missing input should pull a judgement toward the
+            middle. Separate code applies caps, with sector exceptions. That
+            split matters when a bank and an industrial company have similar
+            leverage. Give the arithmetic the same ratings and it should
+            calculate the same composite. Ask a model to read the evidence again
+            and those ratings may differ. A useful audit therefore needs the
+            evidence date, rules, model, intermediate judgements and final
+            calculation.
+          </p>
+          <h3>Distributed work has a cost</h3>
+          <p>
+            The idea was to coordinate work from team devices using existing
+            subscriptions. Running a command locally says nothing about where
+            inference occurs. I would track completed companies, retries, time
+            spent by operators and allocated subscription costs alongside
+            incremental API charges.
+          </p>
+          <h3>What I would change</h3>
+          <p>
+            I would invalidate a reused score on a material disclosure, rule
+            change or model change. I would also send a random slice of
+            low-ranked companies for deeper review. Checking only the winners
+            makes false negatives hard to discover.
+          </p>
+          <h3>What would convince me</h3>
+          <p>
+            Start with a fixed historical cutoff, admit only evidence available
+            by that date, freeze the ranking and compare subsequent fundamentals
+            against a simple sector baseline. Include companies that later
+            disappeared. Historical language-model knowledge still creates
+            leakage risk, even with a document cutoff. This is a proposed
+            validation method.
+          </p>
+          <p><a href="#work">All studies ↑</a></p>
+        </details>
+        <details id="evaluation">
+          <summary>
+            <small class="tag">04 · AI evaluation</small>What counts as a
+            correct financial answer?
+          </summary>
+          <p>
+            <b
+              >I co-authored the AFIB preprint and ran benchmark evaluations.
+              During my internship I built a Promptfoo suite that grew to more
+              than 350 tests across seven agents. I checked financial values
+              against the input, required parseable output and tested
+              constraints such as avoiding unsupported price predictions.</b
+            >
+          </p>
+          <h3>The missing denominator</h3>
+          <p>
+            My internship report recorded a rise in average pass rate from
+            roughly 30% to 80% as the suite evolved. Those runs used changing
+            test coverage, so I would need the same held-out cases to claim a
+            precise improvement. An answer can quote a correct revenue number
+            and still answer the wrong question. It might refer to another
+            company with a similar name, a previous quarter or a standalone
+            statement when the user wanted consolidated results.
+          </p>
+          <h3>A failure I can reproduce</h3>
+          <p>
+            During a later check of my personal research demo, a query for
+            Reliance Industries returned a Reliance Power reference. A provider
+            fallback still produced a six-section answer. The shape of the
+            report looked complete even with the wrong company in the evidence.
+            This example comes from my demo, not the published benchmark.
+          </p>
+          <h3>How I would gate that case</h3>
+          <p>
+            Resolve the company first. Reject evidence for a different
+            identifier. Require the fiscal period, units and source for each
+            reported value. If a required fact remains unavailable, identify the
+            gap and suppress the conclusion. A second language model should not
+            be the sole check for an exact identifier.
+          </p>
+          <h3>What we measured in AFIB</h3>
+          <p>
+            The March 2026 preprint compared five systems across more than 95
+            questions. SuperInvesting scored 8.96 out of 10 on factual accuracy
+            within that benchmark. I worked on the product being evaluated. The
+            score depends on the chosen questions, systems and rubric. It is not
+            independent certification or a percentage of error-free answers.
+          </p>
+          <h3>Why the two exercises differ</h3>
+          <p>
+            An aggregate benchmark helps compare systems. A release test should
+            also catch a small number of unacceptable errors. I would block a
+            release that mixed up issuers even if other improvements raised its
+            average score.
+          </p>
+          <a href="https://arxiv.org/abs/2603.08704">Read the preprint</a>
+          <p><a href="#work">All studies ↑</a></p>
+        </details>
+      </section>
+      <section class="demo" id="demos">
+        <span class="tag">02 / Working demonstrations</span>
+        <section id="lab">
+          <noscript
+            >Enable JavaScript to run the synthetic demos. All case studies and
+            the résumé PDF are available without it.</noscript
+          >
+          <header>
+            <b>Field tests / 01–03</b
+            ><small>Synthetic fixtures · In memory only</small>
+          </header>
+          <nav>
+            <button data-lab="0" aria-pressed="true">Import</button
+            ><button data-lab="1" aria-pressed="false">Release gate</button
+            ><button data-lab="2" aria-pressed="false">Fact check</button>
+          </nav>
+          <article>
+            <h3>Reconcile a customer file</h3>
+            <p>
+              Two systems disagree about column order. Map the aliases, catch
+              bad values and stage the batch twice to check replay. Use
+              fictional data only.
+            </p>
+            <label
+              >Three columns · unquoted CSV · up to 500 lines<textarea
+                id="input"
+                rows="6"
+                maxlength="50000"
+              ></textarea>
+            </label>
+            <nav>
+              <button id="bad">Broken batch</button
+              ><button id="fix">Corrected batch</button
+              ><button class="primary" id="stage">Stage</button
+              ><button id="undo">Undo</button>
+            </nav>
+            <output aria-live="polite" id="batch"></output>
+          </article>
+          <article hidden>
+            <h3>Can this prompt ship?</h3>
+            <p>
+              The baseline passed 10/10. A critical issuer error can hide behind
+              a 90% score. Only the selected run counts. No production action is
+              possible.
+            </p>
+            <label
+              >Candidate run
+              <select id="run">
+                <option>Wrong issuer</option>
+                <option>Minor regression</option>
+                <option>Different test suite</option>
+                <option>Missing case</option>
+                <option>Corrected run</option>
+              </select></label
+            ><output aria-live="polite" id="verdict"></output>
+          </article>
+          <article hidden>
+            <h3>Does this source support the answer?</h3>
+            <p>
+              Fictional claim · ALPHA earned revenue of ₹120 crore in Q2. The
+              source must agree on the entity, period, metric, unit and value.
+            </p>
+            <label
+              >Source
+              <select id="issuer">
+                <option>ALPHA POWER</option>
+                <option>ALPHA</option>
+              </select></label
+            >
+            <label
+              >Period
+              <select id="period">
+                <option>Q2</option>
+                <option>Q1</option>
+              </select></label
+            >
+            <label
+              >₹ crore
+              <input
+                id="number"
+                type="number"
+                value="120"
+                style="width: 100px" /></label
+            ><output aria-live="polite" id="fact"></output>
+          </article>
+          <small id="tests"></small>
+        </section>
+      </section>
+      <section>
+        <span class="tag">03 / Work in public</span>
+        <p class="line">
+          <a href="https://github.com/promptfoo/promptfoo/pull/8330"
+            >Promptfoo ↗</a
+          >
+          · Exposed grading-provider metadata so an evaluator can trace a result
+          back to its provider.
+        </p>
+        <p class="line">
+          <a href="https://github.com/Tracer-Cloud/opensre/pull/362"
+            >OpenSRE ↗</a
+          >
+          · Added a Notion integration and connection verification to
+          onboarding.
+        </p>
+        <p class="line">
+          <a href="https://arxiv.org/abs/2603.08704">AFIB ↗</a> · Co-authored a
+          preprint comparing five systems on more than 95 equity research
+          questions.
+        </p>
+      </section>
+      <details id="resume">
+        <summary>Experience &amp; résumé</summary>
+        <nav>
+          <label
+            >Résumé
+            <select id="role">
+              <option value="0">Forward deployed engineering</option>
+              <option value="1">AI product management</option>
+              <option value="2">Applied AI engineering</option>
+            </select></label
+          ><a id="download" download href="Jayant_Bisht_FDE.pdf"
+            >Download selected PDF</a
+          ><button id="print">Print / PDF</button>
+        </nav>
+      </details>
+      <section id="paper"></section>
+      <footer class="row">
+        <span>© 2027 Jayant Singh Bisht · Chandigarh</span
+        ><a href="mailto:iamjayant246@gmail.com">iamjayant246@gmail.com</a>
+      </footer>
+    </main>
+    <script>
+      const variants = [
+          [
+            "Forward deployed engineering",
+            "I work with customers, product teams and engineers to diagnose unreliable AI workflows. My background spans financial AI evaluation, SQL analysis and support tooling.",
+            [
+              "Investigated model-call fan-out in equity research chat. Proposed a single writer with data tools and ran launch checks with the engineer who built the replacement.",
+              "Designed threaded support and screenshot capture. Specified how a reply on a resolved issue should return it to the active queue with context preserved.",
+              "Used SQL to distinguish user messages, active chat accounts and conversations when analysing provider spend. Identified a timing mismatch between growth and the architecture change.",
+              "Defined sector-aware scoring requirements for SCOPE, including red-flag screening and separate model judgements and weighted calculations.",
+            ],
+            [
+              "Built 350+ Promptfoo cases across seven agents, checking numerical accuracy and output structure. Investigated prompt errors and broken handoffs, and instrumented cost, tokens and latency.",
+              "Ran comparative financial AI evaluations and co-authored the AFIB preprint.",
+            ],
+            "Python, SQL, TypeScript, Git, Promptfoo, API integrations, FastAPI, React, ClickHouse, LLM evaluation",
+          ],
+          [
+            "AI product management",
+            "Associate Product Manager with an AI engineering background. I own product decisions about research chat costs, customer support and internal scoring tools.",
+            [
+              "Made the case for moving from multiple specialist write-ups to one tool-using writer. Led launch testing and separated adoption trends from cost attribution.",
+              "Designed customer-visible replies, ticket reopening, screenshots and a support queue that distinguishes who owes the next response. Added topic-based English and Hindi help flows.",
+              "Ran weekly product reviews and built cohort analysis for the Economic Times partnership. Distinguished reach from messages per active chat account.",
+              "Defined requirements for SCOPE, an internal scoring workflow incorporating sector criteria, red flags and five investor perspectives.",
+            ],
+            [
+              "Built a 350+ case Promptfoo suite for seven financial research agents and investigated failures in prompts and handoffs.",
+              "Ran the AFIB benchmark comparing five AI systems across more than 95 research questions.",
+            ],
+            "Product discovery, PRDs, prioritisation, user journeys, SQL, ClickHouse, cohort analysis, launch testing, AI evaluation",
+          ],
+          [
+            "Applied AI engineering",
+            "I investigate failures in AI research systems and translate them into evaluation cases, data checks and product changes.",
+            [
+              "Analysed the cost of repeated model calls and proposed a tool-based research workflow. Ran staging and local tests before release.",
+              "Investigated message and provider usage trends across the architecture transition. Flagged mixed-workload attribution and changes in model pricing as separate factors to verify.",
+              "Defined requirements for financial scoring across sectors, including deterministic aggregation of model judgements and red-flag checks.",
+            ],
+            [
+              "Built 350+ Promptfoo cases, iterated on agent prompts and fixed handoff errors in a seven-agent workflow. Added token, cost and latency tracking during the internship.",
+              "Ran benchmark comparisons of five financial AI systems and co-authored the AFIB preprint.",
+            ],
+            "Python, TypeScript, SQL, Promptfoo, model evaluation, tool use, LangGraph, FastAPI, PostHog (historical)",
+          ],
+        ],
+        by = (id) => document.getElementById(id);
+      function renderCV() {
+        by("download").href = [
+          "Jayant_Bisht_FDE.pdf",
+          "Jayant_Singh_Bisht_Resume.pdf",
+          "Jayant_Bisht_Applied_AI.pdf",
+        ][+by("role").value];
+        const [role, bio, pm, eng, tools] = variants[+by("role").value];
+        by("paper").innerHTML =
+          "<h2>Jayant Singh Bisht</h2><b>" +
+          role +
+          '</b> · Chandigarh, India · <a href="mailto:iamjayant246@gmail.com">iamjayant246@gmail.com</a> · <a href="https://github.com/KindaJayant">GitHub</a> · <a href="https://www.linkedin.com/in/jayantsinghbisht/">LinkedIn</a><p>' +
+          bio +
+          "</p><h3>Experience</h3><b>Associate Product Manager · Super Trading App (SuperInvesting)</b> · Jun 2026 – present<ul><li>" +
+          pm.join("</li><li>") +
+          "</li></ul><b>AI Engineer Intern · The Future University</b> · Jan – Jun 2026<ul><li>" +
+          eng.join("</li><li>") +
+          '</li></ul><h3>Contributions and research</h3><p><a href="https://github.com/promptfoo/promptfoo/pull/8330">Promptfoo #8330</a> · Exposed grading-provider metadata for tracing. <a href="https://github.com/Tracer-Cloud/opensre/pull/362">OpenSRE #362</a> · Added Notion integration and onboarding verification.</p><p><a href="https://arxiv.org/abs/2603.08704">AFIB</a> · Co-author, financial AI benchmark across five systems. arXiv preprint, March 2026.</p><h3>Education and skills</h3>BE, Computer Science and Business Systems · Thapar Institute of Engineering &amp; Technology · 2022–26<p>' +
+          tools +
+          "</p>";
+      }
+      by("role").onchange = renderCV;
+      renderCV();
+      by("print").onclick = () => window.print();
+      function reconcile(input) {
+        const errors = [],
+          good = [],
+          seen = new Map(),
+          rows = input.trim().split(/\r?\n/);
+        if (rows.length > 501) return { errors: ["Maximum 500 records"], good };
+        const names = rows
+          .shift()
+          .split(",")
+          .map((s) => s.trim().toLowerCase());
+        const alias = [
+          ["id", "reference", "ref"],
+          ["account", "customer", "client"],
+          ["amount", "inr", "amount_inr"],
+        ];
+        const map = alias.map((a) =>
+          names.reduce(
+            (out, n, i) => (a.includes(n) ? out.concat(i) : out),
+            [],
+          ),
+        );
+        if (map.some((m) => m.length !== 1) || names.length !== 3)
+          return {
+            good,
+            errors: [
+              "Use three unique columns for ID, account and INR amount.",
+            ],
+          };
+        if (!rows.length) errors.push("Include at least one record.");
+        for (const [i, line] of rows.entries()) {
+          const cols = line.split(",").map((s) => s.trim()),
+            at = "Row " + (i + 2) + " • ";
+          if (cols.length !== 3 || line.includes('"')) {
+            errors.push(at + "Expected three simple unquoted fields");
+            continue;
+          }
+          let [id, account, amount] = map.map(([n]) => cols[n]);
+          if (
+            ![id, account].every((v) =>
+              /^[A-Za-z0-9][A-Za-z0-9_-]{0,39}$/.test(v),
+            )
+          ) {
+            errors.push(at + "Invalid reference or account");
+            continue;
+          }
+          if (!/^\d{1,9}(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) {
+            errors.push(
+              at + "Expected a positive INR amount, up to two decimals",
+            );
+            continue;
+          }
+          let [whole, dec = ""] = amount.split("."),
+            paise = Number(whole) * 100 + Number(dec.padEnd(2, "0"));
+          let record = { id, account, paise };
+          let prior = seen.get(id);
+          if (prior) {
+            errors.push(
+              at +
+                (prior.account === account && prior.paise === paise
+                  ? "Duplicate"
+                  : "Conflicting") +
+                " reference " +
+                id,
+            );
+            continue;
+          }
+          seen.set(id, record);
+          good.push(record);
+        }
+        return { errors, good };
+      }
+      function stage(batch, ledger) {
+        if (batch.errors.length || !batch.good.length)
+          throw Error("Fix the batch before staging");
+        const next = new Map(ledger);
+        for (let row of batch.good) {
+          let prev = next.get(row.id);
+          if (
+            prev &&
+            (prev.account !== row.account || prev.paise !== row.paise)
+          )
+            throw Error(
+              "Conflict with prior batch at " + row.id + ". Nothing staged.",
+            );
+          next.set(row.id, row);
+        }
+        return next;
+      }
+      function gate(base, candidate, floor = 0.9) {
+        if (!base.length || base.length !== candidate.length)
+          return "BLOCK · incomplete suite";
+        if (
+          base.some(
+            (row, i) =>
+              row.id !== candidate[i].id ||
+              row.suite !== candidate[i].suite ||
+              row.critical !== candidate[i].critical,
+          ) ||
+          new Set(base.map((x) => x.id)).size !== base.length ||
+          [...base, ...candidate].some(
+            (x) =>
+              !x.id ||
+              !x.suite ||
+              typeof x.pass !== "boolean" ||
+              typeof x.critical !== "boolean",
+          )
+        )
+          return "BLOCK · incompatible evidence";
+        if (candidate.some((x) => x.critical && !x.pass))
+          return "BLOCK · critical failure";
+        const score = (a) => a.filter((x) => x.pass).length / a.length;
+        if (score(candidate) < floor) return "BLOCK · below quality floor";
+        if (score(candidate) < score(base)) return "BLOCK · regression";
+        return "PASS · eligible for review";
+      }
+      function verify(expected, evidence) {
+        if (!expected.issuer || expected.issuer !== evidence.issuer)
+          return "Reject · different issuer";
+        if (
+          expected.period !== evidence.period ||
+          expected.unit !== evidence.unit ||
+          expected.metric !== evidence.metric
+        )
+          return "Abstain · incompatible period, metric or unit";
+        if (
+          !evidence.source ||
+          !Number.isFinite(evidence.value) ||
+          !Number.isFinite(expected.value)
+        )
+          return "Abstain · missing evidence";
+        return expected.value === evidence.value
+          ? "Supported by fixture"
+          : "Contradiction · check value";
+      }
+      function test() {
+        let passed = 0;
+        const ok = (x) => {
+          if (!x) throw Error("Test " + (passed + 1));
+          passed++;
+        };
+        const read = (s) => reconcile("ref,client,inr\n" + s),
+          a = read("p,x,0.29"),
+          b = stage(a, new Map());
+        ok(b.get("p").paise === 29);
+        ok(stage(a, b).size === 1);
+        for (let x of [
+          "p,x,0",
+          "p,x,-1",
+          "p,x,1.001",
+          "p,x,NaN",
+          "p,x,1e3",
+          ",x,4",
+          "p,=a,4",
+          "p,x,1\np,x,1",
+          "p,x,1\np,x,2",
+          "p,x,1,0",
+          'p,x,"1"',
+          "",
+        ])
+          ok(read(x).errors.length > 0);
+        ok(reconcile("Amount,ID,Account\n12,P,C").good[0].paise === 1200);
+        ok(reconcile("inr,inr,account\n1,1,2").errors.length > 0);
+        let conflict = false;
+        try {
+          stage(read("q,c,1\np,x,1"), b);
+        } catch {
+          conflict = true;
+        }
+        ok(conflict && b.size === 1);
+        let r = { id: "x", suite: "s", pass: true, critical: true },
+          base = [r];
+        ok(gate(base, base).startsWith("PASS"));
+        ok(gate([], []).startsWith("BLOCK"));
+        for (let p of [
+          { suite: "t" },
+          { pass: false },
+          { pass: null },
+          { id: "y" },
+          { critical: false },
+        ])
+          ok(gate(base, [{ ...r, ...p }]).startsWith("BLOCK"));
+        let f = {
+          issuer: "A",
+          metric: "sales",
+          unit: "INR",
+          period: "Q2",
+          value: 12,
+          source: "F",
+        };
+        ok(verify(f, f).startsWith("Supported"));
+        for (let p of [
+          { issuer: "B" },
+          { unit: "USD" },
+          { period: "Q1" },
+          { source: "" },
+          { value: 11 },
+          { value: null },
+          { metric: "profit" },
+        ])
+          ok(!verify(f, { ...f, ...p }).startsWith("Supported"));
+        return passed;
+      }
+      const el = (id) => document.getElementById(id),
+        lab = el("lab"),
+        tabs = lab.querySelectorAll("[data-lab]");
+      tabs.forEach(
+        (btn, i) =>
+          (btn.onclick = () => {
+            tabs.forEach((x, j) =>
+              x.setAttribute("aria-pressed", String(i === j)),
+            );
+            lab
+              .querySelectorAll("article")
+              .forEach((x, j) => (x.hidden = i !== j));
+          }),
+      );
+      let ledger = new Map(),
+        historyStack = [];
+      const currency = (n) => "₹" + (n / 100).toFixed(2),
+        sum = (a) => a.reduce((n, x) => n + x.paise, 0);
+      function preview(message = "") {
+        const r = reconcile(el("input").value);
+        el("stage").disabled = !!r.errors.length;
+        el("undo").disabled = !historyStack.length;
+        el("batch").textContent = [
+          message,
+          r.good.length + " valid rows · " + currency(sum(r.good)),
+          ...r.errors.slice(0, 8),
+          r.errors.length > 8 ? "More errors omitted" : "",
+          "Staged · " +
+            ledger.size +
+            " records · " +
+            currency(sum([...ledger.values()])),
+          ...r.good
+            .slice(0, 5)
+            .map((x) => x.id + " → " + x.account + " · " + currency(x.paise)),
+        ]
+          .filter(Boolean)
+          .join("\n");
+      }
+      el("bad").onclick = () => {
+        el("input").value =
+          "ref,client,inr\nT1,A,249.99\nT2,B,-30\nT1,A,300\nT3,C,10.01";
+        preview();
+      };
+      el("fix").onclick = () => {
+        el("input").value =
+          "account,amount,id\nA,249.99,T1\nB,30,T2\nC,10.01,T3";
+        preview();
+      };
+      el("input").oninput = () => preview();
+      el("stage").onclick = () => {
+        try {
+          const next = stage(reconcile(el("input").value), ledger),
+            delta = next.size - ledger.size;
+          if (delta) {
+            historyStack.push(ledger);
+            ledger = next;
+          }
+          preview(delta + " added");
+        } catch (e) {
+          preview(e.message);
+        }
+      };
+      el("undo").onclick = () => {
+        ledger = historyStack.pop() || ledger;
+        preview("Reverted");
+      };
+      el("bad").onclick();
+      function assess() {
+        let i = el("run").selectedIndex;
+        const base = [
+            "Issuer",
+            "Period",
+            "Units",
+            "Citation",
+            "Tool choice",
+            "Evidence",
+            "Missing data",
+            "Precision",
+            "Format",
+            "Brevity",
+          ].map((id, j) => ({ id, pass: true, critical: j < 4, suite: "v1" })),
+          candidate = base.map((r) => ({ ...r }));
+        if (i === 0) candidate[0].pass = false;
+        if (i === 1) candidate[9].pass = false;
+        if (i === 2) candidate.forEach((x) => (x.suite = "v2"));
+        if (i === 3) candidate.pop();
+        el("verdict").textContent =
+          gate(base, candidate) +
+          "\n" +
+          candidate.filter((x) => x.pass).length +
+          "/" +
+          candidate.length +
+          " passed · " +
+          candidate[0].suite +
+          "\n" +
+          candidate.map((x) => (x.pass ? "✓ " : "× ") + x.id).join("  ");
+      }
+      el("run").onchange = assess;
+      assess();
+      function fact() {
+        const claim = {
+          issuer: "ALPHA",
+          period: "Q2",
+          unit: "INR crore",
+          metric: "revenue",
+          value: 120,
+        };
+        el("fact").textContent = verify(claim, {
+          ...claim,
+          issuer: el("issuer").value,
+          period: el("period").value,
+          value: el("number").valueAsNumber,
+          source: "fixture",
+        });
+      }
+      for (let id of ["issuer", "period", "number"]) el(id).oninput = fact;
+      fact();
+      el("tests").textContent =
+        test() +
+        " local logic checks passed · No API calls or persistent writes.";
+      by("theme").onclick = () => {
+        const dark = document.body.classList.toggle("dark");
+        by("theme").setAttribute("aria-pressed", String(dark));
+        by("theme").textContent = dark ? "Light" : "Dark";
+      };
+      function showResume() {
+        const id = location.hash.slice(1);
+        if (
+          ["ai-cost", "help-support", "stock-scoring", "evaluation"].includes(
+            id,
+          )
+        ) {
+          by(id).open = true;
+          by(id).scrollIntoView();
+        }
+        if (location.hash === "#resume") by("resume").open = true;
+      }
+      document
+        .querySelectorAll('a[href="#resume"]')
+        .forEach((a) => (a.onclick = () => (by("resume").open = true)));
+      window.addEventListener("hashchange", showResume);
+      showResume();
+    </script>
+  </body>
 </html>
