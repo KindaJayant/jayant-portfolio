@@ -94,3 +94,12 @@ test("phone interactions and cost context", async ({ page }) => {
   await expect(page.locator("#answer")).toBeFocused();
   await expect(page.locator("#answer")).toHaveValue("Q2");
 });
+test("offsetting settlements on a phone", async ({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto("/projects/databridge/");
+ await expect(page.locator("#counts")).toContainText("4 / 6");
+ await page.locator("#only").click();
+ await expect(page.locator("#diff tr")).toHaveCount(7);
+ await page.locator("#repair").click();
+ await expect(page.locator("#diff")).toContainText("All payments match");
+});

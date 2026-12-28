@@ -318,3 +318,47 @@ aside .metrics > div:first-child b {
   display: block;
   padding: 15px 0;
 }
+.audit {
+  margin: 26px 0 40px;
+  border-top: 4px solid var(--accent);
+}
+.auditHead,
+.sources {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sources > div {
+  flex: 1 1 260px;
+}
+.auditHead {
+  margin-bottom: 18px;
+}
+.auditHead h2 {
+  font: normal 26px Georgia;
+  margin: 0;
+}
+#distribution:not(:empty),
+#distribution[style] {
+  background: linear-gradient(
+    to right,
+    #16765b var(--part),
+    #d69037 var(--part)
+  );
+  height: 6px;
+  margin: 0 0 14px;
+}
+#diff td:last-child {
+  font-weight: 600;
+}
+#counts b {
+  font-size: clamp(18px, 3vw, 32px);
+}
+.audit textarea {
+  font-size: 14px;
+}
+#app > h2 {
+  margin-bottom: 4px;
+}

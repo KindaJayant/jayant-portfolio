@@ -127,3 +127,99 @@ $("apply").onclick = () => {
 $("undo").onclick = () => save({ ledger: state.previous, previous: null });
 $("reset").onclick = () => save({ ledger: [], previous: null });
 load(broken);
+import { compare } from "./settlement.mjs";
+$("app").insertAdjacentHTML(
+  "afterbegin",
+  `<section class="audit"><div class="auditHead"><div><small>Settlement review</small><h2>Do the deposits match?</h2></div><button id="repair">Load matching sample</button></div><div id="counts" aria-live="polite"></div><div id="distribution"></div><div id="diff"></div><details><summary>Compare two CSV files</summary><p>Paste fictional records or open a CSV. Use payment,account,amount in that order. Up to 500 rows per file.</p><div class="sources"><div><label>Orders<input type="file" id="left" accept=".csv"></label><textarea aria-label="Order CSV" rows="6" id="orders" maxlength="50000"></textarea></div><div><label>Bank deposits<input type="file" id="right" accept=".csv"></label><textarea aria-label="Bank CSV" rows="6" id="bank" maxlength="50000"></textarea></div></div></details><div class="row"><button id="only">Show all payments</button><button id="report">Download comparison</button></div><p role="status" id="readError"></p></section><h2>Import a batch into the local ledger</h2><p>This independent workflow checks incoming payments for conflicts and retries.</p>`,
+);
+const orders =
+  clean.slice(0, clean.lastIndexOf("\n")) +
+  "\nP-404,C22,40.00\nP-405,C13,25.00";
+const deposits = orders
+  .replace("80.01", "75.01")
+  .replace("40.00", "45.00")
+  .replace("P-405", "P-406");
+let all = false,
+  comparison;
+function review() {
+  $("diff").replaceChildren();
+  $("distribution").removeAttribute("style");
+  $("report").disabled = $("only").disabled = true;
+  try {
+    const r = compare($("orders").value, $("bank").value);
+    comparison = r;
+    const count = r.rows.length - r.matched;
+    metrics("counts", {
+      "Net difference": money(r.net),
+      "Absolute differences": money(r.gross),
+      Exceptions: count + " / " + r.rows.length,
+    });
+    $("distribution").style.setProperty(
+      "--part",
+      (100 * r.matched) / r.rows.length + "%",
+    );
+    const fmt = (v) => (v ? v.account + " · " + money(v.amount) : "—");
+    if (count || all)
+      table(
+        "diff",
+        ["Payment", "Order", "Deposit", "Result"],
+        r.rows
+          .filter((x) => all || x.status !== "Matched")
+          .map((x) => [x.id, fmt(x.order), fmt(x.paid), x.status]),
+      );
+    else
+      $("diff").textContent = "All payments match by ID, account and amount.";
+    $("only").textContent = all ? "Show exceptions" : "Show all payments";
+    $("report").disabled = $("only").disabled = false;
+  } catch (e) {
+    $("counts").textContent = e.message;
+  }
+}
+$("only").onclick = () => {
+  all = !all;
+  review();
+};
+$("report").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([JSON.stringify(comparison, null, 2)], {
+      type: "application/json",
+    }),
+  );
+  a.download = "settlement.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+function example(fixed) {
+  $("orders").value = orders;
+  $("bank").value = fixed ? orders : deposits;
+  $("repair").textContent = fixed ? "Restore sample" : "Load matching sample";
+  $("repair").onclick = () => example(!fixed);
+  all = false;
+  for (const id of ["left", "right"]) $(id).value = "";
+  $("readError").textContent = "";
+  review();
+}
+for (const [id, target] of [
+  ["left", "orders"],
+  ["right", "bank"],
+]) {
+  $(target).oninput = review;
+  $(id).onchange = async () => {
+    const file = $(id).files[0];
+    if (!file) return;
+    try {
+      if (file.size > 50000) throw Error();
+      const value = await file.text();
+      if (file !== $(id).files[0]) return;
+      $(target).value = value;
+      $("readError").textContent = "";
+      review();
+    } catch {
+      $("readError").textContent =
+        "File not loaded. Previous input retained. Use CSV files under 50 KB.";
+      $(id).value = "";
+    }
+  };
+}
+example(false);
