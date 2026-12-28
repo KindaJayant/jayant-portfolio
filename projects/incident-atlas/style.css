@@ -211,3 +211,6 @@ section {
 li::marker {
   color: var(--accent);
 }
+
+/* Keep the footer below the workspace while the module loads. */
+#app:has(> noscript) { min-height: 100vh; }
