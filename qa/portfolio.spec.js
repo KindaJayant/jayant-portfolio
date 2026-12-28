@@ -26,7 +26,7 @@ for (const width of [320, 768, 1440]) {
     }
   });
 }
-test("case anchors, keyboard toggle, theme and CV selection", async ({
+test("case anchors, keyboard toggle, theme and single CV", async ({
   page,
 }) => {
   await page.goto("/#stock-scoring");
@@ -36,17 +36,12 @@ test("case anchors, keyboard toggle, theme and CV selection", async ({
   await page.locator(".theme-toggle").click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await page.locator('a[href="#resume"]').first().click();
-  for (const [i, pdf] of [
-    "Jayant_Bisht_FDE.pdf",
-    "Jayant_Singh_Bisht_Resume.pdf",
-    "Jayant_Bisht_Applied_AI.pdf",
-  ].entries()) {
-    await page.locator("#role").selectOption(String(i));
-    await expect(page.locator("#download")).toHaveAttribute("href", pdf);
-    await expect(page.locator("#paper")).toBeVisible();
-    expect((await page.request.get("/" + pdf)).status()).toEqual(200);
-  }
+  await expect(page.locator('a[href$=".pdf"]')).toHaveCount(1);
+  await expect(page.locator("#resume")).toHaveAttribute('href','/Jayant_Singh_Bisht_Resume.pdf');
+  await expect(page.locator('#lab,#role,textarea')).toHaveCount(0);
+  await page.locator('.more-projects summary').click();
+  await expect(page.locator('.more-projects h3')).toHaveCount(3);
+  expect((await page.request.get('/Jayant_Singh_Bisht_Resume.pdf')).status()).toEqual(200);
 });
 test("replay, recovery and regression", async ({ page }) => {
   await page.goto("/projects/databridge/");
