@@ -187,8 +187,8 @@
           <p>
             <b
               >I defined requirements for SCOPE, an internal stock-scoring
-              workflow. This is a design study. Full-run economics and
-              predictive accuracy remain unverified.</b
+              workflow. I also tested whether hiding company names was enough
+              to keep a historical evaluation blind.</b
             >
           </p>
           <h3>A conflict in the brief</h3>
@@ -234,14 +234,25 @@
             low-ranked companies for deeper review. Checking only the winners
             makes false negatives hard to discover.
           </p>
-          <h3>What would convince me</h3>
+          <h3>Could the model recognise a company without its name?</h3>
           <p>
-            Start with a fixed historical cutoff, admit only evidence available
-            by that date, freeze the ranking and compare subsequent fundamentals
-            against a simple sector baseline. Include companies that later
-            disappeared. Historical language-model knowledge still creates
-            leakage risk, even with a document cutoff. This is a proposed
-            validation method.
+            For a separate historical pilot, I used a 30 June 2019 cutoff.
+            A report’s financial year end could be months before its publication.
+            I held back documents where the date did not establish availability.
+          </p>
+          <p>
+            Even after masking names, the model sometimes guessed the issuer
+            from the remaining clues. That matters because it might also recall
+            what happened next. I treated the exercise as a check on the
+            evaluation design. It could not establish predictive accuracy or
+            the cost of a full scoring run.
+          </p>
+          <h3>What I would test next</h3>
+          <p>
+            Freeze the ranking before looking at subsequent fundamentals.
+            Compare it with a simple sector baseline and keep companies that
+            later disappeared. Report results separately for companies the
+            model recognised.
           </p>
           <p><a href="#work">All studies ↑</a></p>
         </div></details>
@@ -370,7 +381,7 @@
 <h3 class="earlier">Earlier projects</h3>
 <ul class="cards" data-stagger>
         <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/researchagent.webp" width="1440" height="900" alt="ResearchAgent: an investment brief generated for an Indian stock" decoding="async" /></div>
+          <div class="thumb"><img src="/img/researchagent.webp" width="1440" height="900" loading="lazy" decoding="async" alt="ResearchAgent: an investment brief generated for an Indian stock" decoding="async" /></div>
           <div>
             <h3><a href="https://github.com/KindaJayant/analyst-project" target="_blank" rel="noopener">ResearchAgent <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>An agent that combines market quotes, search and news into a six-section company brief.</p>
@@ -378,7 +389,7 @@
           </div>
         </li>
         <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/promptops.webp" width="1440" height="900" alt="PromptOps: prompt versions, eval results and release gates" decoding="async" /></div>
+          <div class="thumb"><img src="/img/promptops.webp" width="1440" height="900" loading="lazy" decoding="async" alt="PromptOps: prompt versions, eval results and release gates" decoding="async" /></div>
           <div>
             <h3><a href="https://github.com/KindaJayant/PromptOps-Tool" target="_blank" rel="noopener">PromptOps <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>Version, test and safely release AI prompts, with diffs, eval suites and release gates.</p>
@@ -386,7 +397,7 @@
           </div>
         </li>
         <li class="card" data-reveal>
-          <div class="thumb"><img src="/img/onboarding.webp" width="1440" height="900" alt="Codebase Onboarding Agent: a GitHub repo mapped and explained" decoding="async" /></div>
+          <div class="thumb"><img src="/img/onboarding.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Codebase Onboarding Agent: a GitHub repo mapped and explained" decoding="async" /></div>
           <div>
             <h3><a href="https://github.com/KindaJayant/codebase-onboarding-agent" target="_blank" rel="noopener">Codebase Onboarding Agent <span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>Indexes code locally and sends selected files and symbols to OpenRouter after consent.</p>
