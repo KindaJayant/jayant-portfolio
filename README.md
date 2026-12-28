@@ -27,3 +27,7 @@ The portfolio serves the three browser demos at /projects/ with matching statele
 - [EvalForge](https://github.com/KindaJayant/evalforge)
 
 For updates, copy the browser files from the corresponding project and adjust the API import to its portfolio engine path. Keep the demos synthetic and rerun node qa.cjs.
+
+## Browser regression tests
+
+From qa/ run npm ci, npx playwright install --with-deps chromium firefox webkit and npm test. The suite runs against a local copy of the site with external resources blocked. It exercises the portfolio and demos at 320, 768 and 1440 pixels, keyboard controls, PDF routes, saved theme, ledger persistence and model release decisions. Local navigation timings are diagnostic only. WebKit coverage does not establish physical iOS compatibility.

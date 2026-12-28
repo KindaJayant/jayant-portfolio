@@ -1,0 +1,25 @@
+name: Portfolio browser checks
+on:
+  push:
+    branches: [main, qa-browser-matrix]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node qa.cjs
+      - run: npm ci --ignore-scripts
+        working-directory: qa
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: qa
+      - run: npm test
+        working-directory: qa
