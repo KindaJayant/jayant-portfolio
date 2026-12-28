@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/projects/evalforge/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EvalForge · Review a model release</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M3 2v20h18M7 17l4-6 4 2 6-9" /></svg
+        >EvalForge</strong
+      ><a href="https://github.com/KindaJayant/evalforge">Source ↗</a>
+    </header>
+    <main>
+      <small>Interactive demo · Synthetic data</small>
+      <h1>Review a model release</h1>
+      <p>
+        Compare paired answers, inspect regressions and set a cost budget before
+        releasing.
+      </p>
+      <div id="app"></div>
+      <p role="status" id="status"></p>
+      <footer>
+        Edits stay in this browser. Use fictional data only.
+        <button id="download">Export JSON ↓</button>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

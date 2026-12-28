@@ -364,3 +364,4 @@ summary { cursor: pointer; }
   #paper h3 { font-size: 12pt; margin: 10px 0 4px; }
   #paper p { margin: 6px 0; }
 }
+.earlier { margin: 44px 0 18px; color: var(--soft); font-size: 16px; font-weight: 500; }
