@@ -58,7 +58,7 @@
       <h2 class="block-title">About</h2>
       <p data-reveal>I work on <a href="https://superinvesting.ai">SuperInvesting</a>, where people ask questions about Indian stocks. I started out testing the research agents. Now I work on what an answer costs and how customers get help when something goes wrong.</p>
       <p data-reveal>My favourite part is tracing a problem from a customer’s screenshot to a specific handoff, then writing a test that catches it next time.</p>
-      <p data-reveal><a href="#resume">View résumé ↓</a> &nbsp; · &nbsp; <a href="/Jayant_Singh_Bisht_Resume.pdf" download>Download PDF</a></p>
+      <p data-reveal><a id="resume" href="/Jayant_Singh_Bisht_Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a></p>
       <div class="stats" data-reveal><div class="stat"><strong class="num">350+</strong><span>Promptfoo test cases</span></div>
 <div class="stat"><strong class="num">7</strong><span>Research agents tested</span></div>
 <div class="stat"><strong class="num">5</strong><span>Systems compared in AFIB</span></div>
@@ -347,22 +347,6 @@
           </div>
         </li>
       </ul>
-      <details id="resume">
-        <summary>Experience &amp; résumé</summary>
-        <nav>
-          <label
-            >Résumé
-            <select id="role">
-              <option value="0">Forward deployed engineering</option>
-              <option value="1">AI product management</option>
-              <option value="2">Applied AI engineering</option>
-            </select></label
-          ><a id="download" download href="Jayant_Bisht_FDE.pdf"
-            >Download selected PDF</a
-          ><button id="print">Print / PDF</button>
-        </nav>
-      </details>
-      <section id="paper"></section>
 </section>    <section id="projects" class="block" aria-label="Projects">
       <h2 class="block-title">Projects</h2>
       <ul class="cards" data-stagger><li class="card" data-reveal>
@@ -432,93 +416,15 @@
       </section>
 <footer class="foot">Chandigarh, India · © 2027 Jayant Singh Bisht</footer></main></div>
     <script>
-      const variants = [
-          [
-            "Forward deployed engineering",
-            "I work with customers, product teams and engineers to diagnose unreliable AI workflows. My background spans financial AI evaluation, SQL analysis and support tooling.",
-            [
-              "Investigated model-call fan-out in equity research chat. Proposed a single writer with data tools and ran launch checks with the engineer who built the replacement.",
-              "Designed threaded support and screenshot capture. Specified how a reply on a resolved issue should return it to the active queue with context preserved.",
-              "Used SQL to distinguish user messages, active chat accounts and conversations when analysing provider spend. Identified a timing mismatch between growth and the architecture change.",
-              "Defined sector-aware scoring requirements for SCOPE, including red-flag screening and separate model judgements and weighted calculations.",
-            ],
-            [
-              "Built 350+ Promptfoo cases across seven agents, checking numerical accuracy and output structure. Investigated prompt errors and broken handoffs, and instrumented cost, tokens and latency.",
-              "Ran comparative financial AI evaluations and co-authored the AFIB preprint.",
-            ],
-            "Python, SQL, TypeScript, Git, Promptfoo, API integrations, FastAPI, React, ClickHouse, LLM evaluation",
-          ],
-          [
-            "AI product management",
-            "Associate Product Manager with an AI engineering background. I own product decisions about research chat costs, customer support and internal scoring tools.",
-            [
-              "Made the case for moving from multiple specialist write-ups to one tool-using writer. Led launch testing and separated adoption trends from cost attribution.",
-              "Designed customer-visible replies, ticket reopening, screenshots and a support queue that distinguishes who owes the next response. Added topic-based English and Hindi help flows.",
-              "Ran weekly product reviews and built cohort analysis for the Economic Times partnership. Distinguished reach from messages per active chat account.",
-              "Defined requirements for SCOPE, an internal scoring workflow incorporating sector criteria, red flags and five investor perspectives.",
-            ],
-            [
-              "Built a 350+ case Promptfoo suite for seven financial research agents and investigated failures in prompts and handoffs.",
-              "Ran the AFIB benchmark comparing five AI systems across more than 95 research questions.",
-            ],
-            "Product discovery, PRDs, prioritisation, user journeys, SQL, ClickHouse, cohort analysis, launch testing, AI evaluation",
-          ],
-          [
-            "Applied AI engineering",
-            "I investigate failures in AI research systems and translate them into evaluation cases, data checks and product changes.",
-            [
-              "Analysed the cost of repeated model calls and proposed a tool-based research workflow. Ran staging and local tests before release.",
-              "Investigated message and provider usage trends across the architecture transition. Flagged mixed-workload attribution and changes in model pricing as separate factors to verify.",
-              "Defined requirements for financial scoring across sectors, including deterministic aggregation of model judgements and red-flag checks.",
-            ],
-            [
-              "Built 350+ Promptfoo cases, iterated on agent prompts and fixed handoff errors in a seven-agent workflow. Added token, cost and latency tracking during the internship.",
-              "Ran benchmark comparisons of five financial AI systems and co-authored the AFIB preprint.",
-            ],
-            "Python, TypeScript, SQL, Promptfoo, model evaluation, tool use, LangGraph, FastAPI, PostHog (historical)",
-          ],
-        ],
-        by = (id) => document.getElementById(id);
-      function renderCV() {
-        by("download").href = [
-          "Jayant_Bisht_FDE.pdf",
-          "Jayant_Singh_Bisht_Resume.pdf",
-          "Jayant_Bisht_Applied_AI.pdf",
-        ][+by("role").value];
-        const [role, bio, pm, eng, tools] = variants[+by("role").value];
-        by("paper").innerHTML =
-          "<h2>Jayant Singh Bisht</h2><b>" +
-          role +
-          '</b> · Chandigarh, India · <a href="mailto:iamjayant246@gmail.com">iamjayant246@gmail.com</a> · <a href="https://github.com/KindaJayant">GitHub</a> · <a href="https://www.linkedin.com/in/jayantsinghbisht/">LinkedIn</a><p>' +
-          bio +
-          "</p><h3>Experience</h3><b>Associate Product Manager · Super Trading App (SuperInvesting)</b> · Jun 2026 – present<ul><li>" +
-          pm.join("</li><li>") +
-          "</li></ul><b>AI Engineer Intern · The Future University</b> · Jan – Jun 2026<ul><li>" +
-          eng.join("</li><li>") +
-          '</li></ul><h3>Contributions and research</h3><p><a href="https://github.com/promptfoo/promptfoo/pull/8330">Promptfoo #8330</a> · Exposed grading-provider metadata for tracing. <a href="https://github.com/Tracer-Cloud/opensre/pull/362">OpenSRE #362</a> · Added Notion integration and onboarding verification.</p><p><a href="https://arxiv.org/abs/2603.08704">AFIB</a> · Co-author, financial AI benchmark across five systems. arXiv preprint, March 2026.</p><h3>Education and skills</h3>BE, Computer Science and Business Systems · Thapar Institute of Engineering &amp; Technology · 2022–26<p>' +
-          tools +
-          "</p>";
-      }
-      by("role").onchange = renderCV;
-      renderCV();
-      by("print").onclick = () => window.print();
-      function showResume() {
-        const id = location.hash.slice(1);
-        if (
-          ["ai-cost", "help-support", "stock-scoring", "evaluation"].includes(
-            id,
-          )
-        ) {
-          by(id).open = true;
-          by(id).scrollIntoView();
+      function openStudy() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target && target.matches('details.study')) {
+          target.open = true;
+          target.scrollIntoView();
         }
-        if (location.hash === "#resume") by("resume").open = true;
       }
-      document
-        .querySelectorAll('a[href="#resume"]')
-        .forEach((a) => (a.onclick = () => (by("resume").open = true)));
-      window.addEventListener("hashchange", showResume);
-      showResume();
+      window.addEventListener("hashchange", openStudy);
+      openStudy();
     </script>
   </body>
 </html>

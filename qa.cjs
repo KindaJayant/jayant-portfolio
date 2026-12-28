@@ -11,17 +11,12 @@ for (const slug of ["databridge","incident-atlas","evalforge"]) {
  assert.ok(fs.existsSync('projects/'+slug+'/index.html'));
 }
 const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const nodes={};
-const node=id=>nodes[id]??={value:"0",scrollIntoView(){}};
-const context={document:{getElementById:node,querySelectorAll:()=>[]},window:{addEventListener(){}},location:{hash:"#resume"}};
-vm.runInNewContext(js,context,{timeout:1500});
-assert.ok(nodes.resume.open);
-for(const [i,name] of ["Forward deployed engineering","AI product management","Applied AI engineering"].entries()){
- nodes.role.value=String(i);nodes.role.onchange();
- assert.ok(nodes.paper.innerHTML.includes(name));
- assert.ok(fs.existsSync(nodes.download.href));
-}
+assert.equal((html.match(/href="[^"]+\.pdf"/g)||[]).length,1)
+assert.doesNotMatch(html,/id="role"|id="paper"|Download selected PDF|<select/)
+assert.deepEqual(fs.readdirSync('.').filter(f=>f.endsWith('.pdf')),['Jayant_Singh_Bisht_Resume.pdf'])
 for(const id of ["ai-cost","help-support","stock-scoring","evaluation"]){
- context.location.hash="#"+id;context.showResume();assert.ok(nodes[id].open)
+ const target={matches:()=>true,scrollIntoView(){}};
+ vm.runInNewContext(js,{location:{hash:"#"+id},document:{getElementById:key=>key===id?target:null},window:{addEventListener(){}}});
+ assert.ok(target.open)
 }
-console.log("Homepage links, studies, project routes and résumé variants passed");
+console.log("Homepage links, studies, project routes and single résumé passed")

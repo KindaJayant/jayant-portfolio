@@ -324,50 +324,27 @@ summary { cursor: pointer; }
 .study .arrow { color: var(--accent); }
 .study[open] .arrow { transform: rotate(180deg); }
 .story { padding: 6px 0 32px; }
-.story h3, #paper h3 { margin-block: 22px 6px; font-size: 18px; }
-.story p, #paper p, .line { margin-block: 14px; }
-.story a, .line a, #paper a, #download, #resume summary { color: var(--accent); }
-#resume { margin-top: 20px; padding: 20px; background: var(--raise); border-radius: 12px; }
-.tag { color: var(--ink); font-weight: 600; }
-#resume nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-#resume nav { margin-block: 16px; }
-#resume label { display: block; font-size: 14px; }
-#resume :is(button,input,select,textarea) {
-  background: var(--ground); color: var(--ink); border: 1px solid color-mix(in srgb,var(--soft) 35%,transparent);
-  padding: 9px 12px; font: inherit; max-width: 100%; border-radius: 7px;
-}
-#resume :is(input,select,textarea) { display: block; margin-top: 6px; font-size: 16px; }
-#resume button { cursor: pointer; font-size: 14px; min-height: 44px; }
-#paper { display: none; }
-#resume[open] + #paper { display: block; margin-top: 28px; font-size: 15px; }
-#paper ul { padding-left: 20px; margin-bottom: 12px; }
+.story h3 { margin-block: 22px 6px; font-size: 18px; }
+.story p, .line { margin-block: 14px; }
+.story a, .line a { color: var(--accent); }
+.tag { color: var(--ink); font-weight:600; }
 .cards:hover .card { opacity: 1; }
 .card .aside,.foot { color: var(--soft); }
 @media (max-height: 650px) and (min-width: 1001px) { .side { padding-block: 32px; overflow: auto; } }
 @media (max-width: 580px) {
   .stat { padding: 16px; }
-  #resume { padding: 14px; }
+
   .study .card { grid-template-columns: 70px minmax(0,1fr); gap: 14px; }
   .study .card .thumb { width: 70px; }
   .study .card p, .study .card .chips { margin-left: -84px; margin-top: 16px; }
   .study .card h3 { min-height: 44px; }
 }
 @media print {
-  .shell, .content, #paper, #resume[open] + #paper { display: block; margin: 0; padding: 0; font: 10pt/1.32 Arial; }
-  .side, .skip, .content > :not(#experience), #experience > :not(#paper), body::before { display: none !important; }
-  body, #paper * { color: black !important; background: white; }
-  #paper h3 { font-size: 12pt; margin: 10px 0 4px; }
-  #paper p { margin: 6px 0; }
-}
-.earlier { margin: 44px 0 18px; color: var(--soft); font-size: 16px; font-weight: 500; }
-
-@media print {
-  @page { size: A4; margin: 14mm; }
-  html, body { color-scheme: light; background: white; }
-  #experience.block { margin: 0; }
-  #paper { color: black; overflow-wrap: anywhere; }
-  #paper h2, #paper h3 { break-after: avoid; }
-  #paper li { break-inside: avoid; }
+  html, body { color-scheme:light; background:white; }
+  .shell, .side, .content { display:block; height:auto; padding:0; position:static; }
+  .toc,.socials,.skip { display:none!important; }
+  .block + .block { margin-top:24px; }
+  * { color:black!important; opacity:1!important; }
 }
 @media (max-width: 1000px) {
   .side nav .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 18px; }
@@ -390,7 +367,7 @@ summary { cursor: pointer; }
 }
 .toc a { color: var(--soft); }
 .toc a[aria-current="true"] { color: var(--accent); }
-.line a, .story a, #paper a { text-decoration: underline; text-underline-offset: .18em; }
+.line a, .story a { text-decoration: underline; text-underline-offset: .18em; }
 h2.tag { font-size: inherit; }
 
 .more-projects { margin-top: 24px; border-block: 1px solid color-mix(in srgb,var(--soft) 25%, transparent); }
