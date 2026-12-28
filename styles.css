@@ -314,7 +314,7 @@ strong { color: var(--ink); font-weight: 500; }
   .sc-presets button:active { transform: none; }
 }
 
-/* Reading, demos and role-specific CV */
+/* Reading and role-specific CV */
 .content, .card > *, .block { min-width: 0; overflow-wrap: anywhere; }
 .study, #resume { scroll-margin-top: 76px; }
 summary { cursor: pointer; }
@@ -324,25 +324,20 @@ summary { cursor: pointer; }
 .study .arrow { color: var(--accent); }
 .study[open] .arrow { transform: rotate(180deg); }
 .story { padding: 6px 0 32px; }
-.story h3, #lab h3, #paper h3 { margin-block: 22px 6px; font-size: 18px; }
+.story h3, #paper h3 { margin-block: 22px 6px; font-size: 18px; }
 .story p, #paper p, .line { margin-block: 14px; }
 .story a, .line a, #paper a, #download, #resume summary { color: var(--accent); }
-#lab, #resume { margin-top: 20px; padding: 20px; background: var(--raise); border-radius: 12px; }
+#resume { margin-top: 20px; padding: 20px; background: var(--raise); border-radius: 12px; }
 .tag { color: var(--ink); font-weight: 600; }
-#lab header, #lab nav, #resume nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-#lab header { justify-content: space-between; }
-#lab nav, #resume nav, #lab label { margin-block: 16px; }
-#lab label, #lab small, #resume label { display: block; font-size: 14px; }
-:is(#lab,#resume) :is(button,input,select,textarea) {
+#resume nav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+#resume nav { margin-block: 16px; }
+#resume label { display: block; font-size: 14px; }
+#resume :is(button,input,select,textarea) {
   background: var(--ground); color: var(--ink); border: 1px solid color-mix(in srgb,var(--soft) 35%,transparent);
   padding: 9px 12px; font: inherit; max-width: 100%; border-radius: 7px;
 }
-:is(#lab,#resume) :is(input,select,textarea) { display: block; margin-top: 6px; font-size: 16px; }
-#lab textarea { width: 100%; resize: vertical; font-family: monospace; }
-:is(#lab,#resume) button { cursor: pointer; font-size: 14px; min-height: 44px; }
-#lab button:is([aria-pressed=true],.primary) { background: var(--accent); color: var(--accent-ink); }
-#lab button:disabled { opacity: .5; cursor: default; }
-#lab output { white-space: pre-wrap; display: block; padding-block: 12px; color: var(--ink); }
+#resume :is(input,select,textarea) { display: block; margin-top: 6px; font-size: 16px; }
+#resume button { cursor: pointer; font-size: 14px; min-height: 44px; }
 #paper { display: none; }
 #resume[open] + #paper { display: block; margin-top: 28px; font-size: 15px; }
 #paper ul { padding-left: 20px; margin-bottom: 12px; }
@@ -351,7 +346,7 @@ summary { cursor: pointer; }
 @media (max-height: 650px) and (min-width: 1001px) { .side { padding-block: 32px; overflow: auto; } }
 @media (max-width: 580px) {
   .stat { padding: 16px; }
-  #lab, #resume { padding: 14px; }
+  #resume { padding: 14px; }
   .study .card { grid-template-columns: 70px minmax(0,1fr); gap: 14px; }
   .study .card .thumb { width: 70px; }
   .study .card p, .study .card .chips { margin-left: -84px; margin-top: 16px; }
@@ -397,3 +392,9 @@ summary { cursor: pointer; }
 .toc a[aria-current="true"] { color: var(--accent); }
 .line a, .story a, #paper a { text-decoration: underline; text-underline-offset: .18em; }
 h2.tag { font-size: inherit; }
+
+.more-projects { margin-top: 24px; border-block: 1px solid color-mix(in srgb,var(--soft) 25%, transparent); }
+.more-projects summary { display:flex; justify-content:space-between; align-items:center; padding-block:16px; color:var(--ink);font-weight:500 }
+.more-projects summary::-webkit-details-marker {display:none}
+.more-projects summary::after {content:'+';font-size:22px;color:var(--accent)}
+.more-projects[open] summary::after {content:'−'}
