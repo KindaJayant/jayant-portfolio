@@ -365,3 +365,18 @@ summary { cursor: pointer; }
   #paper p { margin: 6px 0; }
 }
 .earlier { margin: 44px 0 18px; color: var(--soft); font-size: 16px; font-weight: 500; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body { color-scheme: light; background: white; }
+  #experience.block { margin: 0; }
+  #paper { color: black; overflow-wrap: anywhere; }
+  #paper h2, #paper h3 { break-after: avoid; }
+  #paper li { break-inside: avoid; }
+}
+@media (max-width: 1000px) {
+  .side nav .toc { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 18px; }
+  .side nav .toc a { display: inline-flex; min-height: 40px; align-items: center; font-size: 13px; }
+  .side nav .toc a::before { display: none; }
+  .side .socials { margin-top: 16px; }
+}
