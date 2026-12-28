@@ -4,7 +4,7 @@ const clean =
   "payment,account,amount\nP-401,C12,100.20\nP-402,C15,80.01\nP-403,C15,49.99\nP-401,C12,100.20";
 const broken = clean + "\nP-402,C15,80.02\nP-404,C12,-2";
 $("app").innerHTML =
-  `<nav><button id="bad">With errors</button><button id="clean">Corrected batch</button><button id="swap">New format</button></nav><div class="grid"><section><h2>Incoming payments</h2><div id="incoming"></div><details id="mapping"><summary>Edit CSV and column mapping</summary><label>Unquoted CSV · INR<textarea id="csv" maxlength="50000" rows="7"></textarea></label><div class="row"><label>Payment<select id="tx"></select></label><label>Customer<select id="customer"></select></label><label>Amount<select id="amount"></select></label></div></details></section><aside><h2>Batch summary</h2><div id="metrics"></div><div id="errors" aria-live="polite"></div><div class="row"><button class="main" id="apply">Apply batch</button><button id="undo">Undo import</button></div></aside></div><section class="book"><h2>Local ledger</h2><div id="ledger"></div><button id="reset">Clear ledger</button></section>`;
+  `<details id="advanced"><summary>Advanced · Test importing payments into a local ledger</summary><p>This separate example saves a batch in this browser. Try the corrected file, then undo the import.</p><nav><button id="bad">Invalid file</button><button id="clean">Corrected batch</button><button id="swap">New format</button></nav><div class="grid"><section><h2>Incoming payments</h2><div id="incoming"></div><details id="mapping"><summary>Edit CSV and column mapping</summary><label>Unquoted CSV · INR<textarea id="csv" maxlength="50000" rows="7"></textarea></label><div class="row"><label>Payment<select id="tx"></select></label><label>Customer<select id="customer"></select></label><label>Amount<select id="amount"></select></label></div></details></section><aside><h2>Batch summary</h2><div id="metrics"></div><div id="errors" aria-live="polite"></div><div class="row"><button class="main" id="apply">Apply batch</button><button id="undo">Undo import</button></div></aside></div><section class="book"><h2>Local ledger</h2><div id="ledger"></div><button id="reset">Clear ledger</button></section><div id="exportSlot"></div></details>`;
 const tabs = document.querySelectorAll("nav button");
 function active(button) {
   for (const t of tabs) t.setAttribute("aria-pressed", String(t === button));
@@ -128,9 +128,17 @@ $("undo").onclick = () => save({ ledger: state.previous, previous: null });
 $("reset").onclick = () => save({ ledger: [], previous: null });
 load(broken);
 import { compare } from "./settlement.mjs";
+$("exportSlot").append($("download"));
 $("app").insertAdjacentHTML(
   "afterbegin",
-  `<section class="audit"><div class="auditHead"><div><small>Settlement review</small><h2>Do the deposits match?</h2></div><button id="repair">Load matching sample</button></div><div id="counts" aria-live="polite"></div><div id="distribution"></div><div id="diff"></div><details><summary>Compare two CSV files</summary><p>Paste fictional records or open a CSV. Use payment,account,amount in that order. Up to 500 rows per file.</p><div class="sources"><div><label>Orders<input type="file" id="left" accept=".csv"></label><textarea aria-label="Order CSV" rows="6" id="orders" maxlength="50000"></textarea></div><div><label>Bank deposits<input type="file" id="right" accept=".csv"></label><textarea aria-label="Bank CSV" rows="6" id="bank" maxlength="50000"></textarea></div></div></details><div class="row"><button id="only">Show all payments</button><button id="report">Download comparison</button></div><p role="status" id="readError"></p></section><h2>Import a batch into the local ledger</h2><p>This independent workflow checks incoming payments for conflicts and retries.</p>`,
+  `
+<div class="switcher"><button id="sample">Try the example</button><button id="custom">Compare my files</button></div>
+<div id="intro"><h1>Did every order get paid?</h1><p id="story">Your shop recorded five orders. The bank shows five deposits for the same total. Check the payment IDs to see what went wrong.</p></div>
+<section id="files" hidden><h2>Choose two CSV files</h2><p>Use fictional data. Both files need the header <code>payment,account,amount</code> and up to 500 rows with amounts in rupees. Files stay in your browser.</p><div class="sources"><div><label>1. Shop orders<input type="file" id="left" accept=".csv"></label><textarea aria-label="Order CSV" rows="5" id="orders" maxlength="50000"></textarea></div><div><label>2. Bank deposits<input type="file" id="right" accept=".csv"></label><textarea aria-label="Bank CSV" rows="5" id="bank" maxlength="50000"></textarea></div></div><p id="readError" role="status"></p></section>
+<div id="receipts"><div><span>Shop orders</span><b id="due"></b><small id="orderN"></small></div><div><span>Bank deposits</span><b id="paid"></b><small id="paidN"></small></div></div>
+<div id="counts" aria-live="polite"></div>
+<section id="guide"><div class="guidebar"><span id="step"></span><button id="next">Next issue →</button></div><div aria-live="polite"><h2 id="explain"></h2><p id="action"></p></div></section>
+<section class="audit"><div class="auditHead"><h2>Payment details</h2><button id="only">Show all payments</button></div><div id="diff"></div><div class="row"><button id="repair">See corrected example</button><button id="report">Download report ↓</button></div></section>`,
 );
 const orders =
   clean.slice(0, clean.lastIndexOf("\n")) +
@@ -141,40 +149,148 @@ const deposits = orders
   .replace("P-405", "P-406");
 let all = false,
   comparison;
+let cursor = 0,
+  custom = false;
+const drafts = ["payment,account,amount\n", "payment,account,amount\n"];
+function explain(x) {
+  if (!x.order)
+    return [
+      "Deposit " + x.id + " has no order",
+      "Check the bank reference before crediting " +
+        money(x.paid.amount) +
+        " to a customer. It could belong to an order with a different ID.",
+    ];
+  if (!x.paid)
+    return [
+      "No deposit for " + x.id,
+      "The shop expected " +
+        money(x.order.amount) +
+        ". Check whether the payment is still pending or appears under another reference.",
+    ];
+  if (x.status === "Wrong account")
+    return [
+      x.id + " went to a different account",
+      "The order lists " +
+        x.order.account +
+        " but the deposit lists " +
+        x.paid.account +
+        ". Verify both accounts before marking it paid.",
+    ];
+  return [
+    x.id +
+      " is " +
+      money(Math.abs(x.delta)) +
+      (x.delta < 0 ? " short" : " over"),
+    "The shop expected " +
+      money(x.order.amount) +
+      " and the bank recorded " +
+      money(x.paid.amount) +
+      ". " +
+      (x.delta < 0
+        ? "Check for a fee or partial payment."
+        : "Check whether the extra amount belongs to another order."),
+  ];
+}
 function review() {
   $("diff").replaceChildren();
-  $("distribution").removeAttribute("style");
-  $("report").disabled = $("only").disabled = true;
+  for (const id of ["report", "only"]) $(id).disabled = true;
+  for (const id of ["receipts", "guide"]) $(id).hidden = true;
+  $("repair").hidden = custom;
   try {
+    if (
+      custom &&
+      [$("orders"), $("bank")].some(
+        (x) => x.value.trim().split("\n").length < 2,
+      )
+    ) {
+      $("counts").textContent = "Add rows to both files to start comparing.";
+      return;
+    }
     const r = compare($("orders").value, $("bank").value);
     comparison = r;
-    const count = r.rows.length - r.matched;
-    metrics("counts", {
-      "Net difference": money(r.net),
-      "Absolute differences": money(r.gross),
-      Exceptions: count + " / " + r.rows.length,
-    });
-    $("distribution").style.setProperty(
-      "--part",
-      (100 * r.matched) / r.rows.length + "%",
-    );
-    const fmt = (v) => (v ? v.account + " · " + money(v.amount) : "—");
-    if (count || all)
+    const issues = r.rows.filter((x) => x.status !== "Matched"),
+      count = issues.length;
+    $("receipts").hidden = false;
+    for (const [key, id, n, unit] of [
+      ["order", "due", "orderN", "order"],
+      ["paid", "paid", "paidN", "deposit"],
+    ]) {
+      const a = r.rows.map((x) => x[key]).filter(Boolean);
+      $(id).textContent = money(a.reduce((s, v) => s + v.amount, 0));
+      $(n).textContent = a.length + " " + unit + (a.length === 1 ? "" : "s");
+    }
+    $("counts").textContent = count
+      ? (r.net === 0
+          ? "Same total, but "
+          : money(Math.abs(r.net)) + (r.net < 0 ? " short. " : " extra. ")) +
+        count +
+        " / " +
+        r.rows.length +
+        " payment IDs need review."
+      : "All " + r.rows.length + " payments match.";
+    cursor = cursor % Math.max(1, count);
+    if (count) {
+      $("guide").hidden = false;
+      $("step").textContent = "Issue " + (cursor + 1) + " of " + count;
+      const [title, action] = explain(issues[cursor]);
+      $("explain").textContent = title;
+      $("action").textContent = action;
+      $("next").hidden = count < 2;
+      $("next").textContent =
+        cursor === count - 1 ? "First issue ↺" : "Next issue →";
+      $("next").onclick = () => {
+        cursor++;
+        review();
+      };
+    }
+    const fmt = (v) => (v ? money(v.amount) : "—");
+    if (count || all) {
+      const visible = all ? r.rows : issues;
       table(
         "diff",
-        ["Payment", "Order", "Deposit", "Result"],
-        r.rows
-          .filter((x) => all || x.status !== "Matched")
-          .map((x) => [x.id, fmt(x.order), fmt(x.paid), x.status]),
+        ["Payment", "Order", "Deposit", "Finding"],
+        visible.map((x) => [
+          x.id,
+          fmt(x.order),
+          fmt(x.paid),
+          x.status === "Amount mismatch"
+            ? money(Math.abs(x.delta)) + (x.delta < 0 ? " short" : " over")
+            : x.status,
+        ]),
       );
-    else
+      const tr = $("diff").querySelectorAll("tr");
+      visible.forEach((x, i) => {
+        if (x === issues[cursor]) tr[i + 1].className = "selected";
+      });
+    } else
       $("diff").textContent = "All payments match by ID, account and amount.";
-    $("only").textContent = all ? "Show exceptions" : "Show all payments";
+    $("only").textContent = all ? "Show issues only" : "Show all payments";
     $("report").disabled = $("only").disabled = false;
   } catch (e) {
     $("counts").textContent = e.message;
   }
 }
+function mode(useFiles) {
+  if (custom === useFiles) return;
+  if (custom) {
+    drafts[0] = $("orders").value;
+    drafts[1] = $("bank").value;
+  }
+  custom = useFiles;
+  cursor = 0;
+  all = false;
+  $("files").hidden = !custom;
+  $("intro").hidden = custom;
+  $("sample").setAttribute("aria-pressed", String(!custom));
+  $("custom").setAttribute("aria-pressed", String(custom));
+  if (!custom) return example(false);
+  $("orders").value = drafts[0];
+  $("bank").value = drafts[1];
+  review();
+}
+$("sample").setAttribute("aria-pressed", "true");
+$("sample").onclick = () => mode(false);
+$("custom").onclick = () => mode(true);
 $("only").onclick = () => {
   all = !all;
   review();
@@ -191,9 +307,15 @@ $("report").onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
 function example(fixed) {
+  cursor = 0;
+  $("story").textContent = fixed
+    ? "The corrected example now has a matching deposit for every order. Switch back to see how two errors cancelled each other out."
+    : "Your shop recorded five orders. The bank shows five deposits for the same total. Check the payment IDs to see what went wrong.";
   $("orders").value = orders;
   $("bank").value = fixed ? orders : deposits;
-  $("repair").textContent = fixed ? "Restore sample" : "Load matching sample";
+  $("repair").textContent = fixed
+    ? "Show original example"
+    : "See corrected example";
   $("repair").onclick = () => example(!fixed);
   all = false;
   for (const id of ["left", "right"]) $(id).value = "";
@@ -211,7 +333,7 @@ for (const [id, target] of [
     try {
       if (file.size > 50000) throw Error();
       const value = await file.text();
-      if (file !== $(id).files[0]) return;
+      if (!custom || file !== $(id).files[0]) return;
       $(target).value = value;
       $("readError").textContent = "";
       review();
