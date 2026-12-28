@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
       : route.abort(),
   );
 });
-for (const width of [320, 768, 1440]) {
+for (const width of [320, 390, 430, 768, 1440]) {
   test("portfolio and project layouts at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
     for (const path of [
@@ -26,9 +26,7 @@ for (const width of [320, 768, 1440]) {
     }
   });
 }
-test("case anchors, keyboard toggle, theme and single CV", async ({
-  page,
-}) => {
+test("case anchors, keyboard toggle, theme and single CV", async ({ page }) => {
   await page.goto("/#stock-scoring");
   await expect(page.locator("#stock-scoring")).toHaveAttribute("open", "");
   await page.locator("#stock-scoring summary").press("Enter");
@@ -37,11 +35,16 @@ test("case anchors, keyboard toggle, theme and single CV", async ({
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator('a[href$=".pdf"]')).toHaveCount(1);
-  await expect(page.locator("#resume")).toHaveAttribute('href','/Jayant_Singh_Bisht_Resume.pdf');
-  await expect(page.locator('#lab,#role,textarea')).toHaveCount(0);
-  await page.locator('.more-projects summary').click();
-  await expect(page.locator('.more-projects h3')).toHaveCount(3);
-  expect((await page.request.get('/Jayant_Singh_Bisht_Resume.pdf')).status()).toEqual(200);
+  await expect(page.locator("#resume")).toHaveAttribute(
+    "href",
+    "/Jayant_Singh_Bisht_Resume.pdf",
+  );
+  await expect(page.locator("#lab,#role,textarea")).toHaveCount(0);
+  await page.locator(".more-projects summary").click();
+  await expect(page.locator(".more-projects h3")).toHaveCount(3);
+  expect(
+    (await page.request.get("/Jayant_Singh_Bisht_Resume.pdf")).status(),
+  ).toEqual(200);
 });
 test("replay, recovery and regression", async ({ page }) => {
   await page.goto("/projects/databridge/");
@@ -73,4 +76,21 @@ test("local navigation timings", async ({ page }, info) => {
   });
   console.log(info.project.name, JSON.stringify(data));
   expect(data.dom).toBeGreaterThan(0);
+});
+
+test("phone interactions and cost context", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#ai-cost");
+  await expect(page.locator("#ai-cost summary")).toContainText("84.5%");
+  await expect(page.locator("#ai-cost summary")).toContainText("92.6%");
+  await page.goto("/projects/databridge/");
+  await page.locator("#swap").click();
+  await expect(page.locator("#csv")).toBeVisible();
+  await expect(page.locator("#apply")).toBeEnabled();
+  await page.goto("/projects/incident-atlas/");
+  await expect(page.locator("#trace i").first()).toBeVisible();
+  await page.goto("/projects/evalforge/");
+  await page.locator("#results button").nth(1).click();
+  await expect(page.locator("#answer")).toBeFocused();
+  await expect(page.locator("#answer")).toHaveValue("Q2");
 });
