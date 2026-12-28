@@ -1,13 +1,13 @@
 import { analyze, fixture } from "./engine.mjs";
 import { $, table, metrics, output, el } from "./ui.mjs";
 $("app").innerHTML =
-  `<nav><button id="v0">v12 · Issuer swap</button><button id="v1">v13 · Corrected</button><button id="v2">v14 · Expensive</button></nav>
-<section><small>Release decision</small><div id="metrics"></div><div aria-live="polite" id="reason"></div></section>
-<div class="grid"><section><h2>Policy</h2><label>Minimum exact match · %<input type="number" min="0" max="100" value="85" id="floor"></label>
-<label>Maximum cost increase · %<input type="number" min="0" max="10000" value="20" id="budget"></label><p>Every critical case must pass. Total passes must match or beat the baseline.</p>
-<h2>Inspect an answer</h2><label>Case<select id="case"></select></label><label>Candidate answer<input id="answer" maxlength="200"></label><label><input type="checkbox" style="display:inline;width:auto" id="critical"> Critical case</label><pre id="detail"></pre></section>
-<section><h2>Paired results</h2><p>Exact string match after trimming spaces. Select a case on the left to edit its answer.</p><div id="results"></div></section></div>
-<details><summary>Load your own synthetic suite</summary><label>JSON rows · ID, expected, baseline, candidate, critical, baseline µUSD, candidate µUSD<textarea rows="8" id="raw"></textarea></label><button id="load">Evaluate JSON</button></details>`;
+  `<nav><button id="v0">v12 · Issuer swap</button><button id="v1">v13 · Corrected</button><button id="v2">v14 · Higher cost</button></nav><div class="verdict"><div id="metrics"></div><p aria-live="polite" id="reason"></p></div><div class="grid"><section><h2>Exact matches</h2><div id="bars"></div><p>Select a case to edit it. An asterisk marks a critical case.</p><div id="results"></div></section><aside id="inspector"><h2>Case inspector</h2><label>Case<select id="case"></select></label><label>Candidate answer<input id="answer" maxlength="200"></label><label><input type="checkbox" id="critical"> Critical case</label><pre id="detail"></pre><details open><summary>Release policy</summary><label>Minimum accuracy (%)<input type="number" min="0" max="100" value="85" id="floor"></label><label>Maximum cost increase (%)<input type="number" min="0" max="10000" value="20" id="budget"></label><p>All critical cases must pass. Total passes must match or beat the baseline. Leading and trailing spaces are ignored.</p></details></aside></div><details><summary>Import a test suite</summary><label>JSON rows · ID, expected, baseline, candidate, critical, baseline µUSD, candidate µUSD<textarea rows="8" id="raw"></textarea></label><button id="load">Evaluate JSON</button></details>`;
+const tabs = document.querySelectorAll("nav button");
+function active(button) {
+  for (const t of tabs) t.setAttribute("aria-pressed", String(t === button));
+}
+active(tabs[0]);
+for (const t of tabs) t.addEventListener("click", () => active(t));
 let rows;
 const policy = () => ({
   minimum: $("floor").valueAsNumber,
@@ -37,6 +37,50 @@ function render() {
         v.delta,
       ]),
     );
+
+    $("metrics").querySelector("b").className +=
+      " " + (r.blocks.length ? "bad" : "good");
+    $("bars").replaceChildren();
+    for (const [key, label, count] of [
+      ["base", "Baseline", r.before],
+      ["candidate", "Candidate", r.after],
+    ]) {
+      const line = el("div", label),
+        strip = el("span", "");
+      if (r.results.length > 32) strip.style.gap = "0";
+      for (const v of r.results) {
+        const mark = el("i", "");
+        const pass = v[key].trim() === v.expected.trim();
+        mark.title = v.id + (pass ? " · pass" : " · miss");
+        if (!pass) mark.className = "bad";
+        strip.append(mark);
+      }
+      line.append(
+        strip,
+        el("b", Math.round((100 * count) / rows.length) + "%"),
+      );
+      $("bars").append(line);
+    }
+    $("results")
+      .querySelectorAll("tr")
+      .forEach((tr, i) => {
+        if (!i) return;
+        const cells = tr.cells,
+          b = el("button", cells[0].textContent);
+        cells[0].replaceChildren(b);
+        if (i - 1 === +$("case").value) b.setAttribute("aria-current", "true");
+        b.onclick = () => {
+          $("case").value = String(i - 1);
+          select();
+          $("answer").focus();
+        };
+        ["Expected", "Baseline", "Candidate"].forEach(
+          (x, j) => (cells[j + 1].dataset.label = x),
+        );
+        cells[4].className = ["Pass", "Fixed"].includes(cells[4].textContent)
+          ? "good"
+          : "bad";
+      });
     $("detail").textContent =
       "Expected: " +
       rows[+$("case").value][1] +
@@ -45,6 +89,7 @@ function render() {
     $("download").disabled = false;
     output({ ...r, ...policy() });
   } catch (e) {
+    $("bars").replaceChildren();
     $("metrics").textContent = "Blocked";
     $("reason").textContent = e.message;
     $("results").textContent = "";

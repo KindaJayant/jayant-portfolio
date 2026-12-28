@@ -1,12 +1,13 @@
 import { analyze, sample } from "./engine.mjs";
 import { $, table, metrics, output, el } from "./ui.mjs";
 $("app").innerHTML =
-  `<nav><button id="standard">Pool saturation</button><button id="noise">Unrelated release</button><button id="ongoing">No rollback</button></nav>
-<div class="grid"><div><section><h2>Signal review</h2><label>Service<select id="service"></select></label><label>Lookback and recovery window<select id="window"><option value="10">10 min</option><option value="2">2 min</option><option value="30">30 min</option></select></label>
-<p id="summary" aria-live="polite"></p><ol id="signals"></ol><div id="phases"></div></section>
-<section><h2>Handoff</h2><pre id="notes"></pre><button id="copy">Copy incident notes</button></section></div>
-<section><h2>Event stream</h2><div id="metrics"></div><div id="timeline"></div></section></div>
-<details><summary>Edit synthetic events</summary><label>Single day · HH:MM | service | deploy, rollback, db, error or ok | detail<textarea id="raw" rows="12"></textarea></label><button id="parse">Load events</button></details>`;
+  `<nav><button id="standard">Pool saturation</button><button id="noise">Unrelated release</button><button id="ongoing">No rollback</button></nav><section><div class="tools"><label>Service<select id="service"></select></label><label>Window<select id="window"><option value="10">10 min</option><option value="2">2 min</option><option value="30">30 min</option></select></label><div id="metrics"></div></div><div id="trace" aria-hidden="true"></div></section><div class="grid"><section><h2>Event stream</h2><div id="timeline"></div></section><aside><h2>Investigation</h2><p id="summary" aria-live="polite"></p><ol id="signals"></ol><div id="phases"></div><details><summary>Handoff notes</summary><pre id="notes"></pre><button id="copy">Copy notes</button></details></aside></div><details><summary>Edit events</summary><label>One UTC day · HH:MM | service | deploy, rollback, db, error or ok | detail<textarea id="raw" rows="12"></textarea></label><button id="parse">Load events</button></details>`;
+const tabs = document.querySelectorAll("nav button");
+function active(button) {
+  for (const t of tabs) t.setAttribute("aria-pressed", String(t === button));
+}
+active(tabs[0]);
+for (const t of tabs) t.addEventListener("click", () => active(t));
 let events;
 function render() {
   const r = analyze({
@@ -33,6 +34,40 @@ function render() {
     ["Period", "Errors", "Requests"],
     r.phases.map(([p, n, t]) => [p, t ? n : "—", t]),
   );
+
+  const clock = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+  const trace = $("trace");
+  trace.replaceChildren();
+  if (r.timeline.length) {
+    const start = r.timeline[0][0],
+      end = r.timeline.at(-1)[0];
+    for (const type of ["deploy", "db", "error", "rollback", "ok"]) {
+      const lane = el("div", type),
+        rail = el("div", "");
+      lane.className = "lane";
+      for (const [time, , kind, detail] of r.timeline)
+        if (kind === type) {
+          const dot = el("i", "");
+          dot.className = kind;
+          dot.title = time + " " + detail;
+          dot.style.left =
+            ((clock(time) - clock(start)) /
+              Math.max(1, clock(end) - clock(start))) *
+              100 +
+            "%";
+          rail.append(dot);
+        }
+      lane.append(rail);
+      trace.append(lane);
+    }
+    const ticks = el("div", "");
+    ticks.className = "ticks";
+    ticks.append(el("span", start), el("span", end));
+    trace.append(ticks);
+  }
+  $("timeline")
+    .querySelectorAll("td:nth-child(2)")
+    .forEach((cell) => (cell.className = cell.textContent));
   $("notes").textContent = [
     $("service").value + " / UTC",
     r.summary,
