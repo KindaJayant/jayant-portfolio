@@ -1,0 +1,77 @@
+name: Live portfolio audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [live-audit-ci]
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund --ignore-scripts lighthouse@13
+      - name: Measure production pages
+        run: |
+          mkdir reports
+          for path in home databridge incident-atlas evalforge desktop; do
+            url=https://jayantsinghbisht.vercel.app/
+            options=""
+            case "$path" in
+              home) ;;
+              desktop) options="--preset=desktop" ;;
+              *) url="${url}projects/$path/" ;;
+            esac
+            ./node_modules/.bin/lighthouse "$url" $options --chrome-flags="--headless" --quiet --output=json --output-path=reports/$path.json
+            node - "$path" <<'NODE'
+          const name=process.argv[2], r=require('./reports/'+name+'.json')
+          if (r.runtimeError) throw Error(r.runtimeError.message)
+          const scores=Object.entries(r.categories).map(([key,c])=>[key,Math.round(100*c.score)])
+          const timings=['first-contentful-paint','largest-contentful-paint','total-blocking-time','cumulative-layout-shift','speed-index'].map(k=>r.audits[k]?.displayValue)
+          console.log('MEASURE',name,JSON.stringify(Object.fromEntries(scores)),JSON.stringify(timings))
+          console.log('CHECK',name,Object.values(r.audits).filter(x=>x.score===0).map(x=>x.id).join(','))
+          NODE
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: reports/
+          retention-days: 7
+  safari:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'selenium>=4.30,<5'
+      - name: Test deployed site in Safari on disposable runner
+        run: |
+          sudo safaridriver --enable
+          python - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.support.ui import WebDriverWait
+          import shutil
+          from selenium.webdriver.safari.service import Service
+          driver=webdriver.Safari(service=Service(executable_path=shutil.which('safaridriver')))
+          try:
+              print('SAFARI',driver.capabilities['browserVersion'])
+              for route, selector, button, expected in [
+                 ('#ai-cost','#ai-cost[open]',None,'OpenRouter'),
+                 ('projects/databridge/','table','clean','230.20'),
+                 ('projects/incident-atlas/','table','ongoing','No rollback'),
+                 ('projects/evalforge/','table','v1','Eligible')]:
+                  driver.get('https://jayantsinghbisht.vercel.app/'+route)
+                  wait=WebDriverWait(driver,15)
+                  wait.until(lambda d:d.find_element(By.CSS_SELECTOR,selector).is_displayed())
+                  if button: driver.find_element(By.ID,button).click()
+                  wait.until(lambda d:expected in d.find_element(By.TAG_NAME,'body').text)
+                  assert driver.execute_script('return document.documentElement.scrollWidth <= innerWidth')
+                  print('PASS',route)
+          finally: driver.quit()
+          PY
