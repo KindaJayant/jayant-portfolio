@@ -380,3 +380,20 @@ summary { cursor: pointer; }
   .side nav .toc a::before { display: none; }
   .side .socials { margin-top: 16px; }
 }
+
+/* Use section headings for assistive navigation at every breakpoint. */
+@media (min-width: 1001px) {
+  .block-title {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+.toc a { color: var(--soft); }
+.toc a[aria-current="true"] { color: var(--accent); }
+.line a, .story a, #paper a { text-decoration: underline; text-underline-offset: .18em; }
+h2.tag { font-size: inherit; }

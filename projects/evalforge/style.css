@@ -210,3 +210,6 @@ section {
 th {
   border-top: 2px solid var(--ink);
 }
+
+/* Keep the footer below the workspace while the module loads. */
+#app:has(> noscript) { min-height: 100vh; }
