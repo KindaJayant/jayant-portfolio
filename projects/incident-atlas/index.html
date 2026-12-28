@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/projects/incident-atlas/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Incident Atlas · Investigate a checkout outage</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M1 12h5l4-9 4 18 4-9h5" /></svg
+        >Incident Atlas</strong
+      ><a href="https://github.com/KindaJayant/incident-atlas">Source ↗</a>
+    </header>
+    <main>
+      <small>Interactive demo · Synthetic data</small>
+      <h1>Investigate a checkout outage</h1>
+      <p>
+        Trace errors across releases, application logs and database events. All
+        timestamps are UTC.
+      </p>
+      <div id="app"></div>
+      <p role="status" id="status"></p>
+      <footer>
+        Edits stay in this browser. Use fictional data only.
+        <button id="download">Export JSON ↓</button>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

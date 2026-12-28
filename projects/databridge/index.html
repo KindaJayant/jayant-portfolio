@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head><base href="/projects/databridge/">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DataBridge · Reconcile a payment file</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <strong
+        ><svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M2 5h17l-4-4M22 19H5l4 4M4 10v4m16-4v4" /></svg
+        >DataBridge</strong
+      ><a href="https://github.com/KindaJayant/databridge">Source ↗</a>
+    </header>
+    <main>
+      <small>Interactive demo · Synthetic data</small>
+      <h1>Reconcile a payment file</h1>
+      <p>
+        Map the columns, inspect exceptions and apply a batch to a local ledger.
+      </p>
+      <div id="app"></div>
+      <p role="status" id="status"></p>
+      <footer>
+        Edits stay in this browser. Use fictional data only.
+        <button id="download">Export JSON ↓</button>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>
