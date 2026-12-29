@@ -97,7 +97,66 @@ export function explore(data, codes) {
       rs(series[0].line[i].paid) +
       " paid in. Drag to inspect each month.";
   }
+  let measuredDay;
+  const lengths = [12, 36, 60, 84, 120];
+  function horizons() {
+    if (measuredDay === day) return;
+    measuredDay = day;
+    const board = $("horizons");
+    board.innerHTML =
+      "<div>Fund</div>" +
+      lengths.map((h) => "<span>" + h / 12 + "y</span>").join("");
+    for (const k of codes) {
+      const rates = lengths.map((h) => {
+        const { samples, wins } = history(data[k], h, day, amount);
+        return { loss: samples.length - wins, total: samples.length, h };
+      });
+      if (k === 119132)
+        $("contrast").textContent =
+          "On day " +
+          day +
+          ", HDFC Gold finished below contributions in " +
+          rates[0].loss +
+          " of " +
+          rates[0].total +
+          " one-year periods and " +
+          rates[2].loss +
+          " of " +
+          rates[2].total +
+          " five-year periods. A single reliability badge would hide that difference.";
+      const name = document.createElement("div");
+      name.textContent = funds[k];
+      board.append(name);
+      for (const { loss, total, h } of rates) {
+        const b = document.createElement("button");
+        b.title =
+          funds[k] +
+          " · " +
+          h / 12 +
+          " years · " +
+          loss +
+          " losses in " +
+          total +
+          " windows";
+        b.setAttribute("aria-label", b.title);
+        b.textContent = loss ? ((100 * loss) / total).toFixed(1) + "%" : "0%";
+        b.style.background = loss
+          ? "rgba(216,109,62," +
+            Math.min(0.64, 0.1 + (loss / total) * 1.8) +
+            ")"
+          : "#17332e";
+        b.onclick = () => {
+          $("riskSpan").value = h;
+          risk();
+          $("riskSpan").focus();
+          $("reliability").scrollIntoView();
+        };
+        board.append(b);
+      }
+    }
+  }
   function risk() {
+    horizons();
     const h = num("riskSpan");
     const result = codes.map((k) => {
       const { samples, wins } = history(data[k], h, day, amount);

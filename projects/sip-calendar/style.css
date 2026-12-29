@@ -405,3 +405,41 @@ th {
     font-size: 44px;
   }
 }
+#horizons {
+  display: grid;
+  grid-template-columns: 2fr repeat(5, 1fr);
+  gap: 5px;
+  font-size: 15px;
+  align-items: center;
+  margin: 18px 0;
+}
+#horizons span {
+  text-align: center;
+  color: var(--fog);
+}
+#horizons button {
+  padding: 12px 0;
+  border: 1px solid transparent;
+}
+#horizons button:hover,
+#horizons button:focus-visible {
+  border-color: var(--sea);
+}
+@media (max-width: 640px) {
+  #horizons {
+    font-size: 12px;
+    gap: 3px;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #horizons div {
+    grid-column: 1/-1;
+    padding-top: 6px;
+  }
+  #horizons div:first-child {
+    display: none;
+  }
+  #horizons button {
+    font-size: 12px;
+    padding: 8px 0;
+  }
+}

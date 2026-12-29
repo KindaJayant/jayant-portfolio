@@ -318,6 +318,7 @@ test("SIP history, skipped cash, broker queues and filing checks", async ({
   await page.setViewportSize({ width: 390, height: 850 });
   await page.goto("/projects/sip-calendar/");
   await expect(page.locator("#riskRows > div")).toHaveCount(10);
+  await expect(page.locator("#horizons button")).toHaveCount(45);
   await expect(page.locator("#sample")).toContainText("108 overlapping");
   await page.locator("#amount").selectOption("10000");
   await page.locator("#span").selectOption("120");
