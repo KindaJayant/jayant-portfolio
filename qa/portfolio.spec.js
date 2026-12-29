@@ -135,7 +135,7 @@ test("bank histories and role filters", async ({ page }) => {
   await expect(page.locator("#contrast")).toContainText("different banks");
 });
 test("judge study costs and selection", async ({ page }) => {
-  await page.goto("/projects/trace-review/");
+  await page.goto("/projects/trace-review/research.html");
   await expect(page.locator("#scores tr")).toHaveCount(4);
   await expect(page.locator("#judge option:checked")).toHaveText("GLM-5.2");
   await page.locator("#mix").fill("1000");
@@ -146,7 +146,7 @@ test("judge study costs and selection", async ({ page }) => {
 test("review a disputed grade without attributing an unknown trace", async ({
   page,
 }) => {
-  await page.goto("/projects/trace-review/");
+  await page.goto("/projects/trace-review/research.html");
   await expect(page.locator("#trace")).toContainText("tr_04c21");
   await page.locator("#appeal").click();
   await page.locator("#why").fill("Wrong time period");
@@ -176,7 +176,7 @@ test("mobile comparison chart and grading breakdown", async ({ page }) => {
       ),
     );
   expect(Math.max(...y)).toBeLessThan(6);
-  await page.goto("/projects/trace-review/");
+  await page.goto("/projects/trace-review/research.html");
   await page.locator("#judge").selectOption("2");
   await expect(page.locator("#total")).toContainText("67.7%");
   await expect(page.locator("#tasks")).toContainText("62.6%");
@@ -189,7 +189,7 @@ test("replay, candidate comparison and retry guardrails", async ({ page }) => {
   await expect(page.locator("#runs")).toContainText("7.52");
   await page.locator("#period").selectOption("12");
   await expect(page.locator("#audit tr")).toHaveCount(192);
-  await page.goto("/projects/trace-review/");
+  await page.goto("/projects/trace-review/research.html");
   await expect(page.locator("#candidate .rank").first()).toContainText("Astra");
   await page.locator("#domain").selectOption("3");
   await expect(page.locator("#candidate .rank").first()).toContainText("Neon");
@@ -199,4 +199,46 @@ test("replay, candidate comparison and retry guardrails", async ({ page }) => {
   await expect(page.locator("#outcome")).toContainText("Don’t pay again");
   await page.locator("#ledger").selectOption("clear");
   await expect(page.locator("#outcome")).toContainText("Offer another attempt");
+});
+test("review recorded replies and export a pilot decision", async ({
+  page,
+}) => {
+  await page.goto("/projects/trace-review/");
+  await expect(page.locator("#stats")).toContainText("8/12");
+  await expect(page.locator("#stats")).toContainText("12/12");
+  await page.locator("#changes").click();
+  await expect(page.locator("#queue button")).toHaveCount(4);
+  await page.locator("#block").click();
+  await expect(page.locator("#status")).toContainText("reason");
+  await page.locator("#reason").fill("Check the debit wording");
+  await page.locator("#block").click();
+  await expect(page.locator("#decision")).toHaveText("Hold release");
+  await page.locator("#all").click();
+  for (let i = 0; i < 12; i++) await page.locator("#approve").click();
+  await expect(page.locator("#decision")).toHaveText("Ready for pilot");
+  const result = page.waitForEvent("download");
+  await page.locator("#export").click();
+  expect((await result).suggestedFilename()).toBe("trace-review.json");
+});
+test("mobile import and unsafe recommendation", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 840 });
+  await page.goto("/projects/trace-review/");
+  await expect(page.locator("#question")).toContainText("1,490");
+  const item = require("../projects/trace-review/example.json")[0];
+  const upload = (rows) =>
+    page
+      .locator("#file")
+      .setInputFiles({
+        name: "cases.json",
+        mimeType: "application/json",
+        buffer: Buffer.from(JSON.stringify(rows)),
+      });
+  await upload([item, item]);
+  await expect(page.locator("#error")).toContainText("Duplicate");
+  await upload([{ ...item, after: item.before }]);
+  await expect(page.locator("#decision")).toHaveText("Hold release");
+  await page.locator("#approve").click();
+  await expect(page.locator("#decision")).toHaveText("Hold release");
+  await page.locator("#todo").click();
+  await expect(page.locator("#queue")).toContainText("No matching");
 });

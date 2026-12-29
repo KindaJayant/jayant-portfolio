@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    
+    <title>Trace Review · Jayant Singh Bisht</title>
+    <meta
+      name="description"
+      content="Explore a payment support policy, comparison of AI candidates and a workflow to catch unsafe retries."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../research.css" />
+  </head>
+  <body class="study ai" id="top">
+    <div class="mast">
+      <b>Jayant Singh Bisht</b
+      ><span class="edition"
+        >Product research &nbsp; / &nbsp; 02 &nbsp; Trace Review</span
+      ><a href="/#projects">← Portfolio</a>
+    </div>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="kicker">Fintech AI · December 2026</div>
+          <h1>Should I <em>pay again?</em></h1>
+          <p>
+            A shopper sees “failed” after a ₹1,490 debit. A confident AI reply
+            could cost them a second payment. I designed a release test for the
+            assistant that answers them.
+          </p>
+          <a href="#policy">Test the policy ↓</a
+          ><a href="#review">Audit a reply ↓</a>
+        </div>
+        <figure class="art">
+          <div class="cap">Candidate models · Surge AI</div>
+          <h3>Two tasks, two leaders</h3>
+          <div class="filters">
+            <label
+              >Benchmark<select id="domain">
+                <option value="2">Complex instructions</option>
+                <option value="3">Accounting agents</option>
+              </select></label
+            >
+          </div>
+          <div id="candidate" aria-live="polite"></div>
+          <p class="caption">
+            Published scores · 29 Dec 2026 snapshot<br /><a
+              href="https://surgehq.ai/benchmarks/complex-constraints"
+              >ComplexConstraints</a
+            >
+            ·
+            <a href="https://surgehq.ai/benchmarks/dayjob-accounting">DAYJOB</a>
+            · <a href="candidates.csv" download>CSV ↓</a>
+          </p>
+        </figure>
+      </div>
+      <section class="chapter" id="policy">
+        <div class="kicker">Product decision · Proposed design</div>
+        <h2>The model can explain a decision. It cannot authorise a retry.</h2>
+        <p>
+          Astra leads Neon by 5 points on
+          <a href="https://github.com/surge-ai/complex-constraints"
+            >75 instruction-following prompts</a
+          >. Neon leads Astra by 1.6 points on
+          <a href="https://surgehq.ai/benchmarks/dayjob-accounting"
+            >50 accounting assignments</a
+          >. The settings differ by provider. Neither benchmark tests payment
+          safety. I’d shortlist both for a blinded support evaluation, with Opus
+          as a third comparison.
+        </p>
+        <p>
+          <a
+            href="https://razorpay.com/docs/payments/payments/late-authorisation/"
+            >Razorpay documents late authorisations</a
+          >
+          after interrupted payments. A failure screen alone is weak evidence.
+          I’d let a server check the order, all its attempts and the latest
+          provider response. The assistant can translate an approved message,
+          while the checkout controls the action.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <h3>Replay a payment state</h3>
+            <span class="cap">Synthetic · no payment requests</span>
+          </div>
+          <div class="filters">
+            <label
+              >Provider result<select id="status">
+                <option value="unknown">No final response</option>
+                <option value="failed">Confirmed technical decline</option>
+                <option value="paid">Captured</option>
+                <option value="business">Account limit reached</option>
+              </select></label
+            >
+            <label
+              >Order reconciliation<select id="ledger">
+                <option value="debit">Unresolved debit</option>
+                <option value="clear">No debit or open attempt</option>
+                <option value="settled">Order already paid</option>
+                <option value="stale">Stale status</option>
+              </select></label
+            >
+          </div>
+          <div id="outcome" aria-live="polite"></div>
+          <p class="caption">
+            A deterministic prototype. Only one of 16 input combinations enables
+            another attempt. The combinations are test cases, not estimates of
+            customer frequency.
+          </p>
+          <details>
+            <summary>Inspect all 16 policy checks</summary>
+            <div id="checks"></div>
+          </details>
+        </div>
+        <h3>What would earn a launch?</h3>
+        <p>
+          First compare a fixed template with model-written explanations on
+          identical, redacted payment histories. Hide the model name. Ask
+          support reviewers to flag unsupported refund dates, invented payment
+          status, requests for a PIN and unsafe retries. A single critical error
+          blocks that version. If a template performs just as well, ship the
+          template.
+        </p>
+        <p>
+          For an online pilot, keep the same action in both groups and randomise
+          only the explanation by customer. Measure repeat contacts within 24
+          hours and orders paid exactly once. Pause on any duplicate charge
+          linked to the flow. Reconcile delayed events before declaring a
+          winner.
+        </p>
+        <p class="note">
+          <b>Evidence boundary.</b> The model scores are external. The policy
+          below the chart is my design. No candidate has been evaluated here on
+          actual customer messages.
+          <a href="/projects/second-attempt/#test"
+            >Why I rejected bank rankings as a retry signal ↗</a
+          >
+        </p>
+      </section>
+      <section class="chapter" id="bench">
+        <div class="kicker">01 &nbsp; / &nbsp; Cost and reliability</div>
+        <h2>Who audits the assistant?</h2>
+        <p>
+          These four models were tested as graders in a separate September
+          experiment. I’d use the results to budget offline review. They say
+          nothing about how well the three newer candidates above handle UPI.
+        </p>
+        <figure class="art">
+          <div class="row">
+            <span class="cap">Balanced agreement</span
+            ><select id="judge" aria-label="Select judge"></select>
+          </div>
+          <div id="total" aria-live="polite"></div>
+          <div id="tasks"></div>
+          <div class="row" id="ops"></div>
+          <p class="caption">
+            <a
+              href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+              >Elastic Observability Labs · Tables 2–3</a
+            >
+            · 3,301 cases<br />Tested 16–19 Sep 2026 · Published 11 Dec 2026
+          </p>
+        </figure>
+        <p>
+          Elastic tested 30 judges. These are the four candidates with detailed
+          results in its cost and performance tables. Change the monthly
+          workload to compare spending at the study’s observed token mix.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <label for="mix">Completed judgments per month</label
+            ><output id="share" for="mix"></output>
+          </div>
+          <input
+            id="mix"
+            type="range"
+            min="1000"
+            max="1000000"
+            step="1000"
+            value="100000"
+          />
+          <div class="row cap"><span>1,000</span><span>1 million</span></div>
+          <div id="bars" aria-live="polite"></div>
+          <button id="original">Reset to 100,000</button>
+        </div>
+        <p class="caption">
+          Estimates use September 2026 Elastic hosted inference prices and the
+          mean cost of a non-empty response. They exclude retries, human review
+          and changes in token usage. Current provider pricing may differ.
+        </p>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Study results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Balanced agreement</th>
+                <th>Non-empty</th>
+                <th>Mean time</th>
+                <th>USD / result</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p class="note">
+          For overnight evaluations I’d pilot GLM-5.2. At 100,000 completed
+          judgments it would save an estimated $632 a month versus Opus. For a
+          reviewer waiting on one answer, Opus returned a result 2.15 seconds
+          faster on average. I’d test both on the team’s own disputed releases
+          before letting either block one.
+        </p>
+        <details>
+          <summary>How the study measured agreement</summary>
+          <p>
+            Elastic used 1,000 JudgeSense cases across coherence, factuality and
+            relevance, plus 2,301 MT-Bench comparisons. It tested two
+            temperatures. Of 198,060 planned runs, 195,892 returned non-empty
+            responses. A non-empty response can still have an unusable verdict.
+          </p>
+          <p>
+            The overall score gives each task equal weight and balances the
+            reference labels within each task. It cannot be multiplied by 3,301
+            to count correct answers. The two dataset scores in the chart are
+            reported separately. The 0.1-point gap alone does not establish a
+            reliable advantage.
+          </p>
+        </details>
+        <p class="caption">
+          <a
+            href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+            >Elastic Observability Labs · Tables 2–3 and Figure 5 ↗</a
+          >
+          &nbsp; <a href="judges.csv" download>Download study subset ↓</a>
+        </p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">02 &nbsp; / &nbsp; Failure analysis</div>
+        <h2>When people saw a tie, judges usually picked a winner.</h2>
+        <p>
+          Across
+          <a
+            href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+            >Elastic’s judges (Figure 5)</a
+          >, only 20.5% of human-labelled ties stayed ties. A release dashboard
+          that counts wins could make a small wording change look like a
+          meaningful improvement.
+        </p>
+        <figure class="panel">
+          <figcaption>Model verdicts on human ties · MT-Bench</figcaption>
+          <div class="tie" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="legend">
+            <b>A wins · 43.3%</b><span>Tie · 20.5%</span
+            ><span>B wins · 36.2%</span>
+          </div>
+        </figure>
+        <p>
+          Humans disagreed too. When the remaining votes indicated a tie, the
+          held-out voter also picked a tie in 57.6% of eligible cases. That
+          comparison covers cases with multiple annotations. The chart pools
+          model decisions and does not describe any one judge.
+        </p>
+        <p class="note">
+          Before a rollout, I’d swap answer order, flag reversals for review and
+          sample consistent picks to catch confident mistakes. Track how often
+          human reviewers overturn apparent wins, alongside review time and
+          cost.
+        </p>
+      </section>
+      <section id="brief">
+        <span>03 &nbsp; / &nbsp; From benchmark to bug report</span>
+        <h2>A useful score needs a way back to the evidence.</h2>
+        <p>
+          A custom grader sent audit references with its results. The evaluation
+          pipeline kept the score and discarded those references. If two
+          assertions shared a prompt, reviewers could not reliably match a
+          disputed grade to the right external record.
+        </p>
+        <div class="split">
+          <div>
+            <h3>What shipped</h3>
+            <p>
+              I contributed
+              <a href="https://github.com/promptfoo/promptfoo/pull/8330"
+                >Promptfoo PR #8330</a
+              >
+              in response to
+              <a href="https://github.com/promptfoo/promptfoo/issues/8148"
+                >issue #8148</a
+              >. Custom rubric metadata can now travel with individual assertion
+              results. Providers that omit it keep working.
+            </p>
+          </div>
+          <div>
+            <h3>What I’m proposing</h3>
+            <p>
+              Give reviewers a queue of disputed assertions. Preserve the
+              reference, distinguish missing evidence from a bad answer and
+              export the decision. This interface is a separate prototype. The
+              sample cases are fictional.
+            </p>
+          </div>
+        </div>
+        <h3>Why this scope?</h3>
+        <p>
+          A full trace viewer would duplicate the provider’s existing tooling
+          and risk exposing customer prompts. Start with the ID and the minimum
+          evidence needed to make a decision. If a reference is missing, send it
+          to instrumentation review. Never infer a reference from the nearest
+          timestamp.
+        </p>
+        <h3>How I’d test it</h3>
+        <p>
+          Give reviewers matched sets of disputed grades, alternating between a
+          raw export and this queue. Use separate cases of comparable difficulty
+          to avoid memory effects. Measure median time to a correct disposition.
+          Have a second reviewer check decisions without knowing which interface
+          was used.
+        </p>
+        <h3>Rollout decision</h3>
+        <p>
+          I’d require at least 20% lower median review time without lower
+          agreement with the independent reviewer. Stop on a wrong trace
+          association or a sensitive field in an export. Review missing-ID cases
+          separately so skipping difficult work cannot improve the headline
+          result.
+        </p>
+        <p>
+          One issue establishes a workflow gap. It does not establish demand for
+          a standalone product. Before investing in shared queues or
+          integrations, I’d interview teams running custom graders and observe
+          their last disputed evaluation.
+        </p>
+        <a
+          href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues"
+          >Reference workflow · Langfuse annotation queues ↗</a
+        >
+      </section>
+      <section class="chapter" id="review">
+        <div class="kicker">04 &nbsp; / &nbsp; Review workflow</div>
+        <h2>Catch an unsafe retry.</h2>
+        <p>
+          The first answer trusts a failure screen despite an unresolved debit.
+          Read the source and decide whether to uphold the grade. Inspect the
+          record to see which assertion supplied the reference.
+        </p>
+        <p class="caption">
+          Three fictional examples, separate from the Elastic study. The queue
+          runs locally. No account or API key required.
+        </p>
+        <div class="toolbar">
+          <div><b id="mode">Sample run</b> <small id="progress"></small></div>
+          <div>
+            <label for="load">Import JSON</label
+            ><input id="load" type="file" accept=".json" /><button id="export">
+              Export decisions
+            </button>
+          </div>
+        </div>
+        <div id="warning" role="status"></div>
+        <div class="desk">
+          <nav id="queue" aria-label="Grades to review"></nav>
+          <article>
+            <div class="between">
+              <small id="ref"></small><b id="verdict"></b>
+            </div>
+            <h2 id="question"></h2>
+            <small>Source excerpt</small>
+            <blockquote id="source"></blockquote>
+            <small>Model answer</small>
+            <p id="answer"></p>
+            <small>Grader’s explanation</small>
+            <p id="reason"></p>
+            <div class="trace">
+              <span id="trace"></span
+              ><button id="inspect">Inspect record</button>
+            </div>
+            <pre id="record" hidden></pre>
+            <div class="controls">
+              <button id="agree">Uphold grade</button
+              ><button id="appeal">Dispute grade</button
+              ><button id="missing">Flag missing trace</button>
+            </div>
+            <form hidden id="note">
+              <label for="why">What did the grader miss?</label
+              ><textarea id="why" required maxlength="400" rows="2"></textarea
+              ><button>Save dispute</button>
+            </form>
+            <p id="decision" aria-live="polite"></p>
+          </article>
+        </div>
+        <div class="foot">
+          <button id="reset">Restart sample</button
+          ><small
+            >Local session only. Export your decisions before leaving.</small
+          >
+        </div>
+        <details>
+          <summary>How to review your own cases</summary>
+          <p>
+            Download the <a href="sample.json" download>sample JSON</a>. Each
+            item pairs a question, a source excerpt and an answer with a
+            Promptfoo-style gradingResult. Map your export to this shape. The
+            importer expands componentResults into one review per assertion and
+            reads traceId or uploadId from the component’s metadata. Up to 100
+            assertions. Use sanitised data.
+          </p>
+          <p>
+            Files stay in memory. The decision export omits original questions,
+            answers, source text and raw metadata. Review IDs and free-text
+            notes before sharing.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top ↑</a
+      ><a href="/projects/second-attempt/">Read the UPI study →</a>
+    </footer>
+    <script type="module" src="bench.mjs"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
