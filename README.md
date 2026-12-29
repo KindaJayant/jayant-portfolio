@@ -13,7 +13,7 @@ Check direct article links, tab order, focus, theme, zoom, mobile widths, print 
 ## Featured projects
 
 - [Indian Banking Observatory](projects/indian-banking-observatory/) compares bank reliability by payment use case.
-- [Trace Review](projects/trace-review/) compares two runs on the same synthetic support cases.
+- [The SIP Calendar](projects/sip-calendar/) tests a date recommendation against future NAVs across four Indian funds.
 
 The portfolio also serves three browser demos at /projects/ with matching stateless POST functions under /api/. Each repository has a standalone Node server, input fixture and regression tests. DataBridge stores its demo ledger in local browser storage. Incident Atlas and EvalForge keep edits in memory.
 

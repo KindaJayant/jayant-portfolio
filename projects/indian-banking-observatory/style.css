@@ -334,3 +334,42 @@ article strong {
     gap: 6px;
   }
 }
+#historyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+#historyGrid > div {
+  padding: 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#historyGrid svg {
+  width: 100%;
+  display: block;
+  margin: 12px 0;
+}
+.sparkTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 16px;
+}
+.sparkTitle b,
+#monthText {
+  color: var(--second);
+  font-variant-numeric: tabular-nums;
+}
+.sparkTitle:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+#focusMonth {
+  display: block;
+  width: 100%;
+  height: 32px;
+  accent-color: var(--second);
+}

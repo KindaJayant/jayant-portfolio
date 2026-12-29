@@ -136,6 +136,7 @@ $("app").insertAdjacentHTML(
 <div id="intro"><h1>Did every order get paid?</h1><p id="story">Your shop recorded five orders. The bank shows five deposits for the same total. Check the payment IDs to see what went wrong.</p></div>
 <section id="files" hidden><h2>Choose two CSV files</h2><p>Use fictional data. Both files need the header <code>payment,account,amount</code> and up to 500 rows with amounts in rupees. Files stay in your browser.</p><div class="sources"><div><label>1. Shop orders<input type="file" id="left" accept=".csv"></label><textarea aria-label="Order CSV" rows="5" id="orders" maxlength="50000"></textarea></div><div><label>2. Bank deposits<input type="file" id="right" accept=".csv"></label><textarea aria-label="Bank CSV" rows="5" id="bank" maxlength="50000"></textarea></div></div><p id="readError" role="status"></p></section>
 <div id="receipts"><div><span>Shop orders</span><b id="due"></b><small id="orderN"></small></div><div><span>Bank deposits</span><b id="paid"></b><small id="paidN"></small></div></div>
+<div id="flow" hidden></div>
 <div id="counts" aria-live="polite"></div>
 <section id="guide"><div class="guidebar"><span id="step"></span><button id="next">Next issue →</button></div><div aria-live="polite"><h2 id="explain"></h2><p id="action"></p></div></section>
 <section class="audit"><div class="auditHead"><h2>Payment details</h2><button id="only">Show all payments</button></div><div id="diff"></div><div class="row"><button id="repair">See corrected example</button><button id="report">Download report ↓</button></div></section>`,
@@ -194,7 +195,7 @@ function explain(x) {
 function review() {
   $("diff").replaceChildren();
   for (const id of ["report", "only"]) $(id).disabled = true;
-  for (const id of ["receipts", "guide"]) $(id).hidden = true;
+  for (const id of ["receipts", "guide", "flow"]) $(id).hidden = true;
   $("repair").hidden = custom;
   try {
     if (
@@ -219,6 +220,13 @@ function review() {
       $(id).textContent = money(a.reduce((s, v) => s + v.amount, 0));
       $(n).textContent = a.length + " " + unit + (a.length === 1 ? "" : "s");
     }
+    const under = (r.gross - r.net) / 2,
+      over = (r.gross + r.net) / 2;
+    $("flow").hidden = !count;
+    $("flow").innerHTML =
+      `<div class="flowLabel"><b>${money(under)} short</b><b>${money(over)} extra</b></div>
+    <div class="tracks"><div><i style="width:${(100 * under) / Math.max(1, under, over)}%"></i></div><div><i style="width:${(100 * over) / Math.max(1, under, over)}%"></i></div></div>
+    <p>${under && over ? money(Math.min(under, over)) + " on each side cancels out in the total. " : ""}Short and extra amounts compare payment IDs. A wrong account can still balance.</p>`;
     $("counts").textContent = count
       ? (r.net === 0
           ? "Same total, but "

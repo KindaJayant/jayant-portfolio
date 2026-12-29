@@ -214,3 +214,54 @@ tabs(
       "Unpaid · The provider confirmed a technical decline. No debit or other attempt is outstanding. Another payment is available.",
     ][i]),
 );
+
+// Show the full distribution behind the median, using a common baseline.
+const paths = series
+  .map(([name, ...rates]) => {
+    const values = rates.map((r) => Math.round(+r * 100)),
+      sorted = [...values].sort((a, b) => a - b);
+    return {
+      name,
+      values,
+      median: (sorted[5] + sorted[6]) / 2,
+      peak: sorted[11],
+    };
+  })
+  .sort((a, b) => a.median - b.median);
+const dates = [
+  "Dec 2025",
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov 2026",
+];
+function drawHistory() {
+  const index = +$("focusMonth").value;
+  const scale = Math.ceil(Math.max(...paths.map((x) => x.peak)) / 10) * 10;
+  $("focusMonth").setAttribute("aria-valuetext", dates[index]);
+  $("monthText").textContent =
+    dates[index] + (index > 0 && index < 11 ? " 2026" : "");
+  $("historyGrid").innerHTML = paths
+    .map(({ name, values, median, peak }) => {
+      const points = values.map((v, i) => [8 + i * 24, 100 - (90 * v) / scale]);
+      const line = points.map((p) => p.join(",")).join(" ");
+      return `<div><div class="sparkTitle">${name} <b>${values[index]}</b></div>
+ <svg viewBox="0 0 280 110" role="img" aria-label="${name}, monthly declines per ten thousand: ${values.join(", ")}">
+ <path d="M8 10H272M8 55H272M8 100H272" stroke="var(--line)"/>
+ <polygon points="8,100 ${line} 272,100" fill="var(--ink)" opacity=".09"/>
+ <polyline points="${line}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+ <path d="M${points[index][0]} 6V100" stroke="var(--second)" stroke-dasharray="3 3"/>
+ <circle cx="${points[index][0]}" cy="${points[index][1]}" r="5" fill="var(--second)"/>
+ </svg><div class="sparkTitle">Median ${median}<span>Peak ${peak} · ${dates[values.indexOf(peak)]}</span></div></div>`;
+    })
+    .join("");
+}
+$("focusMonth").oninput = drawHistory;
+drawHistory();
