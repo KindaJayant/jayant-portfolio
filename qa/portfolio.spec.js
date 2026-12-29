@@ -354,6 +354,7 @@ test("research navigation, compact mastheads and monthly trends", async ({
   await expect(page.locator("#ranking svg")).toHaveCount(0);
   await page.goto("/projects/sip-calendar/");
   await expect(page.locator("#asof")).toHaveText("2026-11");
+  await expect(page.locator(".chapters [aria-current]")).toHaveText("Growth");
   await page.locator("#wealth svg").click({ position: { x: 54, y: 100 } });
   await expect(page.locator("#asof")).toHaveText("2021-12");
 });

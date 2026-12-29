@@ -437,3 +437,9 @@ section,
     field-sizing: fixed;
   }
 }
+
+@media(max-width:720px) {
+  nav.chapters {justify-content:space-between;column-gap:5px}
+  #lines label {column-gap:10px}
+  #lines select {text-overflow:ellipsis}
+}
