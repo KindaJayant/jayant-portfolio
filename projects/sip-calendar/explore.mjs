@@ -89,8 +89,9 @@ export function explore(data, codes) {
     );
     ids.forEach((id, j) => {
       $("v" + id).textContent = rs(series[j].line[i].value);
-      $("d" + id).textContent = "Full window drawdown " + pc(series[j].draw);
+      $("d" + id).textContent = "Max NAV drop " + pc(series[j].draw);
     });
+    $("asof").textContent = dates[i];
     $("pointLabel").textContent =
       dates[i] +
       "  ·  Dashed line = " +
@@ -344,6 +345,24 @@ export function explore(data, codes) {
     $(id).onchange = render;
   $("sort").onchange = $("riskSpan").onchange = risk;
   $("point").oninput = curve;
+  function inspect(event) {
+    const box = $("wealth").getBoundingClientRect();
+    const next = Math.round(
+      Math.min(
+        1,
+        Math.max(0, (event.clientX - box.left - 54) / (box.width - 62)),
+      ) *
+        (n - 1),
+    );
+    if (next !== num("point")) {
+      $("point").value = next;
+      curve();
+    }
+  }
+  $("wealth").onpointerdown = inspect;
+  $("wealth").onpointermove = (e) => {
+    if (e.pointerType === "mouse" || e.buttons) inspect(e);
+  };
   for (const id of ["skip", "pausedFund", "length"])
     $(id).onchange = () => pause();
   $("shock").onclick = () => pause(true);
