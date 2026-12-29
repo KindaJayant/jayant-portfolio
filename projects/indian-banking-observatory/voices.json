@@ -1,0 +1,74 @@
+[
+  [
+    "Uncertain status",
+    "Reddit · r/UPI",
+    "A debit survives a failure message",
+    "An SBI customer reported that a transfer to HDFC failed in the app but still appeared as a debit on their statement.",
+    "Show both the debit and recipient status. Keep a reference and next check time visible.",
+    "https://www.reddit.com/r/UPI/comments/1sxslvt/"
+  ],
+  [
+    "Uncertain status",
+    "Reddit · r/hdfcbank",
+    "A transfer between my own accounts",
+    "A customer moving money from HDFC to SBI described waiting for a resolution and being unsure when to contact support again.",
+    "Carry the case history forward so another agent can pick it up.",
+    "https://www.reddit.com/r/hdfcbank/comments/1wyqktk/need_help_with_pending_transaction/"
+  ],
+  [
+    "Service interruption",
+    "X via NDTV Profit",
+    "The backup failed too",
+    "An SBI customer without cash contacted family for help. Their family reportedly ran into the same issue.",
+    "Explain why another app using the same bank may share the disruption.",
+    "https://www.ndtvprofit.com/business/sbi-upi-back-online-after-glitch-but-customers-ask-why-does-this-keep-happening-12430800/amp/1"
+  ],
+  [
+    "Service interruption",
+    "X via The Economic Times",
+    "An outage during a changed maintenance window",
+    "SBI customers described repeated attempts on 1 April 2026. The bank revised its maintenance timing.",
+    "Put changes to the restoration estimate beside the linked account.",
+    "https://economictimes.indiatimes.com/wealth/spend/is-upi-down-sbi-uco-bank-other-bank-users-report-payment-issues/articleshow/129945441.cms"
+  ],
+  [
+    "Service interruption",
+    "Reddit · r/UPI",
+    "Different apps, one linked account",
+    "A customer reported trouble paying across several apps linked to HDFC. The post alone cannot identify the cause.",
+    "Distinguish an app incident from an issuer issue and show when the cause is unknown.",
+    "https://www.reddit.com/r/UPI/comments/1yuqi18/is_hdfcs_upi_network_down/"
+  ],
+  [
+    "Service interruption",
+    "Reddit · r/UPI",
+    "Two error messages for the same problem",
+    "An SBI user saw both an account discovery error and a server error. Another person in the discussion reported mixed experiences within one family.",
+    "Preserve existing account links during a temporary interruption and explain the next check.",
+    "https://www.reddit.com/r/UPI/comments/1wws36q/is_sbi_server_down_for_everyone/"
+  ],
+  [
+    "Service interruption",
+    "India Today · 28 Dec 2026",
+    "A silent merchant soundbox",
+    "HDFC confirmed disruption to merchant services including soundboxes. This is a reported incident, separate from the customer accounts.",
+    "Give merchants a second way to check the order instead of relying on audio confirmation.",
+    "https://www.indiatoday.in/technology/news/story/hdfc-bank-outage-reported-soundbox-merchant-services-down-3069975-2026-12-28"
+  ],
+  [
+    "Choosing a bank",
+    "Reddit · r/personalfinanceindia",
+    "SBI or Bank of Baroda?",
+    "A user asked for a choice between two banks. Some replies described outages while another reported reliable daily SBI use.",
+    "Offer a personal shortlist and show uncertainty instead of counting votes.",
+    "https://www.reddit.com/r/personalfinanceindia/comments/1hzijvm/"
+  ],
+  [
+    "Choosing a bank",
+    "Reddit · r/IndiaFinance",
+    "A student needs more than UPI",
+    "A student wanted predictable fees, reliable payments, help when stuck and nearby cash access.",
+    "Surface the limits of national comparisons. Account terms and location can outweigh an approval rate.",
+    "https://www.reddit.com/r/IndiaFinance/comments/1vnf2qr/which_bank_would_you_recommend_for_opening_a/"
+  ]
+]

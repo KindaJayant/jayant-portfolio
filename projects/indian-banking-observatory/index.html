@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Indian Banking Observatory · Jayant Singh Bisht</title>
+    <meta
+      name="description"
+      content="A comparison of nine Indian banks for everyday payments, collections and cash access, with RBI complaints and payment reliability research."
+    />
+    <link rel="stylesheet" href="../research.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="study" id="top">
+    <header class="mast">
+      <b>Indian Banking Observatory</b
+      ><span class="edition">Jayant Singh Bisht · 29 Dec 2026</span
+      ><a href="/#projects">← Portfolio</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div class="kicker">India / Retail banking · Independent research</div>
+        <h1>Which bank fits <em>your day?</em></h1>
+        <p>
+          Buying lunch, collecting a payment and finding cash are three
+          different jobs. Choose yours to see which bank leads, what the numbers
+          mean and where the comparison falls short.
+        </p>
+      </div>
+      <div id="use" role="group" aria-label="Choose your priority">
+        <button aria-pressed="true">Daily UPI</button
+        ><button aria-pressed="false">Receiving money</button
+        ><button aria-pressed="false">Cash access</button
+        ><button aria-pressed="false">Payment approvals</button>
+      </div>
+      <div class="board">
+        <div id="pick" aria-live="polite"></div>
+        <figure class="plot">
+          <figcaption id="metric"></figcaption>
+          <div id="ranking"></div>
+          <div id="legend"></div>
+        </figure>
+      </div>
+      <div class="row mini">
+        <a href="#pair">Compare two banks ↓</a
+        ><a href="#voices">Read customer accounts ↓</a
+        ><a href="#sources">Data and methodology ↓</a>
+      </div>
+      <section class="chapter" id="pair">
+        <div class="kicker">01 / Bank comparison</div>
+        <h2>What would you give up by switching?</h2>
+        <p>
+          Compare the same measures on both sides. A technical decline means a
+          system issue. An overall approval rate also reflects account limits,
+          balances and other factors the bank’s systems alone cannot explain.
+        </p>
+        <div class="panel">
+          <div class="selectors">
+            <label>Current bank<select id="a"></select></label
+            ><label>Alternative<select id="b"></select></label>
+          </div>
+          <div id="results" aria-live="polite"></div>
+        </div>
+        <p class="caption">
+          Sources ·
+          <a href="https://payments.report/upi/banks">NPCI bank statistics</a> ·
+          <a href="https://payments.report/reliability">Downtime reports</a> ·
+          <a
+            href="https://payments.report/data/csv/atms-and-pos-by-bank-latest-month.csv"
+            >RBI ATM counts</a
+          >. A dash means unavailable. A published 0.00% can hide a small
+          nonzero rate.
+        </p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">02 / Reliability over time</div>
+        <h2>A bank can look good all month and still fail at dinner.</h2>
+        <p>
+          In November, SBI reported 27 technical declines per 10,000 outgoing
+          attempts. The month before, it recorded 109. A low monthly average
+          says little about the minute a customer needs to pay.
+        </p>
+        <figure class="panel">
+          <div class="row">
+            <h3>Reported UPI downtime</h3>
+            <span class="cap">Dec 2025 – Nov 2026</span>
+          </div>
+          <div id="calendar"></div>
+          <div class="key">
+            <span>— No listing</span><span>Under 1h</span
+            ><span>1 to under 4h</span><span>4h or more</span>
+          </div>
+          <p id="reading" aria-live="polite"></p>
+        </figure>
+        <p class="caption">
+          Choose a coloured cell for the reported hours. NPCI lists a subset of
+          members each month. Missing cells cannot establish uninterrupted
+          service.
+          <a href="https://payments.report/reliability"
+            >See the underlying series ↗</a
+          >
+        </p>
+        <div class="split">
+          <div>
+            <h3>Would following the winner help?</h3>
+            <p>
+              I replayed four ways to pick a sending bank using 83 months of
+              data. From January 2025 through November 2026, choosing last
+              month’s leader averaged 6.37 technical declines per 10,000.
+              Sticking with the 2024 leader averaged 3.65.
+            </p>
+          </div>
+          <div>
+            <h3>What I’d change</h3>
+            <p>
+              Remove the permanent “best bank” badge from checkout. Show a
+              time-stamped service alert when there’s current evidence of
+              disruption. Keep the last payment visible so a customer can check
+              its status before starting another.
+            </p>
+          </div>
+        </div>
+        <a href="../second-attempt/#test"
+          >Replay all four rules and export the decisions →</a
+        >
+      </section>
+      <section class="chapter" id="complaints">
+        <div class="kicker">03 / Complaints</div>
+        <h2>More complaints, a smaller share.</h2>
+        <p class="lead">
+          India’s banking ombudsman offices received 50,000 mobile and
+          electronic banking complaints against banks in FY 2025–26, up 7.1%.
+          Their share fell because total bank complaints grew faster, from
+          241,601 to 291,239.
+        </p>
+        <figure class="panel">
+          <h3>Mobile and electronic banking complaints</h3>
+          <div id="complaintChart"></div>
+          <p class="caption">
+            Share of all bank complaints received by RBI Ombudsman offices.
+            Includes other digital channels beyond UPI.
+            <a href="https://rbi.org.in/scripts/PublicationsView.aspx?id=24129"
+              >RBI annual report · Appendix 1.5 ↗</a
+            >
+          </p>
+        </figure>
+        <h3>How did escalations change at each bank?</h3>
+        <p>
+          HDFC led the six-bank UPI history, yet its reported ombudsman
+          escalations rose 35%. Both can be true. One series measures outgoing
+          payment attempts. The other covers complaints about the entire bank,
+          including cards and loans.
+        </p>
+        <div id="escalations"></div>
+        <p class="caption">
+          FY 2024–25 to FY 2025–26 · Bank disclosures compiled by
+          <a href="https://emicalculator.app/banks/india/complaints/"
+            >EMI Calculator, with annual report links</a
+          >. Eight banks with both years in that source. Union Bank is missing.
+          Changes in customer base, products and reporting can affect counts. No
+          customer service winner can be inferred.
+        </p>
+      </section>
+      <section class="chapter" id="voices">
+        <div class="kicker">04 / Customer research</div>
+        <h2>“Failed” leaves the hardest question unanswered.</h2>
+        <p>
+          When money leaves an account but the merchant sees no confirmation,
+          the shopper needs to know whether paying again could create a second
+          charge. A bank ranking cannot answer that.
+        </p>
+        <div class="filters">
+          <label
+            >Explore the evidence<select id="topic">
+              <option>All themes</option>
+              <option>Uncertain status</option>
+              <option>Service interruption</option>
+              <option>Choosing a bank</option>
+            </select></label
+          ><span class="cap" id="n"></span>
+        </div>
+        <div id="stories"></div>
+        <details>
+          <summary>How I selected and interpreted these accounts</summary>
+          <p>
+            I searched public Reddit discussions for bank selection, pending
+            transfers and failed payments, and Indian reporting for customer
+            posts on X during UPI disruptions. I grouped accounts by the
+            decision the customer faced. Each entry is a paraphrase of one
+            thread or report, including conflicting experiences. X accounts are
+            sourced through the linked reporting. I did not independently verify
+            transactions or interview the posters.
+          </p>
+          <p>
+            This is a purposive English-language sample. People with failures
+            have more reason to post. Multiple posts may describe one outage. I
+            use them to identify product problems and exclude them from bank
+            scores.
+          </p>
+        </details>
+      </section>
+      <section class="chapter">
+        <div class="kicker">05 / Product proposal</div>
+        <h2>Show the payment’s next step.</h2>
+        <p>
+          My first audience would be shoppers waiting at a counter after a
+          debit. The merchant needs proof of payment. The shopper needs to know
+          whether to wait. I would test a shared status screen before adding a
+          bank recommendation or a chatbot.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <h3>At the checkout</h3>
+            <span class="cap">Fictional order · ₹1,490</span>
+          </div>
+          <div id="states" class="filters">
+            <button aria-pressed="true">Debit reported</button
+            ><button aria-pressed="false">Late confirmation</button
+            ><button aria-pressed="false">Final decline</button>
+          </div>
+          <div class="note" id="message" aria-live="polite"></div>
+        </div>
+        <p class="caption">
+          The gateway and merchant ledger determine the state. AI may explain
+          the approved next step.
+          <a
+            href="https://razorpay.com/docs/payments/payments/late-authorisation/"
+            >Razorpay’s late authorisation documentation</a
+          >
+          explains how delayed status updates occur.
+        </p>
+        <div class="split">
+          <div>
+            <h3>What to measure</h3>
+            <p>
+              First interview both sides of a disputed transaction. Then
+              randomise eligible shoppers between the existing message and the
+              status screen with identical payment controls. Measure repeat
+              payment attempts before a final status per 1,000 unresolved
+              orders.
+            </p>
+          </div>
+          <div>
+            <h3>When to stop</h3>
+            <p>
+              Track orders paid exactly once, time to resolution and support
+              contacts. Reconcile captures for seven days. Stop if the new
+              experience causes a duplicate charge. A drop in retries alongside
+              a drop in completed orders would also warrant investigation.
+            </p>
+          </div>
+        </div>
+        <a href="../trace-review/"
+          >Review AI replies for the same payment problem →</a
+        >
+      </section>
+      <section class="chapter" id="sources">
+        <div class="kicker">Sources / Reproduce the analysis</div>
+        <h2>Where the comparison ends</h2>
+        <p>
+          I chose six high-volume senders with monthly histories and added Axis,
+          ICICI and Kotak for comparison. This is a nine-bank shortlist. Only
+          six have comparable long-term sending data in this extract. Each
+          ranking uses one published measure or its median. No hidden weights or
+          social sentiment scores.
+        </p>
+        <p>
+          This study cannot identify the cheapest account, the nearest working
+          ATM, financial safety, credit quality, branch service or a merchant’s
+          settlement speed. Match those needs to account terms and local
+          evidence separately. November is the latest complete month used.
+          December customer reports appear separately.
+        </p>
+        <p>
+          <a
+            href="https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics"
+            >NPCI</a
+          >
+          and RBI statistics via
+          <a href="https://payments.report/data">Payments Report</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          I standardised bank names, joined monthly extracts and converted
+          percentages to rates per 10,000. Downtime sums include only reported
+          rows. The underlying volumes cover different populations on each side
+          of a transfer.
+        </p>
+        <div class="links">
+          <a href="../second-attempt/banks.csv" download>100 bank records ↓</a
+          ><a href="../second-attempt/history.csv" download
+            >83-month history ↓</a
+          ><a href="context.json" download>ATMs, downtime and escalations ↓</a
+          ><a href="voices.json" download>Research notes ↓</a
+          ><a
+            href="https://github.com/KindaJayant/jayant-portfolio/tree/main/projects/indian-banking-observatory"
+            >Calculations ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to comparison ↑</a
+      ><a href="/#projects">Jayant Singh Bisht · Portfolio ↗</a>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
