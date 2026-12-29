@@ -1,0 +1,215 @@
+[
+  {
+    "name": "HDFC Bank",
+    "short": "HDFC",
+    "atms": 20810,
+    "offsite": 7633,
+    "complaints": [
+      13578,
+      18381
+    ],
+    "hours": [
+      2.967,
+      0.933,
+      3.517,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "Axis Bank",
+    "short": "Axis",
+    "atms": 12572,
+    "offsite": 5531,
+    "complaints": [
+      14500,
+      16808
+    ],
+    "hours": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  {
+    "name": "ICICI Bank",
+    "short": "ICICI",
+    "atms": 12225,
+    "offsite": 2420,
+    "complaints": [
+      12791,
+      15782
+    ],
+    "hours": [
+      null,
+      5.017,
+      null,
+      1.733,
+      null,
+      null,
+      null,
+      1.0,
+      null,
+      9.133,
+      null,
+      0.733
+    ]
+  },
+  {
+    "name": "State Bank of India",
+    "short": "SBI",
+    "atms": 64421,
+    "offsite": 35814,
+    "complaints": [
+      27338,
+      24356
+    ],
+    "hours": [
+      8.667,
+      4.717,
+      null,
+      1.317,
+      null,
+      4.05,
+      2.35,
+      5.65,
+      1.0,
+      8.55,
+      8.4,
+      0.6
+    ]
+  },
+  {
+    "name": "Bank of Baroda",
+    "short": "Baroda",
+    "atms": 11634,
+    "offsite": 2495,
+    "complaints": [
+      7288,
+      9297
+    ],
+    "hours": [
+      1.183,
+      null,
+      null,
+      null,
+      null,
+      null,
+      3.883,
+      2.967,
+      null,
+      null,
+      1.183,
+      5.317
+    ]
+  },
+  {
+    "name": "Union Bank of India",
+    "short": "Union",
+    "atms": 8791,
+    "offsite": 785,
+    "complaints": null,
+    "hours": [
+      2.617,
+      0.9,
+      null,
+      1.867,
+      null,
+      null,
+      null,
+      0.65,
+      null,
+      3.333,
+      0.65,
+      0.767
+    ]
+  },
+  {
+    "name": "Punjab National Bank",
+    "short": "PNB",
+    "atms": 10999,
+    "offsite": 3689,
+    "complaints": [
+      7880,
+      7272
+    ],
+    "hours": [
+      2.183,
+      3.783,
+      3.667,
+      0.633,
+      1.667,
+      8.8,
+      9.4,
+      7.95,
+      null,
+      null,
+      1.633,
+      4.817
+    ]
+  },
+  {
+    "name": "Canara Bank",
+    "short": "Canara",
+    "atms": 10683,
+    "offsite": 2918,
+    "complaints": [
+      4983,
+      5650
+    ],
+    "hours": [
+      6.217,
+      2.633,
+      null,
+      null,
+      1.25,
+      null,
+      null,
+      null,
+      2.467,
+      null,
+      null,
+      3.317
+    ]
+  },
+  {
+    "name": "Kotak Mahindra Bank",
+    "short": "Kotak",
+    "atms": 2675,
+    "offsite": 592,
+    "complaints": [
+      5173,
+      6233
+    ],
+    "hours": [
+      null,
+      null,
+      null,
+      1.667,
+      null,
+      null,
+      null,
+      null,
+      null,
+      6.65,
+      null,
+      null
+    ]
+  }
+]

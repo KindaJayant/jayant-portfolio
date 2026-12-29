@@ -6,11 +6,12 @@ test.beforeEach(async ({ page }) => {
       : route.abort(),
   );
 });
-for (const width of [320, 390, 430, 768, 1440]) {
+for (const width of [320, 390, 430, 768, 1440, 1920, 2560]) {
   test("portfolio and project layouts at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 840 });
     for (const path of [
       "/",
+      "/projects/indian-banking-observatory/",
       "/projects/second-attempt/",
       "/projects/trace-review/",
       "/projects/databridge/",
@@ -23,11 +24,13 @@ for (const width of [320, 390, 430, 768, 1440]) {
           .locator(
             path === "/"
               ? ".toc"
-              : path.includes("trace-review")
-                ? "#queue button"
-                : path.includes("second-attempt")
-                  ? "#heat span"
-                  : "table",
+              : path.includes("observatory")
+                ? "#ranking strong"
+                : path.includes("trace-review")
+                  ? "#queue button"
+                  : path.includes("second-attempt")
+                    ? "#heat span"
+                    : "table",
           )
           .first(),
       ).toBeVisible();
@@ -226,13 +229,11 @@ test("mobile import and unsafe recommendation", async ({ page }) => {
   await expect(page.locator("#question")).toContainText("1,490");
   const item = require("../projects/trace-review/example.json")[0];
   const upload = (rows) =>
-    page
-      .locator("#file")
-      .setInputFiles({
-        name: "cases.json",
-        mimeType: "application/json",
-        buffer: Buffer.from(JSON.stringify(rows)),
-      });
+    page.locator("#file").setInputFiles({
+      name: "cases.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(rows)),
+    });
   await upload([item, item]);
   await expect(page.locator("#error")).toContainText("Duplicate");
   await upload([{ ...item, after: item.before }]);
@@ -241,4 +242,45 @@ test("mobile import and unsafe recommendation", async ({ page }) => {
   await expect(page.locator("#decision")).toHaveText("Hold release");
   await page.locator("#todo").click();
   await expect(page.locator("#queue")).toContainText("No matching");
+});
+test("bank comparison and source coverage", async ({ page }) => {
+  await page.goto("/projects/indian-banking-observatory/");
+  await expect(page.locator("#pick h2")).toHaveText("HDFC Bank");
+  await expect(page.locator("#ranking strong").first()).toHaveText("2.5");
+  for (const [idx, name] of [
+    "HDFC Bank",
+    "Axis Bank",
+    "State Bank of India",
+    "ICICI Bank",
+  ].entries()) {
+    await page.locator("#use button").nth(idx).click();
+    await expect(page.locator("#pick h2")).toHaveText(name);
+  }
+  await page.locator("#a").selectOption("0");
+  await expect(page.locator("#results")).toContainText("two different");
+  await page.locator("#b").selectOption("1");
+  await expect(page.locator("#results")).toContainText("—");
+  await expect(page.locator("#stories article")).toHaveCount(9);
+  await page.locator("#topic").selectOption("Choosing a bank");
+  await expect(page.locator("#stories article")).toHaveCount(2);
+  await page.locator("#states button").nth(1).click();
+  await expect(page.locator("#message")).toContainText("Paid");
+});
+test("large monitor profile spacing", async ({ page }) => {
+  for (const width of [1920, 2560]) {
+    await page.setViewportSize({ width, height: 1440 });
+    await page.goto("/");
+    expect(
+      await page.locator(".shell").evaluate((el) => el.offsetWidth),
+    ).toBeGreaterThan(1500);
+    expect(
+      await page.locator(".side").evaluate((el) => el.offsetHeight),
+    ).toBeLessThan(950);
+    expect(
+      await page
+        .locator(".toc a")
+        .first()
+        .evaluate((el) => getComputedStyle(el, "::before").content),
+    ).toBe("none");
+  }
 });
