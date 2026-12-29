@@ -1,26 +1,296 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/projects/trace-review/"><title>Trace Review · Jayant Singh Bisht</title><link rel="stylesheet" href="style.css"></head>
-<body><header><a href="/#projects">← Portfolio</a><strong>Trace Review</strong><a href="#brief">Product brief ↓</a></header>
-<main><div class="intro"><span>AI quality &nbsp; / &nbsp; Independent prototype</span><h1>Which scores can we trust?</h1>
-<p>Review three disputed AI grades. Compare the answer with its source, then decide whether the grade stands. Each decision needs a trace back to the original grading request.</p></div>
-<div class="toolbar"><div><b id="mode">Sample run</b> <small id="progress"></small></div><div><label for="load">Import JSON</label><input id="load" type="file" accept=".json"><button id="export">Export decisions</button></div></div>
-<div id="warning" role="status"></div>
-<div class="desk"><nav id="queue" aria-label="Grades to review"></nav>
-<article><div class="between"><small id="ref"></small><b id="verdict"></b></div><h2 id="question"></h2>
-<small>Source excerpt</small><blockquote id="source"></blockquote>
-<small>Model answer</small><p id="answer"></p>
-<small>Grader’s explanation</small><p id="reason"></p>
-<div class="trace"><span id="trace"></span><button id="inspect">Inspect record</button></div>
-<pre id="record" hidden></pre><div class="controls"><button id="agree">Uphold grade</button><button id="appeal">Dispute grade</button><button id="missing">Flag missing trace</button></div>
-<form hidden id="note"><label for="why">What did the grader miss?</label><textarea id="why" required maxlength="400" rows="2"></textarea><button>Save dispute</button></form><p id="decision" aria-live="polite"></p></article></div>
-<div class="foot"><button id="reset">Restart sample</button><small>Local session only. Export your decisions before leaving.</small></div>
-<details><summary>How to review your own cases</summary><p>Download the <a href="sample.json" download>sample JSON</a>. Each item pairs a question, a source excerpt and an answer with a Promptfoo-style gradingResult. Map your export to this shape. The importer expands componentResults into one review per assertion and reads traceId or uploadId from the component’s metadata. Up to 100 assertions. Use sanitised data.</p><p>Files stay in memory. The decision export omits original questions, answers, source text and raw metadata. Review IDs and free-text notes before sharing.</p></details>
-<section id="brief"><span>Product brief &nbsp; / &nbsp; Traceability</span><h2>A useful score needs a way back to the evidence.</h2>
-<p>A custom grader sent audit references with its results. The evaluation pipeline kept the score and discarded those references. If two assertions shared a prompt, reviewers could not reliably match a disputed grade to the right external record.</p>
-<div class="split"><div><h3>What shipped</h3><p>I contributed <a href="https://github.com/promptfoo/promptfoo/pull/8330">Promptfoo PR #8330</a> in response to <a href="https://github.com/promptfoo/promptfoo/issues/8148">issue #8148</a>. Custom rubric metadata can now travel with individual assertion results. Providers that omit it keep working.</p></div><div><h3>What I’m proposing</h3><p>Give reviewers a queue of disputed assertions. Preserve the reference, distinguish missing evidence from a bad answer and export the decision. This interface is a separate prototype. The sample cases are fictional.</p></div></div>
-<h3>Why this scope?</h3><p>A full trace viewer would duplicate the provider’s existing tooling and risk exposing customer prompts. Start with the ID and the minimum evidence needed to make a decision. If a reference is missing, send it to instrumentation review. Never infer a reference from the nearest timestamp.</p>
-<h3>How I’d test it</h3><p>Give reviewers matched sets of disputed grades, alternating between a raw export and this queue. Use separate cases of comparable difficulty to avoid memory effects. Measure median time to a correct disposition. Have a second reviewer check decisions without knowing which interface was used.</p>
-<h3>Rollout decision</h3><p>Proposed threshold: at least 20% lower median review time without lower agreement with the independent reviewer. Stop on a wrong trace association or a sensitive field in an export. Review missing-ID cases separately so skipping difficult work cannot improve the headline result.</p>
-<p>One issue establishes a workflow gap. It does not establish demand for a standalone product. Before investing in shared queues or integrations, I’d interview teams running custom graders and observe their last disputed evaluation.</p>
-<a href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues">Reference workflow · Langfuse annotation queues ↗</a></section></main>
-<script type="module" src="app.mjs"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <base href="/projects/trace-review/" />
+    <title>Trace Review · Jayant Singh Bisht</title>
+    <meta
+      name="description"
+      content="How AI judges perform on 350 difficult comparisons, why the task mix matters and what to do about a disputed grade."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../research.css" />
+  </head>
+  <body class="study ai" id="top">
+    <div class="mast">
+      <b>Jayant Singh Bisht</b
+      ><span class="edition"
+        >Product research &nbsp; / &nbsp; 02 &nbsp; Trace Review</span
+      ><a href="/#projects">← Portfolio</a>
+    </div>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="kicker">AI evaluation &nbsp; / &nbsp; December 2026</div>
+          <h1>Who grades <br />the <em>grader?</em></h1>
+          <p>
+            On the same 350 difficult answer pairs, GPT-4o scored 178 correct
+            with a basic prompt and 198 with a structured judge. What happens
+            when a release depends on one of the other 152 calls?
+          </p>
+          <a href="#bench">Explore the benchmark ↓</a> &nbsp;
+          <a href="#review">Review a grade ↓</a>
+        </div>
+        <figure class="art">
+          <div class="cap">GPT-4o &nbsp; / &nbsp; ARENA-HARD JUDGE</div>
+          <strong>198 of 350 correct</strong>
+          <div class="tiles" aria-hidden="true"></div>
+          <div class="legend">
+            <b>198 correct</b><span>152 scored incorrect</span>
+          </div>
+        </figure>
+      </div>
+      <section class="chapter" id="bench">
+        <div class="kicker">01 &nbsp; / &nbsp; JudgeBench · ICLR 2025</div>
+        <h2>One average hides four different jobs.</h2>
+        <p class="lead">
+          GPT-4o picked the correct answer in 42 of 56 maths pairs but only 25
+          of 42 coding pairs. A team shipping a coding assistant needs to know
+          which tests its grader struggles with.
+        </p>
+        <p>
+          Each pair contained one correct answer and one incorrect answer.
+          Researchers swapped the order and judged twice. Contradictory picks
+          and two ties counted as incorrect. One tie plus a pick counted as the
+          pick. The marks above show counts grouped by outcome, not individual
+          records.
+        </p>
+        <div class="filters">
+          <label
+            >Sort by accuracy<select id="metric">
+              <option value="5">Overall</option>
+              <option value="1">Knowledge</option>
+              <option value="2">Reasoning</option>
+              <option value="3">Math</option>
+              <option value="4">Coding</option>
+            </select></label
+          >
+        </div>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="JudgeBench percentage correct"
+        >
+          <table class="scores">
+            <thead>
+              <tr>
+                <th>Judge</th>
+                <th>Knowledge<br />154 pairs</th>
+                <th>Reasoning<br />98 pairs</th>
+                <th>Math<br />56 pairs</th>
+                <th>Coding<br />42 pairs</th>
+                <th>Overall<br />350 pairs</th>
+              </tr>
+            </thead>
+            <tbody id="scores"></tbody>
+          </table>
+        </div>
+        <p class="caption">
+          Percentage correct with the Arena-Hard prompt. Selected historical
+          models, GPT-4o response set.
+          <a href="https://arxiv.org/pdf/2410.12784#page=7"
+            >JudgeBench, tables 1 and 2 ↗</a
+          >
+          · <a href="judges.csv" download>Download CSV ↓</a>
+        </p>
+        <p class="note">
+          <b>What the study can establish.</b> Changing the judging setup
+          yielded 20 more correct decisions in aggregate. The paper’s totals
+          cannot identify which pairs flipped. These deliberately hard cases
+          tell us little about the error rate on a specific product.
+        </p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">02 &nbsp; / &nbsp; Sensitivity analysis</div>
+        <h2>Would you pick the same judge?</h2>
+        <p>
+          Claude 3.5 Sonnet beats GPT-4o overall. GPT-4o wins on maths. Change
+          the share of maths questions to see when those two rankings reverse.
+        </p>
+        <div class="split">
+          <div>
+            <label for="mix">Maths share &nbsp; <b id="share">16%</b></label
+            ><input
+              style="width: 100%; accent-color: var(--ink); height: 44px"
+              type="range"
+              min="0"
+              max="100"
+              value="16"
+              id="mix"
+            />
+            <div class="row cap">
+              <span>0% maths</span><span>100% maths</span>
+            </div>
+            <button id="original">Restore benchmark mix</button>
+          </div>
+          <div id="bars" aria-live="polite"></div>
+        </div>
+        <p class="caption">
+          Illustration only. The other categories retain their original
+          154 ∶ 98 ∶ 42 proportions. Each score is the weighted mean of the
+          published category accuracies. Changing the mix assumes accuracy
+          within each category stays fixed.
+        </p>
+        <p class="note">
+          I’d validate a grader against a sample of our own decisions before
+          using it to block releases. Include passes as well as failures.
+          Reviewing only disputes misses plausible answers that passed
+          incorrectly.
+        </p>
+      </section>
+      <section id="brief">
+        <span>03 &nbsp; / &nbsp; From benchmark to bug report</span>
+        <h2>A useful score needs a way back to the evidence.</h2>
+        <p>
+          A custom grader sent audit references with its results. The evaluation
+          pipeline kept the score and discarded those references. If two
+          assertions shared a prompt, reviewers could not reliably match a
+          disputed grade to the right external record.
+        </p>
+        <div class="split">
+          <div>
+            <h3>What shipped</h3>
+            <p>
+              I contributed
+              <a href="https://github.com/promptfoo/promptfoo/pull/8330"
+                >Promptfoo PR #8330</a
+              >
+              in response to
+              <a href="https://github.com/promptfoo/promptfoo/issues/8148"
+                >issue #8148</a
+              >. Custom rubric metadata can now travel with individual assertion
+              results. Providers that omit it keep working.
+            </p>
+          </div>
+          <div>
+            <h3>What I’m proposing</h3>
+            <p>
+              Give reviewers a queue of disputed assertions. Preserve the
+              reference, distinguish missing evidence from a bad answer and
+              export the decision. This interface is a separate prototype. The
+              sample cases are fictional.
+            </p>
+          </div>
+        </div>
+        <h3>Why this scope?</h3>
+        <p>
+          A full trace viewer would duplicate the provider’s existing tooling
+          and risk exposing customer prompts. Start with the ID and the minimum
+          evidence needed to make a decision. If a reference is missing, send it
+          to instrumentation review. Never infer a reference from the nearest
+          timestamp.
+        </p>
+        <h3>How I’d test it</h3>
+        <p>
+          Give reviewers matched sets of disputed grades, alternating between a
+          raw export and this queue. Use separate cases of comparable difficulty
+          to avoid memory effects. Measure median time to a correct disposition.
+          Have a second reviewer check decisions without knowing which interface
+          was used.
+        </p>
+        <h3>Rollout decision</h3>
+        <p>
+          I’d require at least 20% lower median review time without lower
+          agreement with the independent reviewer. Stop on a wrong trace
+          association or a sensitive field in an export. Review missing-ID cases
+          separately so skipping difficult work cannot improve the headline
+          result.
+        </p>
+        <p>
+          One issue establishes a workflow gap. It does not establish demand for
+          a standalone product. Before investing in shared queues or
+          integrations, I’d interview teams running custom graders and observe
+          their last disputed evaluation.
+        </p>
+        <a
+          href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues"
+          >Reference workflow · Langfuse annotation queues ↗</a
+        >
+      </section>
+      <section class="chapter" id="review">
+        <div class="kicker">04 &nbsp; / &nbsp; Review workflow</div>
+        <h2>Catch the wrong comparison.</h2>
+        <p>
+          The first answer quotes a real number but compares the wrong quarters.
+          Read the source and decide whether to uphold the grade. Inspect the
+          record to see which assertion supplied the reference.
+        </p>
+        <p class="caption">
+          Three fictional examples, separate from JudgeBench. The queue runs
+          locally. No account or API key required.
+        </p>
+        <div class="toolbar">
+          <div><b id="mode">Sample run</b> <small id="progress"></small></div>
+          <div>
+            <label for="load">Import JSON</label
+            ><input id="load" type="file" accept=".json" /><button id="export">
+              Export decisions
+            </button>
+          </div>
+        </div>
+        <div id="warning" role="status"></div>
+        <div class="desk">
+          <nav id="queue" aria-label="Grades to review"></nav>
+          <article>
+            <div class="between">
+              <small id="ref"></small><b id="verdict"></b>
+            </div>
+            <h2 id="question"></h2>
+            <small>Source excerpt</small>
+            <blockquote id="source"></blockquote>
+            <small>Model answer</small>
+            <p id="answer"></p>
+            <small>Grader’s explanation</small>
+            <p id="reason"></p>
+            <div class="trace">
+              <span id="trace"></span
+              ><button id="inspect">Inspect record</button>
+            </div>
+            <pre id="record" hidden></pre>
+            <div class="controls">
+              <button id="agree">Uphold grade</button
+              ><button id="appeal">Dispute grade</button
+              ><button id="missing">Flag missing trace</button>
+            </div>
+            <form hidden id="note">
+              <label for="why">What did the grader miss?</label
+              ><textarea id="why" required maxlength="400" rows="2"></textarea
+              ><button>Save dispute</button>
+            </form>
+            <p id="decision" aria-live="polite"></p>
+          </article>
+        </div>
+        <div class="foot">
+          <button id="reset">Restart sample</button
+          ><small
+            >Local session only. Export your decisions before leaving.</small
+          >
+        </div>
+        <details>
+          <summary>How to review your own cases</summary>
+          <p>
+            Download the <a href="sample.json" download>sample JSON</a>. Each
+            item pairs a question, a source excerpt and an answer with a
+            Promptfoo-style gradingResult. Map your export to this shape. The
+            importer expands componentResults into one review per assertion and
+            reads traceId or uploadId from the component’s metadata. Up to 100
+            assertions. Use sanitised data.
+          </p>
+          <p>
+            Files stay in memory. The decision export omits original questions,
+            answers, source text and raw metadata. Review IDs and free-text
+            notes before sharing.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top ↑</a
+      ><a href="/projects/second-attempt/">Read the UPI study →</a>
+    </footer>
+    <script type="module" src="bench.mjs"></script>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

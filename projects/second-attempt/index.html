@@ -1,45 +1,244 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/projects/second-attempt/"><title>Second Attempt — A UPI checkout study by Jayant Singh Bisht</title><meta name="description" content="Should a checkout offer another payment when UPI stalls? Explore a working prototype, ten banks' data and a proposed experiment."><link rel="stylesheet" href="style.css"></head>
-<body>
-<header><a href="/#projects">← Jayant Singh Bisht</a><nav><a href="#evidence">Evidence</a><a href="#economics">Economics</a><a href="#pilot">Pilot</a></nav></header>
-<main><div class="first"><article>
-<div class="label"><i></i> Second Attempt &nbsp; / &nbsp; Independent product study</div>
-<h1>Should we ask<br>them to <em>pay again?</em></h1>
-<p class="lede">A shopper pays ₹1,490 by UPI. The bank goes quiet. Another payment might save the sale, or charge them twice.</p>
-<p>My call is to keep the order open while the first payment is uncertain. Offer one alternative only after the server confirms a technical failure and rules out a late capture.</p>
-<div class="actions"><h2>Change the bank response</h2>
-<div class="choices" role="group" aria-label="Bank response"><button data-state="pending">No reply</button><button data-state="failure">Final failure</button><button data-state="success">Late success</button></div>
-<p id="why" aria-live="polite"></p></div>
-</article>
-<aside><div class="device"><div class="shop"><svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24"><path d="M1 22L12 2h5L6 22zm9 0L21 2l6 20h-5l-3-9-4 9z" fill="currentColor"/></svg> Nearside <small>Checkout</small></div>
-<div class="product"><svg aria-hidden="true" viewBox="0 0 90 94" width="65"><rect width="90" height="94" rx="9" fill="#edeae1"/><path d="M32 40V23a13 13 0 0 1 26 0v17" fill="none" stroke="#344632" stroke-width="5"/><path d="M20 30h49l7 51H14z" fill="#52694d"/><path d="M34 30v51m23-51v51" stroke="#364e36" stroke-width="3"/><path d="M38 56h15v8H38z" fill="#f6e4af"/></svg><div>Market tote<small>Olive &nbsp;·&nbsp; 1 item</small></div><b>₹1,490</b></div>
-<div class="pay" aria-live="polite"><div id="icon"></div><h2 id="title"></h2><p id="message"></p><button id="cta"></button><button id="alt" hidden></button></div>
-<div class="ref">Order NS-2481 &nbsp;·&nbsp; Simulated checkout</div></div>
-<div class="caption">Interactive prototype &nbsp; / &nbsp; No money moves</div></aside></div>
-
-<section id="evidence"><div class="label">01 &nbsp; / &nbsp; Opportunity</div><h2>The biggest rate isn’t the biggest problem.</h2>
-<p class="lede">India Post Payments Bank had the highest technical decline rate in this sample. SBI had more than three times as many estimated technical declines because its volume was much larger.</p>
-<div class="chart"><div class="chartbar"><h3>UPI technical declines</h3><div class="choices"><button id="volume" aria-pressed="true">Attempts</button><button id="rate" aria-pressed="false">Rate</button></div></div><div id="rows"></div>
-<small>Top ten remitter banks by volume · August 2025 · M = million attempts</small></div>
-<p>Across these banks, approximately <b>49.9 million of 14.96 billion attempts</b> were technical declines. The weighted rate was about 0.334%. That excludes business declines, which can require a different response.</p>
-<details><summary>Check the source and calculation</summary><p>I multiplied each bank’s volume by its published technical decline rate. Rates are rounded. A repeated attempt can appear twice. The data covers UPI transfers across use cases and cannot tell us how many shoppers would return, whether an order was eventually paid or which bank is down today.</p><a href="https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics">NPCI · UPI remitter performance, August 2025 ↗</a><div id="raw"></div></details></section>
-
-<section id="economics"><div class="label">02 &nbsp; / &nbsp; Investment decision</div><h2>Is a recovery flow worth building?</h2>
-<p>Compare the feature with what customers already do. If 20% of eligible orders recover today and 28% recover with the change, the feature adds eight percentage points. Only that difference counts.</p>
-<div class="model"><form id="inputs"><h3>Merchant assumptions</h3><small>Illustrative inputs. Replace them with order-level data.</small>
-<label>Monthly orders<input type="number" min="0" max="1000000000" value="1000000" id="orders" required></label>
-<label>Eligible orders (%)<input type="number" step="any" min="0" max="100" value="0.2" id="eligible" required></label>
-<label>Recovery lift (percentage points)<input type="number" step="any" min="-100" max="100" value="8" id="lift" required></label>
-<label>Contribution per order (₹)<input type="number" min="0" max="1000000" value="180" id="margin" required></label>
-<label>Monthly feature cost (₹)<input type="number" min="0" max="1000000000" value="40000" id="cost" required></label><button type="reset">Reset assumptions</button></form>
-<div class="result" aria-live="polite"><span>Net contribution per month</span><strong id="net"></strong><p id="math"></p><p id="threshold"></p></div></div>
-<p>Eligibility means an unpaid order with a confirmed technical failure, no open payment attempt and another usable method. A merchant needs its own logs for this denominator. The model assumes a fixed margin after payment costs and excludes one-time development costs.</p>
-</section>
-<section id="pilot"><div class="label">03 &nbsp; / &nbsp; Launch plan</div><h2>Instrument first. Hold the rollout.</h2>
-<p class="lede">At the starting assumptions the feature loses ₹11,200 a month. I’d first measure how many customers recover on their own and how often a late payment changes the order state.</p>
-<div class="plan"><h3>First week</h3><p>Join payment attempts, signed provider events, captures and refunds by merchant and order ID. Reconcile against the provider before changing checkout. Review a sample of support conversations about pending payments to learn which messages caused a second attempt.</p>
-<h3>Test one change</h3><p>Randomise eligible shoppers 50/50 using a stable shopper ID. Keep today’s checkout in control. Offer one alternate method in treatment. Include every assigned shopper’s first eligible order, even when they ignore the offer.</p>
-<h3>Success metric</h3><p>Compare the share of those orders with exactly one capture within 30 minutes and no duplicate within seven days. Wait for the full follow-up. Compare the lower bound of a 95% confidence interval on lift with the break-even threshold.</p>
-<h3>Stop conditions</h3><p>Pause on any confirmed duplicate capture in treatment. Track unresolved orders after 24 hours and support contacts per 1,000 eligible orders. Investigate increases before expanding. A small pilot cannot rule out rare failures.</p>
-<h3>Race condition</h3><p>Recheck the order just before creating a second attempt. Enforce an order-level lock and deduplicate provider events. A lock cannot stop a late external capture. If both settle, block duplicate fulfilment, open a refund case and tell the customer.</p></div>
-<details><summary>Why not retry automatically?</summary><p>Stripe’s recurring billing recovery flow informed the measurement approach. A shopper actively authorising a UPI payment presents a different consent and timing problem. A timeout is ambiguous. If finality cannot be established, keep checking status and direct the customer to support.</p><a href="https://stripe.com/at/blog/how-we-built-it-smart-retries">Stripe Smart Retries ↗</a> · <a href="https://razorpay.com/docs/my/payments/payments/late-authorisation">Razorpay late authorisations ↗</a></details>
-</section></main><footer>Jayant Singh Bisht · Independent concept. No live merchant test or measured uplift.<a href="/#projects">Back to projects ↑</a></footer><script type="module" src="app.mjs"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <base href="/projects/second-attempt/" />
+    <title>How reliable is UPI? · Jayant Singh Bisht</title>
+    <meta
+      name="description"
+      content="Compare UPI approvals and technical declines across Indian banks. Five years of transaction growth and a bank-by-bank reliability study."
+    />
+    <link rel="stylesheet" href="../research.css" />
+  </head>
+  <body class="study" id="top">
+    <div class="mast">
+      <b>Jayant Singh Bisht</b
+      ><span class="edition"
+        >Product research &nbsp; / &nbsp; 01 &nbsp; Payments</span
+      ><a href="/#projects">← Portfolio</a>
+    </div>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="kicker">India &nbsp; / &nbsp; December 2026</div>
+          <h1>How reliable <br />is <em>UPI?</em></h1>
+          <p>
+            India processed 241.6 billion UPI transactions in FY 2025–26. When a
+            payment fails, would switching banks actually help?
+          </p>
+          <a href="#compare">Compare banks ↓</a>
+        </div>
+        <figure class="art">
+          <div class="cap">UPI TRANSACTIONS &nbsp; / &nbsp; BILLIONS</div>
+          <strong>5.26× in four years</strong>
+          <div id="growth"></div>
+          <div class="cap">
+            Financial year ending March · Ministry of Finance
+          </div>
+        </figure>
+      </div>
+      <section class="chapter">
+        <div class="kicker">01 &nbsp; / &nbsp; The shift</div>
+        <h2>More payments, smaller amounts.</h2>
+        <div class="split">
+          <div>
+            <p class="lead">
+              Annual volume grew faster than the money moving through UPI. The
+              average transaction fell from ₹1,831 to ₹1,301, a drop of 29%.
+            </p>
+            <p>
+              That pattern is consistent with more everyday payments. These
+              totals include transfers between people, so they cannot tell us
+              how often shoppers abandoned a checkout.
+            </p>
+          </div>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>FY ending</th>
+                  <th>Crore txns</th>
+                  <th>₹ lakh crore</th>
+                  <th>Mean</th>
+                </tr>
+              </thead>
+              <tbody id="years"></tbody>
+            </table>
+            <p class="caption">
+              Mean = total value ÷ transaction count.
+              <a href="annual.csv" download>Annual CSV ↓</a>
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          <b>Why this matters for checkout.</b> A low approval rate can reflect
+          a wrong PIN, an account limit or a technical fault. A generic “try
+          another bank” message treats all three as the same problem.
+        </p>
+      </section>
+      <section class="chapter" id="compare">
+        <div class="kicker">02 &nbsp; / &nbsp; Sending money</div>
+        <h2>Which banks were consistent?</h2>
+        <p>
+          Among the six largest sending banks by November volume, HDFC was the
+          only one below 10 technical declines per 10,000 attempts every month.
+          SBI peaked at 109 in October and fell to 27 in November.
+        </p>
+        <div class="filters">
+          <label
+            >Order banks by<select id="sort">
+              <option value="median">Lowest median</option>
+              <option value="peak">Lowest worst month</option>
+              <option value="last">Lowest November rate</option>
+            </select></label
+          >
+        </div>
+        <div class="cap">
+          Technical declines per 10,000 attempts · Dec 2025 – Nov 2026
+        </div>
+        <div class="matrix" id="heat"></div>
+        <p class="caption">
+          Darker blue means more declines. The last figure for each bank
+          reflects the selected measure. Medians weight each month equally. A
+          displayed zero can reflect rounding.
+          <a href="trends.csv" download>Monthly rates (%) ↓</a>
+        </p>
+        <div class="filters">
+          <label>First bank<select id="left"></select></label
+          ><label>Second bank<select id="right"></select></label>
+        </div>
+        <p class="note" id="contrast" aria-live="polite"></p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">03 &nbsp; / &nbsp; November 2026</div>
+        <h2>What actually went through?</h2>
+        <p>
+          SBI approved 89.81% of outgoing attempts. Of every 10,000 attempts,
+          roughly 992 had a business decline and 27 had a technical decline.
+          Treating all 1,019 declines as downtime would overstate the technical
+          problem nearly 38 times.
+        </p>
+        <div class="filters">
+          <label
+            >Bank role<select id="side">
+              <option value="remitter">Sending money</option>
+              <option value="beneficiary">Receiving money</option>
+            </select></label
+          ><label
+            >Rank by<select id="rank">
+              <option value="2">Most attempts</option>
+              <option value="5">Fewest technical declines (%)</option>
+              <option value="3">Highest approval (%)</option>
+              <option value="4">Fewest business declines (%)</option>
+            </select></label
+          ><label
+            >Find a bank<input type="search" id="find" placeholder="e.g. ICICI"
+          /></label>
+        </div>
+        <p id="count" class="caption" aria-live="polite"></p>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Bank performance table"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Bank</th>
+                <th>Attempts (m)</th>
+                <th>Approved</th>
+                <th>Business</th>
+                <th>Technical</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="caption">
+          Top 50 by volume on each side. A transfer can appear on both sides.
+          Never sum the two. Published percentages are shown as supplied and may
+          leave a residual.
+          <a href="banks.csv" download>Download all 100 rows ↓</a>
+        </p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">04 &nbsp; / &nbsp; Product decision</div>
+        <h2>Change the message before changing the bank.</h2>
+        <div class="split">
+          <div>
+            <h3>For a shopper at checkout</h3>
+            <p>
+              Keep an unresolved payment visible with a status check. A delayed
+              confirmation can still arrive. Offering another payment while the
+              first is pending creates a duplicate-charge risk.
+            </p>
+            <p>
+              After a confirmed decline, use the available reason. Explain a
+              limit when the issuer reports one. Offer a different account for a
+              technical failure. If the reason is unknown, say so.
+            </p>
+          </div>
+          <div>
+            <h3>How I’d test it</h3>
+            <p>
+              Randomise shoppers after a confirmed technical decline between the
+              existing failure screen and an alternate-account option. Measure
+              the share of eligible orders paid exactly once within ten minutes,
+              across all payment methods.
+            </p>
+            <p>
+              Reconcile with settlement records, audit late charges for seven
+              days and stop on a confirmed duplicate caused by the flow. Check
+              support contacts per 1,000 orders. Size the test from the
+              merchant’s baseline before launch.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          I would rule out a permanent “best bank” badge. These historical rates
+          describe populations with different customers and transaction mixes.
+          They cannot predict whether a specific account will work right now.
+        </p>
+      </section>
+      <section class="chapter">
+        <div class="kicker">Sources &amp; limits</div>
+        <h3>Where the numbers come from</h3>
+        <p>
+          <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286608"
+            >Ministry of Finance, 20 July 2026</a
+          >
+          supplies the five complete years of UPI transaction counts and values.
+          These are network totals. They do not provide annual attempted-payment
+          denominators.
+        </p>
+        <p>
+          <a
+            href="https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics"
+            >NPCI member performance</a
+          >
+          via <a href="https://payments.report/upi/banks">Payments Report</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+          I selected the latest twelve months from the six-bank series,
+          converted percentages to rates per 10,000 and calculated medians.
+          Snapshot taken 29 December 2026. An approval is a bank-side result,
+          not proof of merchant fulfilment.
+        </p>
+        <p>
+          <a
+            href="https://razorpay.com/docs/my/payments/payments/late-authorisation/"
+            >Razorpay on delayed authorisation</a
+          >
+          informs the pending-payment safeguard. The checkout proposal has not
+          been tested with a merchant.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <a href="#top">Back to top ↑</a
+      ><a href="/projects/trace-review/">Next study · Trace Review →</a>
+    </footer>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
