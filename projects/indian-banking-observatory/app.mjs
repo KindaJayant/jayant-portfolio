@@ -173,7 +173,7 @@ banks.forEach((d) => {
     $("calendar").append(btn);
   });
 });
-$("calendar button").click();
+document.querySelector("#calendar button").click();
 $("complaintChart").innerHTML = [
   ["2023–24", 54364, 22.48],
   ["2024–25", 46700, 19.33],

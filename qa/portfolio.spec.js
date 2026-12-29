@@ -260,6 +260,8 @@ test("bank comparison and source coverage", async ({ page }) => {
   await expect(page.locator("#results")).toContainText("two different");
   await page.locator("#b").selectOption("1");
   await expect(page.locator("#results")).toContainText("—");
+  await expect(page.locator("#reading")).toContainText("HDFC Bank");
+  await expect(page.locator("#escalations > div")).toHaveCount(8);
   await expect(page.locator("#stories article")).toHaveCount(9);
   await page.locator("#topic").selectOption("Choosing a bank");
   await expect(page.locator("#stories article")).toHaveCount(2);
