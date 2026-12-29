@@ -312,3 +312,32 @@ test("forward returns, historical peaks and offsetting payments", async ({
   await page.locator("#repair").click();
   await expect(page.locator("#flow")).toBeHidden();
 });
+test("SIP history, skipped cash, broker queues and filing checks", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 850 });
+  await page.goto("/projects/sip-calendar/");
+  await expect(page.locator("#riskRows > div")).toHaveCount(10);
+  await expect(page.locator("#sample")).toContainText("108 overlapping");
+  await page.locator("#amount").selectOption("10000");
+  await page.locator("#span").selectOption("120");
+  await page.locator("#one").selectOption("118955");
+  await expect(page.locator("#gap")).toContainText("30,000 cash");
+  await page.locator("#shock").click();
+  await expect(page.locator("#wealth svg")).toBeVisible();
+  await page.locator("#riskSpan").selectOption("12");
+  await expect(page.locator("#sample")).toContainText("156 overlapping");
+  await page.goto("/projects/indian-banking-observatory/#brokers");
+  await expect(page.locator("#brokerDesc")).toContainText("634 received");
+  await page.locator("#brokerTotals button").nth(2).click();
+  await expect(page.locator("#brokerDesc")).toContainText("51 still pending");
+  await page.goto("/projects/databridge/#filings");
+  await expect(page.locator(".fact.Mismatch")).toHaveCount(4);
+  await page
+    .locator("#claims")
+    .fill("Infosys | FY26 | Profit to owners | 29440 | crore");
+  await expect(page.locator(".fact.Match")).toHaveCount(1);
+  await page.locator("#claims").fill("<img>|FY26|Revenue|800|crore");
+  await expect(page.locator(".fact.Review")).toHaveCount(1);
+  await expect(page.locator("#factCards img")).toHaveCount(0);
+});

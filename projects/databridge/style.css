@@ -615,3 +615,132 @@ aside {
   margin-left: 0;
   background: var(--good);
 }
+.bridgeNav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 15px 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+}
+#filings,
+#app {
+  scroll-margin-top: 90px;
+}
+#filings {
+  margin: 72px 0 28px;
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+}
+#filings .eyebrow {
+  color: var(--good);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+#filings > h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: -0.04em;
+  margin: 8px 0;
+}
+#filings p {
+  max-width: 76ch;
+  font-size: 16px;
+}
+#claims {
+  line-height: 1.65;
+  color: var(--ink);
+  width: 100%;
+  margin: 10px 0;
+}
+#outcomes,
+#factCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+#outcomes p {
+  grid-column: 1/-1;
+  margin: 0;
+}
+#outcomes b {
+  font-size: 20px;
+}
+#outcomes i {
+  display: block;
+  background: var(--good);
+  height: 7px;
+  margin: 5px 0;
+  border-radius: 9px;
+}
+#outcomes div:nth-child(2) i {
+  background: var(--bad);
+}
+#outcomes div:nth-child(3) i {
+  background: var(--accent);
+}
+#factCards {
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+}
+.fact {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.fact b {
+  color: var(--accent);
+}
+.Match b {
+  color: var(--good);
+}
+.Mismatch b {
+  color: var(--bad);
+}
+.factBar {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.factBar:after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--w),
+    var(--line) var(--w)
+  );
+}
+.factBar + .factBar:after {
+  background: linear-gradient(
+    to right,
+    var(--good) var(--w),
+    var(--line) var(--w)
+  );
+}
+#filings table {
+  table-layout: fixed;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 550px) {
+  #filings :is(td, th) {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  .bridgeNav {
+    font-size: 13px;
+    gap: 8px;
+  }
+  #outcomes {
+    font-size: 13px;
+  }
+}

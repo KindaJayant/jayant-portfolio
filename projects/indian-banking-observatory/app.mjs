@@ -265,3 +265,70 @@ function drawHistory() {
 }
 $("focusMonth").oninput = drawHistory;
 drawHistory();
+import { brokers, audit } from "./brokers.mjs";
+const sourceLink = (id) =>
+  "https://enit.nseindia.com/MemDirWeb/brokerDetailPage_Beta?h_MemType=members&memID=" +
+  id;
+const summary = brokers.map(([name, id, r]) => [name, id, audit(r)]);
+$("brokerTotals").innerHTML = summary
+  .map(
+    ([name, id, [open, received, closed, end]], idx) =>
+      `<button data-id="${idx}">${name}<b>${open} → ${end}</b><span>${end === open ? "Unchanged" : Math.abs(end - open) + (end > open ? " more" : " fewer")} pending</span></button>`,
+  )
+  .join("");
+const brokerButtons = [...$("brokerTotals").children];
+function brokerView(index) {
+  const [name, id, periods] = brokers[index],
+    [open, received, closed, end] = audit(periods);
+  brokerButtons.forEach((b, i) => b.setAttribute("aria-pressed", index === i));
+  $("brokerTitle").textContent = name;
+  $("brokerDesc").textContent =
+    open +
+    " opening + " +
+    received +
+    " received − " +
+    closed +
+    " closed = " +
+    end +
+    " still pending. " +
+    [
+      "More cases closed than arrived, but the queue grew in three consecutive periods after P2.",
+      "The queue nearly doubled in P4. Closures then hit 180 in P5, bringing it back below 100. An unchanged ending balance hides the spike.",
+      "The pending count fell by 76. That tells us the queue shrank, but says nothing about the age of the remaining 51 cases.",
+      "The queue returned to 57 in P5 before rising by 20 in the final period. Request age buckets before assuming a staffing issue.",
+    ][index];
+  $("brokerPlot").innerHTML = periods
+    .map(
+      ([o, r, c, p], i) =>
+        `<div><div class="pairBars"><span data-count="${r}" style="height:${r / 2}%">${r}</span><span data-count="${c}" style="height:${c / 2}%">${c}</span></div>P${i + 1}<b>${p}</b></div>`,
+    )
+    .join("");
+  $("brokerLink").href = sourceLink(id);
+  $("brokerLedger").innerHTML =
+    "<tr><th>Period</th><th>Open</th><th>In</th><th>Closed</th><th>Left</th></tr>" +
+    periods
+      .map(
+        (row, i) =>
+          "<tr><td>P" +
+          (i + 1) +
+          "</td>" +
+          row.map((n) => "<td>" + n + "</td>").join("") +
+          "</tr>",
+      )
+      .join("");
+}
+brokerButtons.forEach((b, i) => (b.onclick = () => brokerView(i)));
+brokerView(1);
+$("brokerCsv").onclick = () => {
+  const csv = [
+    "broker,relative_period,opening,received,closed,pending,source",
+    ...brokers.flatMap(([name, id, r]) =>
+      r.map((row, i) => [name, i + 1, ...row, sourceLink(id)].join(",")),
+    ),
+  ].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  a.download = "broker-complaints.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
