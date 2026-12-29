@@ -57,8 +57,8 @@
   <main id="main" class="content">
     <section id="about" class="block about" aria-label="About" data-stagger>
       <h2 class="block-title">About</h2>
-      <p data-reveal>I work on <a href="https://superinvesting.ai">SuperInvesting</a>, where people ask questions about Indian stocks. I started out testing the research agents. Now I work on what an answer costs and how customers get help when something goes wrong.</p>
-      <p data-reveal>My favourite part is tracing a problem from a customer’s screenshot to a specific handoff, then writing a test that catches it next time.</p>
+      <p data-reveal>I work on AI equity research for Indian investors at <a href="https://superinvesting.ai">SuperInvesting</a>. I started by testing seven research agents. When a single question could trigger seven drafts, I proposed a simpler design and led launch testing.</p>
+      <p data-reveal><a href="#ai-cost">Blended cost per million tokens fell 84.5% ↘</a> across our shared OpenRouter workspace from September to November 2026. Changes in usage and model mix also affect that comparison.</p>
       <p data-reveal><a id="resume" href="/Jayant_Singh_Bisht_Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a></p>
       <div class="stats" data-reveal><div class="stat"><strong class="num">350+</strong><span>Promptfoo test cases</span></div>
 <div class="stat"><strong class="num">7</strong><span>Research agents tested</span></div>
@@ -106,6 +106,13 @@
             through to the final answer. I do not have a matched historical
             quality scorecard to publish.
           </p>
+          <figure class="evidence">
+            <figcaption>Shared OpenRouter workspace · September 2026 = 100</figcaption>
+            <div>September baseline <strong>100</strong></div><i class="baseline"></i>
+            <div>November cost per million tokens <strong>15.5</strong></div><i class="rate"></i>
+            <div>November spend <strong>7.4</strong></div><i class="spend"></i>
+            <small>Each measure starts at its own September value. The wider fall in spend means token volume also fell.</small>
+          </figure>
           <h3>What changed in AI spending</h3>
           <p>
             From September to November 2026, <b>blended cost per million tokens fell 84.5%</b> and <b>monthly spend fell 92.6%</b> across our shared OpenRouter workspace. I calculated the blended rate by dividing each month’s spend by the number of millions of tokens processed.
@@ -148,6 +155,11 @@
             we would have built a chat interface on top of the same broken
             process.
           </p>
+          <figure class="evidence">
+            <figcaption>What happens after an agent replies?</figcaption>
+            <dl><dt>Before</dt><dd>Agent resolves the ticket. A customer with the same issue has to start again.</dd>
+            <dt>After</dt><dd>A customer replies in the closed thread. The issue returns to the queue with the original screenshots.</dd></dl>
+          </figure>
           <h3>Two sides of the workflow</h3>
           <p>
             In late September the team introduced ticket threads, attachments
@@ -164,12 +176,14 @@
             suggestions. A draft still needs a person to decide whether it
             answers the problem.
           </p>
+          <figure class="evidence">
+            <a href="/img/help-centre.webp"><img src="/img/help-centre.webp" loading="lazy" alt="Portfolio import help with broker instructions and an English or Hindi video"></a>
+            <figcaption>Portfolio import help. The investor can switch languages or open My Tickets from the same screen.</figcaption>
+          </figure>
           <h3>The evidence I trust</h3>
           <p>
             The event history distinguishes customer replies that reopen a
-            thread from staff actions. Customers initiated most recorded
-            reopenings. That tells me the return path was used. It says nothing
-            about whether the original answer was good. The old system could not
+            thread from staff actions. I saw customers reopen existing threads. A reopening alone cannot tell me whether the original answer was good. The old system could not
             record the same behaviour, so the two reopen rates would be
             incomparable.
           </p>
@@ -206,6 +220,12 @@
             treatment for the same leverage ratio. The design separates model
             judgements from the code that applies weights and caps.
           </p>
+          <figure class="evidence">
+            <figcaption>Proposed score reuse rules · example</figcaption>
+            <dl><dt>Reuse</dt><dd>Same evidence, criteria, model and prompt version. Keep the saved ratings.</dd>
+            <dt>Reassess</dt><dd>An auditor resigns. Recheck governance even if the balance sheet is unchanged.</dd>
+            <dt>Exclude</dt><dd>The resignation became public after the historical cutoff. Keep it out of that backtest.</dd></dl>
+          </figure>
           <h3>Where repeatability ends</h3>
           <p>
             The first-layer specification rates companies independently across
@@ -267,10 +287,7 @@
           </p>
           <h3>The missing denominator</h3>
           <p>
-            My internship report recorded a rise in average pass rate from
-            roughly 30% to 80% as the suite evolved. Those runs used changing
-            test coverage, so I would need the same held-out cases to claim a
-            precise improvement. An answer can quote a correct revenue number
+            As I added failure cases, the test suite changed. Comparing pass rates across those runs would mix changes to the model with changes to the exam. I would freeze a held-out set and run both versions against each question. An answer can quote a correct revenue number
             and still answer the wrong question. It might refer to another
             company with a similar name, a previous quarter or a standalone
             statement when the user wanted consolidated results.
@@ -283,6 +300,11 @@
             report looked complete even with the wrong company in the evidence.
             This example comes from my demo, not the published benchmark.
           </p>
+          <figure class="evidence">
+            <figcaption>Regression test · personal research demo</figcaption>
+            <dl><dt>Requested</dt><dd>Reliance Industries</dd><dt>Retrieved</dt><dd>Reliance Power</dd>
+            <dt>Decision</dt><dd>Block the report. Retrieve evidence for the requested issuer or return an explicit error.</dd></dl>
+          </figure>
           <h3>How I would gate that case</h3>
           <p>
             Resolve the company first. Reject evidence for a different
@@ -333,7 +355,7 @@
               <li>Traced numerical errors and broken handoffs across seven financial research agents.</li>
               <li>Built a 350+ test Promptfoo eval suite and LLM cost tracking in PostHog.</li>
               <li>Co-authored AFIB, a financial AI evaluation preprint.</li>
-              <li>Fixes merged into <a class="inline-link" href="https://github.com/promptfoo/promptfoo/pull/8330" target="_blank" rel="noopener" translate="no">Promptfoo</a> and <a class="inline-link" href="https://github.com/Tracer-Cloud/opensre/pull/297" target="_blank" rel="noopener" translate="no">OpenSRE</a>.</li>
+              <li>Fixes merged into <a class="inline-link" href="https://github.com/promptfoo/promptfoo/pull/8330" target="_blank" rel="noopener" translate="no">Promptfoo</a> and <a class="inline-link" href="https://github.com/Tracer-Cloud/opensre/pull/362" target="_blank" rel="noopener" translate="no">OpenSRE</a>.</li>
             </ul>
             <ul class="chips"><li>LLM evaluation</li><li>Promptfoo</li><li>PostHog</li><li>n8n</li></ul>
           </div>
