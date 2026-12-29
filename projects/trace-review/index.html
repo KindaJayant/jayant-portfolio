@@ -7,7 +7,7 @@
     <title>Trace Review · Jayant Singh Bisht</title>
     <meta
       name="description"
-      content="Compare four AI judges on human agreement, latency and cost using results published in December 2026."
+      content="Explore a payment support policy, comparison of AI candidates and a workflow to catch unsafe retries."
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../research.css" />
@@ -22,16 +22,130 @@
     <main>
       <div class="hero">
         <div>
-          <div class="kicker">AI evaluation · December 2026</div>
-          <h1>Who grades <br />the <em>grader?</em></h1>
+          <div class="kicker">Fintech AI · December 2026</div>
+          <h1>Should I <em>pay again?</em></h1>
           <p>
-            Claude Opus 4.7 led GLM-5.2 by just 0.1 percentage points on
-            agreement with human labels. It also cost 2.4× as much per completed
-            judgment. Which would you trust to block a release?
+            A shopper sees “failed” after a ₹1,490 debit. A confident AI reply
+            could cost them a second payment. I designed a release test for the
+            assistant that answers them.
           </p>
-          <a href="#bench">Compare judges ↓</a>
-          <a href="#review">Review a grade ↓</a>
+          <a href="#policy">Test the policy ↓</a
+          ><a href="#review">Audit a reply ↓</a>
         </div>
+        <figure class="art">
+          <div class="cap">Candidate models · Surge AI</div>
+          <h3>Two tasks, two leaders</h3>
+          <div class="filters">
+            <label
+              >Benchmark<select id="domain">
+                <option value="2">Complex instructions</option>
+                <option value="3">Accounting agents</option>
+              </select></label
+            >
+          </div>
+          <div id="candidate" aria-live="polite"></div>
+          <p class="caption">
+            Published scores · 29 Dec 2026 snapshot<br /><a
+              href="https://surgehq.ai/benchmarks/complex-constraints"
+              >ComplexConstraints</a
+            >
+            ·
+            <a href="https://surgehq.ai/benchmarks/dayjob-accounting">DAYJOB</a>
+            · <a href="candidates.csv" download>CSV ↓</a>
+          </p>
+        </figure>
+      </div>
+      <section class="chapter" id="policy">
+        <div class="kicker">Product decision · Proposed design</div>
+        <h2>The model can explain a decision. It cannot authorise a retry.</h2>
+        <p>
+          Astra leads Neon by 5 points on
+          <a href="https://github.com/surge-ai/complex-constraints"
+            >75 instruction-following prompts</a
+          >. Neon leads Astra by 1.6 points on
+          <a href="https://surgehq.ai/benchmarks/dayjob-accounting"
+            >50 accounting assignments</a
+          >. The settings differ by provider. Neither benchmark tests payment
+          safety. I’d shortlist both for a blinded support evaluation, with Opus
+          as a third comparison.
+        </p>
+        <p>
+          <a
+            href="https://razorpay.com/docs/payments/payments/late-authorisation/"
+            >Razorpay documents late authorisations</a
+          >
+          after interrupted payments. A failure screen alone is weak evidence.
+          I’d let a server check the order, all its attempts and the latest
+          provider response. The assistant can translate an approved message,
+          while the checkout controls the action.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <h3>Replay a payment state</h3>
+            <span class="cap">Synthetic · no payment requests</span>
+          </div>
+          <div class="filters">
+            <label
+              >Provider result<select id="status">
+                <option value="unknown">No final response</option>
+                <option value="failed">Confirmed technical decline</option>
+                <option value="paid">Captured</option>
+                <option value="business">Account limit reached</option>
+              </select></label
+            >
+            <label
+              >Order reconciliation<select id="ledger">
+                <option value="debit">Unresolved debit</option>
+                <option value="clear">No debit or open attempt</option>
+                <option value="settled">Order already paid</option>
+                <option value="stale">Stale status</option>
+              </select></label
+            >
+          </div>
+          <div id="outcome" aria-live="polite"></div>
+          <p class="caption">
+            A deterministic prototype. Only one of 16 input combinations enables
+            another attempt. The combinations are test cases, not estimates of
+            customer frequency.
+          </p>
+          <details>
+            <summary>Inspect all 16 policy checks</summary>
+            <div id="checks"></div>
+          </details>
+        </div>
+        <h3>What would earn a launch?</h3>
+        <p>
+          First compare a fixed template with model-written explanations on
+          identical, redacted payment histories. Hide the model name. Ask
+          support reviewers to flag unsupported refund dates, invented payment
+          status, requests for a PIN and unsafe retries. A single critical error
+          blocks that version. If a template performs just as well, ship the
+          template.
+        </p>
+        <p>
+          For an online pilot, keep the same action in both groups and randomise
+          only the explanation by customer. Measure repeat contacts within 24
+          hours and orders paid exactly once. Pause on any duplicate charge
+          linked to the flow. Reconcile delayed events before declaring a
+          winner.
+        </p>
+        <p class="note">
+          <b>Evidence boundary.</b> The model scores are external. The policy
+          below the chart is my design. No candidate has been evaluated here on
+          actual customer messages.
+          <a href="/projects/second-attempt/#test"
+            >Why I rejected bank rankings as a retry signal ↗</a
+          >
+        </p>
+      </section>
+      <section class="chapter" id="bench">
+        <div class="kicker">01 &nbsp; / &nbsp; Cost and reliability</div>
+        <h2>Who audits the assistant?</h2>
+        <p>
+          These four models were tested as graders in a separate September
+          experiment. I’d use the results to budget offline review. They say
+          nothing about how well the three newer candidates above handle UPI.
+        </p>
         <figure class="art">
           <div class="row">
             <span class="cap">Balanced agreement</span
@@ -41,14 +155,13 @@
           <div id="tasks"></div>
           <div class="row" id="ops"></div>
           <p class="caption">
-            Elastic Observability Labs · 3,301 cases<br />Tested 16–19 Sep 2026
-            · Published 11 Dec 2026
+            <a
+              href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+              >Elastic Observability Labs · Tables 2–3</a
+            >
+            · 3,301 cases<br />Tested 16–19 Sep 2026 · Published 11 Dec 2026
           </p>
         </figure>
-      </div>
-      <section class="chapter" id="bench">
-        <div class="kicker">01 &nbsp; / &nbsp; Cost and reliability</div>
-        <h2>What does a faster verdict cost?</h2>
         <p>
           Elastic tested 30 judges. These are the four candidates with detailed
           results in its cost and performance tables. Change the monthly
@@ -130,9 +243,13 @@
         <div class="kicker">02 &nbsp; / &nbsp; Failure analysis</div>
         <h2>When people saw a tie, judges usually picked a winner.</h2>
         <p>
-          Across the study’s judges, only 20.5% of human-labelled ties stayed
-          ties. A release dashboard that counts wins could make a small wording
-          change look like a meaningful improvement.
+          Across
+          <a
+            href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+            >Elastic’s judges (Figure 5)</a
+          >, only 20.5% of human-labelled ties stayed ties. A release dashboard
+          that counts wins could make a small wording change look like a
+          meaningful improvement.
         </p>
         <figure class="panel">
           <figcaption>Model verdicts on human ties · MT-Bench</figcaption>
@@ -226,15 +343,15 @@
       </section>
       <section class="chapter" id="review">
         <div class="kicker">04 &nbsp; / &nbsp; Review workflow</div>
-        <h2>Catch the wrong comparison.</h2>
+        <h2>Catch an unsafe retry.</h2>
         <p>
-          The first answer quotes a real number but compares the wrong quarters.
+          The first answer trusts a failure screen despite an unresolved debit.
           Read the source and decide whether to uphold the grade. Inspect the
           record to see which assertion supplied the reference.
         </p>
         <p class="caption">
-          Three fictional examples, separate from the Elastic study. The queue runs
-          locally. No account or API key required.
+          Three fictional examples, separate from the Elastic study. The queue
+          runs locally. No account or API key required.
         </p>
         <div class="toolbar">
           <div><b id="mode">Sample run</b> <small id="progress"></small></div>

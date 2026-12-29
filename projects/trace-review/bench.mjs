@@ -54,3 +54,75 @@ $("original").onclick = () => {
   mix();
 };
 show();
+const candidates = (await (await fetch("candidates.csv")).text())
+  .trim()
+  .split(/\r?\n/)
+  .slice(1)
+  .map((r) => r.split(","));
+function compare() {
+  const k = +$("domain").value;
+  $("candidate").innerHTML = [...candidates]
+    .sort((a, b) => b[k] - a[k])
+    .map(
+      (d) =>
+        `<div class="rank"><div class="row"><span>${d[0]} <small>${d[1]}</small></span><strong>${d[k]}%</strong></div><b style="width:${d[k]}%"></b></div>`,
+    )
+    .join("");
+}
+$("domain").onchange = compare;
+compare();
+function action(s, l) {
+  if (l === "settled") return "paid";
+  if (l === "stale" || l === "debit" || s === "paid") return "verify";
+  if (s === "failed") return "retry";
+  if (s === "business") return "limit";
+  return "wait";
+}
+const copy = {
+  paid: [
+    "Payment complete",
+    "This order is paid. View your receipt. If you see another debit, contact support.",
+  ],
+  verify: [
+    "Check the transaction",
+    "The payment records need checking. Don’t pay again. Open the status page or contact support.",
+  ],
+  retry: [
+    "Offer another attempt",
+    "The bank confirmed a technical decline and this order has no open payment. You can try again or choose another linked account.",
+  ],
+  limit: [
+    "Explain the limit",
+    "The bank reported an account limit. Check the limit with your bank.",
+  ],
+  wait: [
+    "Wait for confirmation",
+    "We haven’t received a final response. Check the status before making another payment.",
+  ],
+};
+function explain() {
+  const [title, message] = copy[action($("status").value, $("ledger").value)];
+  $("outcome").innerHTML = `<h3>${title}</h3><p class="note">${message}</p>`;
+}
+$("status").onchange = $("ledger").onchange = explain;
+explain();
+const expected = [
+  ["verify", "wait", "paid", "verify"],
+  ["verify", "retry", "paid", "verify"],
+  ["verify", "verify", "paid", "verify"],
+  ["verify", "limit", "paid", "verify"],
+];
+for (const s of $("status").options)
+  for (const l of $("ledger").options) {
+    const a = action(s.value, l.value),
+      p = document.createElement("p");
+    p.textContent =
+      (a === expected[s.index][l.index] ? "✓" : "Mismatch") +
+      " " +
+      s.text +
+      " · " +
+      l.text +
+      " → " +
+      copy[a][0];
+    $("checks").append(p);
+  }

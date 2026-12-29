@@ -181,3 +181,22 @@ test("mobile comparison chart and grading breakdown", async ({ page }) => {
   await expect(page.locator("#total")).toContainText("67.7%");
   await expect(page.locator("#tasks")).toContainText("62.6%");
 });
+test("replay, candidate comparison and retry guardrails", async ({ page }) => {
+  await page.goto("/projects/second-attempt/");
+  await expect(page.locator("#audit tr")).toHaveCount(92);
+  await expect(page.locator("#runs")).toContainText("6.37");
+  await page.locator("#lag").selectOption("1");
+  await expect(page.locator("#runs")).toContainText("7.52");
+  await page.locator("#period").selectOption("12");
+  await expect(page.locator("#audit tr")).toHaveCount(192);
+  await page.goto("/projects/trace-review/");
+  await expect(page.locator("#candidate .rank").first()).toContainText("Astra");
+  await page.locator("#domain").selectOption("3");
+  await expect(page.locator("#candidate .rank").first()).toContainText("Neon");
+  await expect(page.locator("#checks p")).toHaveCount(16);
+  await expect(page.locator("#checks")).not.toContainText("Mismatch");
+  await page.locator("#status").selectOption("failed");
+  await expect(page.locator("#outcome")).toContainText("Don’t pay again");
+  await page.locator("#ledger").selectOption("clear");
+  await expect(page.locator("#outcome")).toContainText("Offer another attempt");
+});
