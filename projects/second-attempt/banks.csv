@@ -1,0 +1,101 @@
+side,bank,attempts,approved_pct,business_pct,technical_pct
+remitter,State Bank of India,6938035132,89.81,9.92,0.27
+remitter,Bank of Baroda,1844584949,84.91,14.52,0.57
+remitter,HDFC Bank Ltd.,1781502754,92.2,7.76,0.04
+remitter,Union Bank of India,1625972916,88.86,10.9,0.23
+remitter,Punjab National Bank,1567422750,87.5,11.91,0.59
+remitter,Canara Bank,1312898464,90.22,9.32,0.47
+remitter,Kotak Mahindra Bank,1224959320,88.16,11.76,0.07
+remitter,Axis Bank Ltd.,1143170211,92.72,7.27,0.01
+remitter,India Post Payments Bank Limited,942111979,80.31,19.44,0.26
+remitter,Indian Bank,882739263,85.84,14.07,0.08
+remitter,ICICI Bank Ltd.,864312468,94.95,4.91,0.14
+remitter,Bank of India,816410276,89.6,10.28,0.12
+remitter,Airtel Payments Bank Limited,736650178,79.5,20.35,0.15
+remitter,Indian Overseas Bank,503350271,89.42,10.57,0.0
+remitter,Central Bank of India,503154934,86.23,13.21,0.56
+remitter,UCO Bank,379036893,86.64,13.28,0.08
+remitter,Federal Bank Ltd.,310034107,89.0,10.97,0.03
+remitter,Fino Payments Bank Ltd.,300885934,76.3,23.55,0.15
+remitter,Indusind Bank Ltd.,291726684,84.42,15.33,0.25
+remitter,Bank of Maharashtra,281415181,90.05,9.94,0.01
+remitter,IDBI Bank Ltd.,243263049,89.57,9.94,0.5
+remitter,Tri O Tech Solutions Private Limited,239045220,100.0,0.0,0.0
+remitter,Yes Bank Ltd.,175920194,91.91,7.98,0.11
+remitter,Karnataka Bank Ltd.,171885115,89.23,10.72,0.06
+remitter,IDFC Bank Ltd.,153848266,90.45,9.38,0.17
+remitter,Slice Small Finance Bank Limited,138400359,94.23,5.74,0.02
+remitter,The Jammu & Kashmir Bank Limited,131622981,92.07,7.75,0.18
+remitter,Uttar Pradesh Gramin Bank,123736377,87.91,9.56,2.52
+remitter,Karur Vysya Bank,115035085,91.27,8.52,0.21
+remitter,Bandhan Bank Limited,112261206,92.8,7.03,0.17
+remitter,AU Small Finance Bank,106651394,84.37,15.37,0.26
+remitter,Jio Payments Bank Ltd,96174862,76.97,22.59,0.44
+remitter,The South Indian Bank Limited,91860719,92.47,7.4,0.12
+remitter,Rajasthan Marudhara Gramin Bank,78938169,83.17,16.35,0.48
+remitter,Punjab And Sind Bank,78782535,84.26,14.73,1.01
+remitter,NSDL Payments Bank Limited,78016346,78.56,21.0,0.44
+remitter,Kerala Gramin Bank,73243008,91.59,7.55,0.86
+remitter,Tamilnad Mercantile Bank Limited,71875407,89.56,9.6,0.84
+remitter,Karnataka Gramin Bank,71541421,87.8,11.88,0.32
+remitter,Ujjivan Small Finance Bank Limited,71193583,84.47,14.97,0.56
+remitter,City Union Bank,65960313,90.6,9.22,0.18
+remitter,Chaitanya Godavari Grameena Bank,58054971,88.13,11.64,0.23
+remitter,Telangana Grameena Bank,57776736,86.84,12.74,0.43
+remitter,Maharashtra Gramin Bank,47581529,85.11,13.71,1.18
+remitter,Saraswat Co-Operative Bank,37418600,92.44,7.07,0.49
+remitter,ESAF Small Finance Bank Ltd,36341154,95.17,4.05,0.78
+remitter,Sarva Haryana Gramin Bank,34089103,84.14,14.55,1.31
+remitter,One Mobikwik Systems Limited,33910984,100.0,0.0,0.0
+remitter,Dbs Bank India Limited,31704095,89.95,9.84,0.21
+remitter,Equitas Small Finance Bank,30430525,85.1,13.42,1.48
+beneficiary,Yes Bank Ltd.,9863785202,99.99,0.0,0.0
+beneficiary,State Bank of India,2514301350,99.59,0.19,0.22
+beneficiary,Axis Bank Ltd.,2414440706,99.85,0.15,0.0
+beneficiary,HDFC Bank Ltd.,1303623801,99.77,0.22,0.01
+beneficiary,Bank of Baroda,664110045,98.98,0.65,0.37
+beneficiary,Punjab National Bank,648199152,99.14,0.33,0.53
+beneficiary,Union Bank of India,608370908,99.68,0.13,0.19
+beneficiary,Canara Bank,588900336,99.06,0.22,0.72
+beneficiary,Airtel Payments Bank Limited,552968788,95.29,4.64,0.06
+beneficiary,Kotak Mahindra Bank,486318184,99.12,0.81,0.07
+beneficiary,ICICI Bank Ltd.,470672925,99.42,0.53,0.06
+beneficiary,India Post Payments Bank Limited,427800121,98.54,1.19,0.27
+beneficiary,Unity Small Finance Bank Limited,423755512,99.77,0.0,0.23
+beneficiary,Indian Bank,356165362,99.72,0.2,0.08
+beneficiary,Bank of India,333588051,98.5,1.33,0.17
+beneficiary,Federal Bank Ltd.,305991102,99.7,0.27,0.03
+beneficiary,Central Bank of India,212987644,98.8,0.55,0.65
+beneficiary,Indusind Bank Ltd.,211080014,99.61,0.36,0.03
+beneficiary,Indian Overseas Bank,205215322,99.62,0.38,0.01
+beneficiary,NSDL Payments Bank Limited,181959660,97.88,1.81,0.31
+beneficiary,UCO Bank,157876611,99.33,0.53,0.14
+beneficiary,Tri O Tech Solutions Private Limited,110570588,96.5,3.5,0.0
+beneficiary,Bank of Maharashtra,98323200,99.35,0.57,0.08
+beneficiary,IDBI Bank Ltd.,91575455,98.33,0.49,1.18
+beneficiary,Fino Payments Bank Ltd.,89737689,94.51,5.4,0.09
+beneficiary,Jio Payments Bank Ltd,76519062,96.85,2.62,0.53
+beneficiary,One Mobikwik Systems Limited,73791866,99.74,0.01,0.25
+beneficiary,The Jammu & Kashmir Bank Limited,72486873,99.1,0.76,0.14
+beneficiary,Baroda U.P. Bank,70800355,97.54,0.31,2.15
+beneficiary,slice Small Finance Bank Limited,69305054,95.25,4.7,0.05
+beneficiary,Karnataka Bank Ltd.,68908213,99.64,0.24,0.12
+beneficiary,Bandhan Bank Limited,68022257,99.72,0.15,0.12
+beneficiary,IDFC Bank Ltd.,63927011,98.55,1.23,0.22
+beneficiary,The South Indian Bank Limited,56925081,99.84,0.14,0.03
+beneficiary,Karur Vysya Bank,51015785,99.67,0.19,0.14
+beneficiary,RBL Bank Ltd.,47204349,99.81,0.1,0.09
+beneficiary,AU Small Finance Bank,46487521,99.32,0.53,0.15
+beneficiary,Tamilnad Mercantile Bank Limited,45677773,98.25,0.87,0.88
+beneficiary,Kerala Gramin Bank,42562251,99.18,0.16,0.66
+beneficiary,City Union Bank,34758316,99.57,0.24,0.19
+beneficiary,Punjab And Sind Bank,33137927,97.36,0.96,1.68
+beneficiary,Karnataka Gramin Bank,32709728,99.47,0.34,0.2
+beneficiary,Rajasthan Marudhara Gramin Bank,32433708,99.21,0.46,0.33
+beneficiary,Ujjivan Small Finance Bank Limited,32394349,99.34,0.21,0.45
+beneficiary,Chaitanya Godavari Grameena Bank,28158141,98.94,0.85,0.21
+beneficiary,Telangana Grameena Bank,25010681,97.97,1.65,0.38
+beneficiary,Maharashtra Gramin Bank,20919374,98.72,0.15,1.12
+beneficiary,Dakshin Bihar Gramin Bank (Erstwhile Madhya Bihar Gramin Bank),19438569,99.43,0.29,0.28
+beneficiary,ESAF Small Finance Bank Ltd,17640825,99.01,0.2,0.78
+beneficiary,Equitas Small Finance Bank,14725516,97.07,0.02,1.21

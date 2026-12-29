@@ -1,54 +1,115 @@
-import {banks,technical,forecast,decision} from './model.mjs';
-const $=id=>document.getElementById(id);
-const copy={
- wait:['…','Checking your payment','Please don’t pay again. Your order is saved while we wait for the bank.','Check payment status','The first attempt is unresolved. Checking again asks for a status update without creating a new payment.'],
- offer:['↗','Payment unsuccessful','Your bank confirmed the payment failed. Your bag is still reserved.','Choose another method','The first attempt is closed. Let the shopper choose how to pay for the same order.'],
- paid:['✓','Order confirmed','We received ₹1,490. You only need to pay once.','View receipt','A late confirmation closes checkout. Remove the retry button on every open session.'],
- duplicate:['!','We found two charges','One order is confirmed. We’ve opened a review for the extra charge.','View case','Pause the pilot. Reconcile the second charge before initiating a refund.'],
- help:['?','We need to check this','Your order is saved. Please contact support.','View case','Keep the order on hold.']
-};
-let state;
-function render(){
- const key=decision(state),[icon,title,msg,button,why]=copy[key];
- $('icon').textContent=icon;$('title').textContent=title;$('message').textContent=msg;$('why').textContent=why;
- const c=$('cta'),alt=$('alt');c.textContent=button;c.hidden=false;alt.hidden=true;
- c.onclick=()=>{
- if(key==='wait'){$('message').textContent='Still waiting. In this demo, choose “Late success” to see the bank confirm the payment.';return}
- if(key==='offer'){
- $('title').textContent='Choose how to pay';$('message').textContent='Use your saved card or a different bank account.';
- c.textContent='Card ending 1208';alt.hidden=false;alt.textContent='Another UPI account';
- c.onclick=alt.onclick=(event)=>{state={captured:1,retried:true,method:event.currentTarget===alt?'UPI':'card'};render();$('why').textContent='The alternative succeeded. Test the rare case where the first attempt also settles.';alt.hidden=false;alt.textContent='Simulate a second charge';alt.onclick=()=>{state.captured=2;render()}};
- return
- }
- $('message').textContent=key==='paid'?'NS-2481 · Market tote · ₹1,490 paid via '+(state.retried?state.method:'UPI'):'Case NS-2481-R · Payment review in progress. No action needed.';c.hidden=true;
- };
+const el = (id) => document.getElementById(id);
+async function read(file) {
+  const r = await fetch(file + ".csv");
+  if (!r.ok) throw Error(file);
+  return (await r.text())
+    .trim()
+    .split(/\r?\n/)
+    .slice(1)
+    .map((line) => line.split(","));
 }
-function pick(k){
- state={pending:k==='pending',captured:k==='success'?1:0,confirmed:k!=='pending',reason:'technical'};
- document.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.state===k)));render()
+const fmt = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+const [annual, trend, bank] = await Promise.all(
+  ["annual", "trends", "banks"].map(read),
+);
+el("growth").innerHTML =
+  '<svg viewBox="0 0 440 222" role="img" aria-label="Annual UPI volume in billions, data in table below">' +
+  annual
+    .map(([year, n], i) => {
+      const x = 10 + i * 87,
+        h = n / 150;
+      return `<rect x="${x}" y="${188 - h}" width="71" height="${h}" fill="${i === 4 ? "#aff5ce" : "#729aff"}"/><g text-anchor="middle" fill="white" font-size="16"><text x="${x + 35}" y="${179 - h}">${(n / 100).toFixed(1)}</text><text x="${x + 35}" y="211">${year}</text></g>`;
+    })
+    .join("") +
+  "</svg>";
+el("years").innerHTML = annual
+  .map(
+    ([year, n, v]) =>
+      `<tr><th>${year}</th><td>${fmt(+n)}</td><td>${v}</td><td>₹${fmt(Math.round((v * 1e5) / n))}</td></tr>`,
+  )
+  .join("");
+const data = trend.map(([name, ...rates]) => {
+  const series = rates.map((x) => Math.round(x * 100)),
+    s = [...series].sort((a, b) => a - b);
+  return {
+    name,
+    series,
+    median: (s[5] + s[6]) / 2,
+    peak: s[11],
+    last: series[11],
+  };
+});
+function draw() {
+  const key = el("sort").value;
+  el("heat").innerHTML =
+    '<b class="blank">Bank</b>' +
+    "Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov"
+      .split(" ")
+      .map((m) => '<div class="month">' + m + "</div>")
+      .join("") +
+    '<div class="blank">' +
+    { median: "Median", peak: "Peak", last: "Nov" }[key] +
+    "</div>" +
+    [...data]
+      .sort((a, b) => a[key] - b[key])
+      .map(
+        (d, i) =>
+          `<b>${d.name}</b>` +
+          d.series
+            .map(
+              (v) =>
+                `<span style="background:hsl(221 70% ${97 - v * 0.59}%);color:${v > 56 ? "white" : "#101c30"}">${v}</span>`,
+            )
+            .join("") +
+          `<div class="median" style="--row:${2 * i + 2}">${d[key]}</div>`,
+      )
+      .join("");
 }
-document.querySelectorAll('[data-state]').forEach(b=>b.onclick=()=>pick(b.dataset.state));pick('pending');
-function chart(byRate){
- const val=d=>byRate?d[3]:technical(d);
- const sorted=[...banks].sort((a,b)=>val(b)-val(a));
- $('rows').replaceChildren(...sorted.map(d=>{
- const line=document.createElement('div');line.className='bar';
- const name=document.createElement('span'),bar=document.createElement('i'),num=document.createElement('b');
- name.textContent=d[0].replace(' Limited','').replace(' Ltd.','');
- num.textContent=val(d).toFixed(2)+(byRate?'%':'M');bar.style.width=(val(d)/val(sorted[0])*100)+'%';
- line.append(name,bar,num);return line;
- }));
- $('rate').setAttribute('aria-pressed',String(byRate));$('volume').setAttribute('aria-pressed',String(!byRate));
+el("sort").onchange = draw;
+draw();
+function compare() {
+  const [a, b] = ["left", "right"].map((id) => data[el(id).value]);
+  const wins = a.series.filter((v, i) => v < b.series[i]).length,
+    ties = a.series.filter((v, i) => v === b.series[i]).length;
+  el("contrast").textContent =
+    a === b
+      ? "Choose two different banks."
+      : `${a.name} had fewer technical declines per 10,000 in ${wins} of 12 months. ${b.name} had fewer in ${12 - wins - ties}. Tied months at reported precision · ${ties}. Worst month · ${a.peak} vs ${b.peak} per 10,000 respectively.`;
 }
-$('volume').onclick=()=>chart(false);$('rate').onclick=()=>chart(true);chart(false);
-$('raw').innerText=banks.map(([name,v,b,t])=>name+' · '+v+'M attempts × '+t+'% ≈ '+technical([name,v,b,t]).toFixed(2)+'M').join('\n');
-const num=x=>x.toLocaleString('en-IN',{maximumFractionDigits:2});
-function update(){
- $('math').textContent=$('threshold').textContent='';
- if(!$('inputs').checkValidity()){$('net').textContent='Check inputs';return}
- const f=forecast(Object.fromEntries(['orders','eligible','lift','margin','cost'].map(k=>[k,$(k).valueAsNumber])));
- $('net').textContent=(f.net<0?'−':'')+'₹'+num(Math.abs(f.net));
- $('math').textContent=num(f.exposed)+' eligible orders × '+$('lift').value+' pp lift = '+num(f.extra)+' incremental orders per month.';
- $('threshold').textContent=f.breakEven===null?'No contribution is possible at these inputs.':f.breakEven>100?'Break-even is impossible at this volume and margin.':'Break-even requires '+num(f.breakEven)+' percentage points of lift. '+(f.net>0?'Worth testing if the safety checks pass.':'Hold rollout under these assumptions.');
+for (const id of ["left", "right"]) {
+  el(id).innerHTML = data
+    .map((d, i) => `<option value="${i}">${d.name}</option>`)
+    .join("");
+  el(id).onchange = compare;
 }
-$('inputs').oninput=update;$('inputs').onreset=()=>queueMicrotask(update);$('inputs').onsubmit=e=>e.preventDefault();update();
+el("left").value = 2;
+compare();
+function table() {
+  const key = +el("rank").value,
+    q = el("find").value.trim().toLowerCase();
+  const rows = bank
+    .filter(
+      ([side, name]) =>
+        side === el("side").value &&
+        (name.toLowerCase().includes(q) ||
+          name
+            .split(" ")
+            .map((s) => s[0])
+            .join("")
+            .toLowerCase()
+            .startsWith(q)),
+    )
+    .sort((a, b) => (a[key] - b[key]) * (key <= 3 ? -1 : 1));
+  el("count").textContent = rows.length + " of 50 banks · attempts in millions";
+  el("rows").innerHTML = rows
+    .map(
+      ([, name, n, ...rates]) =>
+        `<tr><th>${name}</th><td>${fmt(n / 1e6)}</td>` +
+        rates.map((r) => "<td>" + Number(r).toFixed(2) + "%</td>").join("") +
+        "</tr>",
+    )
+    .join("");
+  el("rows").closest(".scroll").scrollTop = 0;
+}
+for (const id of ["rank", "side", "find"]) el(id).oninput = table;
+table();

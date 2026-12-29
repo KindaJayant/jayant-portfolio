@@ -19,7 +19,17 @@ for (const width of [320, 390, 430, 768, 1440]) {
     ]) {
       await page.goto(path);
       await expect(
-        page.locator(path === "/" ? ".toc" : path.includes("trace-review") ? "#queue button" : path.includes("second-attempt") ? "#cta" : "table").first(),
+        page
+          .locator(
+            path === "/"
+              ? ".toc"
+              : path.includes("trace-review")
+                ? "#queue button"
+                : path.includes("second-attempt")
+                  ? "#heat span"
+                  : "table",
+          )
+          .first(),
       ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -99,44 +109,55 @@ test("phone interactions and cost context", async ({ page }) => {
   await expect(page.locator("#answer")).toBeFocused();
   await expect(page.locator("#answer")).toHaveValue("Q2");
 });
-test("offsetting settlements on a phone", async ({page})=>{
- await page.setViewportSize({width:390,height:844});
- await page.goto("/projects/databridge/");
- await expect(page.locator("#counts")).toContainText("4 / 6");
- await expect(page.locator("#explain")).toContainText("short");
- await page.locator("#next").click();
- await expect(page.locator("#explain")).toContainText("over");
- await page.locator("#only").click();
- await expect(page.locator("#diff tr")).toHaveCount(7);
- await page.locator("#repair").click();
- await expect(page.locator("#diff")).toContainText("All payments match");
+test("offsetting settlements on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/databridge/");
+  await expect(page.locator("#counts")).toContainText("4 / 6");
+  await expect(page.locator("#explain")).toContainText("short");
+  await page.locator("#next").click();
+  await expect(page.locator("#explain")).toContainText("over");
+  await page.locator("#only").click();
+  await expect(page.locator("#diff tr")).toHaveCount(7);
+  await page.locator("#repair").click();
+  await expect(page.locator("#diff")).toContainText("All payments match");
 });
 
-test("pending orders cannot retry and the margin threshold responds",async ({page})=>{
-  await page.goto('/projects/second-attempt/');
-  await expect(page.locator('#cta')).toHaveText('Check payment status');
-  await page.locator('[data-state=failure]').click();
-  await page.locator('#cta').click();
-  await page.locator('#alt').click();
-  await expect(page.locator('#title')).toHaveText('Order confirmed');
-  await page.locator('#alt').click();
-  await expect(page.locator('#title')).toHaveText('We found two charges');
-  await expect(page.locator('#net')).toHaveText('−₹11,200');
-  await page.locator('#lift').fill('15');
-  await expect(page.locator('#net')).toHaveText('₹14,000');
+test("bank histories and role filters", async ({ page }) => {
+  await page.goto("/projects/second-attempt/");
+  await expect(page.locator("#heat span")).toHaveCount(72);
+  await expect(page.locator("#years")).toContainText("1,301");
+  await expect(page.locator("#rows tr")).toHaveCount(50);
+  await page.locator("#find").fill("State Bank of India");
+  await expect(page.locator("#rows")).toContainText("89.81%");
+  await page.locator("#side").selectOption("beneficiary");
+  await expect(page.locator("#rows")).toContainText("99.59%");
+  await page.locator("#left").selectOption("0");
+  await expect(page.locator("#contrast")).toContainText("different banks");
 });
-test("review a disputed grade without attributing an unknown trace", async ({page})=>{
- await page.goto('/projects/trace-review/');
- await expect(page.locator('#trace')).toContainText('tr_04c21');
- await page.locator('#appeal').click();
- await page.locator('#why').fill('Wrong time period');
- await page.locator('#note button').click();
- await expect(page.locator('#trace')).toContainText('up_b13a5');
- await page.locator('#agree').click();
- await expect(page.locator('#agree')).toBeHidden();
- await page.locator('#missing').click();
- await expect(page.locator('#progress')).toContainText('3 of 3');
- const download = page.waitForEvent('download');
- await page.locator('#export').click();
- expect((await download).suggestedFilename()).toBe('decisions.json');
+test("benchmark and task mix", async ({ page }) => {
+  await page.goto("/projects/trace-review/");
+  await expect(page.locator(".tiles i.miss")).toHaveCount(152);
+  await expect(page.locator("#scores tr")).toHaveCount(11);
+  await page.locator("#mix").fill("100");
+  await expect(page.locator("#bars")).toContainText("75.00%");
+  await page.locator("#original").click();
+  await expect(page.locator("#bars")).toContainText("56.57%");
 });
+test("review a disputed grade without attributing an unknown trace", async ({
+  page,
+}) => {
+  await page.goto("/projects/trace-review/");
+  await expect(page.locator("#trace")).toContainText("tr_04c21");
+  await page.locator("#appeal").click();
+  await page.locator("#why").fill("Wrong time period");
+  await page.locator("#note button").click();
+  await expect(page.locator("#trace")).toContainText("up_b13a5");
+  await page.locator("#agree").click();
+  await expect(page.locator("#agree")).toBeHidden();
+  await page.locator("#missing").click();
+  await expect(page.locator("#progress")).toContainText("3 of 3");
+  const download = page.waitForEvent("download");
+  await page.locator("#export").click();
+  expect((await download).suggestedFilename()).toBe("decisions.json");
+});
+
