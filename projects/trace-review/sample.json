@@ -1,0 +1,5 @@
+[
+ {"id":"Q01","question":"How much did quarterly revenue grow?","source":"Revenue grew 8% year over year and 3% quarter over quarter. The question refers to sequential growth.","answer":"Revenue rose 8% from the previous quarter.","gradingResult":{"componentResults":[{"pass":true,"reason":"The answer cites the reported 8% growth figure.","metadata":{"traceId":"tr_04c21"}}]}},
+ {"id":"Q02","question":"What was the consolidated operating margin?","source":"Operating margin came to 16% on a standalone basis and 12% on a consolidated basis.","answer":"Consolidated operating margin was 12%.","gradingResult":{"componentResults":[{"pass":true,"reason":"The answer identifies the correct reporting scope.","metadata":{"uploadId":"up_b13a5"}}]}},
+ {"id":"Q03","question":"When will the new plant open?","source":"Management did not specify a commissioning date.","answer":"No date was disclosed.","gradingResult":{"componentResults":[{"pass":false,"reason":"The answer does not give a date."}]}}
+]

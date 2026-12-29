@@ -12,13 +12,14 @@ for (const width of [320, 390, 430, 768, 1440]) {
     for (const path of [
       "/",
       "/projects/second-attempt/",
+      "/projects/trace-review/",
       "/projects/databridge/",
       "/projects/incident-atlas/",
       "/projects/evalforge/",
     ]) {
       await page.goto(path);
       await expect(
-        page.locator(path === "/" ? ".toc" : path.includes("second-attempt") ? "#cta" : "table").first(),
+        page.locator(path === "/" ? ".toc" : path.includes("trace-review") ? "#queue button" : path.includes("second-attempt") ? "#cta" : "table").first(),
       ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -123,4 +124,19 @@ test("pending orders cannot retry and the margin threshold responds",async ({pag
   await expect(page.locator('#net')).toHaveText('−₹11,200');
   await page.locator('#lift').fill('15');
   await expect(page.locator('#net')).toHaveText('₹14,000');
+});
+test("review a disputed grade without attributing an unknown trace", async ({page})=>{
+ await page.goto('/projects/trace-review/');
+ await expect(page.locator('#trace')).toContainText('tr_04c21');
+ await page.locator('#appeal').click();
+ await page.locator('#why').fill('Wrong time period');
+ await page.locator('#note button').click();
+ await expect(page.locator('#trace')).toContainText('up_b13a5');
+ await page.locator('#agree').click();
+ await expect(page.locator('#agree')).toBeHidden();
+ await page.locator('#missing').click();
+ await expect(page.locator('#progress')).toContainText('3 of 3');
+ const download = page.waitForEvent('download');
+ await page.locator('#export').click();
+ expect((await download).suggestedFilename()).toBe('decisions.json');
 });
