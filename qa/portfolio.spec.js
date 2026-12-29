@@ -358,3 +358,16 @@ test("research navigation, compact mastheads and monthly trends", async ({
   await page.locator("#wealth svg").click({ position: { x: 54, y: 100 } });
   await expect(page.locator("#asof")).toHaveText("2021-12");
 });
+test("monthly download works before expanding and chart supports keys", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto("/projects/sip-calendar/");
+  await expect(page.locator("#audit")).toBeHidden();
+  const download=page.waitForEvent("download");
+  await page.locator("#savePlan").click();
+  expect((await download).suggestedFilename()).toBe("sip-comparison.csv");
+  await page.locator("#point").press("ArrowLeft");
+  await expect(page.locator("#asof")).toHaveText("2026-10");
+  await page.locator(".ledger summary").click();
+  await expect(page.locator("#audit th").nth(2)).toContainText("UTI Nifty 50");
+  expect((await page.locator("#savePlan").boundingBox()).y).toBeLessThan((await page.locator("#audit").boundingBox()).y);
+});

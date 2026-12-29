@@ -92,11 +92,12 @@ export function explore(data, codes) {
       $("d" + id).textContent = "Max NAV drop " + pc(series[j].draw);
     });
     $("asof").textContent = dates[i];
-    $("pointLabel").textContent =
-      dates[i] +
-      "  ·  Dashed line = " +
-      rs(series[0].line[i].paid) +
-      " paid in. Drag to inspect each month.";
+    $("pointLabel").textContent = "Paid in " + rs(series[0].line[i].paid);
+    $("point").setAttribute("aria-valuetext", [dates[i], $("pointLabel").textContent,
+      ...picks.map((k,j)=>funds[k]+" "+rs(series[j].line[i].value))].join(", "));
+    const tip = $("monthTip");
+    tip.textContent = dates[i];
+    tip.style.left = Math.min($("wealth").clientWidth - 40, 54 + ($("wealth").clientWidth - 62) * i / (n-1)) + "px";
   }
   let measuredDay;
   const lengths = [12, 36, 60, 84, 120];
@@ -275,6 +276,7 @@ export function explore(data, codes) {
     });
     series = picks.map((k) => plan(data[k], start, n, day, amount));
     dates = series[0].line.map((x) => x.month);
+    $("monthTip").hidden = true;
     $("point").max = n - 1;
     $("point").value = n - 1;
     curve();
@@ -320,7 +322,10 @@ export function explore(data, codes) {
           (r, i) =>
             "<tr>" +
             r
-              .map((v) => (i ? "<td>" + v + "</td>" : "<th>" + v + "</th>"))
+              .map((v,j) => {
+                if (!i) return "<th scope='col'>" + (j<2 ? v : v.replace(/^\d+/, funds[picks[Math.floor((j-2)/4)]])) + "</th>";
+                return "<td>" + (j===1 || j%4===1 ? rs(+v) : v) + "</td>";
+              })
               .join("") +
             "</tr>",
         )
@@ -345,7 +350,10 @@ export function explore(data, codes) {
     $(id).onchange = render;
   $("sort").onchange = $("riskSpan").onchange = risk;
   $("point").oninput = curve;
+  $("wealth").onpointerleave = $("point").onblur = () => $("monthTip").hidden = true;
+  $("point").onfocus = () => $("monthTip").hidden = false;
   function inspect(event) {
+    $("monthTip").hidden = false;
     const box = $("wealth").getBoundingClientRect();
     const next = Math.round(
       Math.min(

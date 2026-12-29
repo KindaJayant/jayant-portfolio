@@ -74,15 +74,17 @@
               <strong>Portfolio value</strong><span id="asof"></span>
             </div>
             <div id="lines"></div>
-            <div id="wealth"></div>
+            <div class="inspectChart"><div id="wealth"></div><span id="monthTip" hidden aria-hidden="true"></span>
             <label for="point" id="pointLabel"></label>
-            <input type="range" id="point" min="0" />
+            <input type="range" id="point" min="0" aria-label="Inspect monthly balances" /></div>
             <p id="leadResult" aria-live="polite"></p>
-            <details>
-              <summary>Check each deposit and download the data</summary>
-              <div id="audit" class="scroll"></div>
-              <button id="savePlan">Download monthly balances ↓</button>
-            </details>
+            <div class="ledger">
+              <details>
+                <summary>Monthly balances</summary>
+                <div id="audit" class="scroll" tabindex="0" role="region" aria-label="Monthly balances by fund"></div>
+              </details>
+              <button id="savePlan" aria-label="Download monthly balances as CSV"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>CSV</button>
+            </div>
           </div>
         </div>
         <section id="reliability">
