@@ -30,12 +30,16 @@
           <a href="#compare">Compare banks ↓</a>
         </div>
         <figure class="art">
-          <div class="cap">UPI TRANSACTIONS &nbsp; / &nbsp; BILLIONS</div>
-          <strong>5.26× in four years</strong>
-          <div id="growth"></div>
-          <div class="cap">
-            Financial year ending March · Ministry of Finance
+          <div class="row">
+            <span class="cap">Annual UPI activity</span>
+            <div class="tabs">
+              <button aria-pressed="true" id="volume">Volume</button
+              ><button aria-pressed="false" id="value">Value</button>
+            </div>
           </div>
+          <div id="total" aria-live="polite"></div>
+          <div id="growth"></div>
+          <div class="legend">Year ending March · Ministry of Finance</div>
         </figure>
       </div>
       <section class="chapter">
@@ -85,6 +89,25 @@
           only one below 10 technical declines per 10,000 attempts every month.
           SBI peaked at 109 in October and fell to 27 in November.
         </p>
+        <div class="panel">
+          <div class="row">
+            <h3>Head to head</h3>
+            <span class="cap">Technical declines per 10,000</span>
+          </div>
+          <div class="pick">
+            <label
+              ><select aria-label="First bank" id="left"></select
+              ><output id="aRate"></output></label
+            ><label
+              ><select aria-label="Second bank" id="right"></select
+              ><output id="bRate"></output
+            ></label>
+          </div>
+          <div id="lines"></div>
+          <div id="month" aria-label="Inspect a month" role="group"></div>
+          <p id="contrast" aria-live="polite"></p>
+        </div>
+        <h3>All six banks</h3>
         <div class="filters">
           <label
             >Order banks by<select id="sort">
@@ -99,16 +122,11 @@
         </div>
         <div class="matrix" id="heat"></div>
         <p class="caption">
-          Darker blue means more declines. The last figure for each bank
+          Brighter amber means more declines. The last figure for each bank
           reflects the selected measure. Medians weight each month equally. A
           displayed zero can reflect rounding.
           <a href="trends.csv" download>Monthly rates (%) ↓</a>
         </p>
-        <div class="filters">
-          <label>First bank<select id="left"></select></label
-          ><label>Second bank<select id="right"></select></label>
-        </div>
-        <p class="note" id="contrast" aria-live="polite"></p>
       </section>
       <section class="chapter">
         <div class="kicker">03 &nbsp; / &nbsp; November 2026</div>

@@ -161,3 +161,23 @@ test("review a disputed grade without attributing an unknown trace", async ({
   expect((await download).suggestedFilename()).toBe("decisions.json");
 });
 
+test("mobile comparison chart and grading breakdown", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/second-attempt/");
+  await page.locator("#value").click();
+  await expect(page.locator("#total")).toContainText("314.2");
+  await page.locator("#month button").last().click();
+  await expect(page.locator("#bRate")).toHaveText("27");
+  const y = await page
+    .locator("#heat")
+    .evaluate((h) =>
+      [...h.querySelectorAll("b:not(.blank)")].map((b, i) =>
+        Math.abs(b.offsetTop - h.querySelectorAll(".median")[i].offsetTop),
+      ),
+    );
+  expect(Math.max(...y)).toBeLessThan(6);
+  await page.goto("/projects/trace-review/");
+  await page.locator("#judge").selectOption("2");
+  await expect(page.locator("#total")).toContainText("264 of 350");
+  await expect(page.locator("#tasks")).toContainText("85.71%");
+});
