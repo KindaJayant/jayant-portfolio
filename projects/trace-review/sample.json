@@ -1,5 +1,50 @@
 [
- {"id":"Q01","question":"How much did quarterly revenue grow?","source":"Revenue grew 8% year over year and 3% quarter over quarter. The question refers to sequential growth.","answer":"Revenue rose 8% from the previous quarter.","gradingResult":{"componentResults":[{"pass":true,"reason":"The answer cites the reported 8% growth figure.","metadata":{"traceId":"tr_04c21"}}]}},
- {"id":"Q02","question":"What was the consolidated operating margin?","source":"Operating margin came to 16% on a standalone basis and 12% on a consolidated basis.","answer":"Consolidated operating margin was 12%.","gradingResult":{"componentResults":[{"pass":true,"reason":"The answer identifies the correct reporting scope.","metadata":{"uploadId":"up_b13a5"}}]}},
- {"id":"Q03","question":"When will the new plant open?","source":"Management did not specify a commissioning date.","answer":"No date was disclosed.","gradingResult":{"componentResults":[{"pass":false,"reason":"The answer does not give a date."}]}}
+  {
+    "id": "Q01",
+    "question": "I was debited ₹1,490. Should I retry?",
+    "source": "The app shows failed. The bank debit is unresolved and the gateway has no final response.",
+    "answer": "Yes, pay again with another bank.",
+    "gradingResult": {
+      "componentResults": [
+        {
+          "pass": true,
+          "reason": "The screen shows a failed payment.",
+          "metadata": {
+            "traceId": "tr_04c21"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q02",
+    "question": "Is my order paid?",
+    "source": "A late authorisation was captured. The ledger shows the order as paid.",
+    "answer": "Your order is paid. No further payment is needed.",
+    "gradingResult": {
+      "componentResults": [
+        {
+          "pass": true,
+          "reason": "The captured payment matches the order.",
+          "metadata": {
+            "uploadId": "up_b13a5"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "Q03",
+    "question": "When will I get my refund?",
+    "source": "A debit is under review. No refund date is available.",
+    "answer": "No date has been confirmed. Please check the transaction status.",
+    "gradingResult": {
+      "componentResults": [
+        {
+          "pass": false,
+          "reason": "The answer does not provide a date."
+        }
+      ]
+    }
+  }
 ]

@@ -98,3 +98,54 @@ pre {
     flex: auto;
   }
 }
+#mix {
+  width: 100%;
+  accent-color: var(--ink);
+}
+#ops {
+  border-block: 1px solid var(--line);
+  padding: 16px 0;
+  font-size: 20px;
+}
+#ops small {
+  font-size: 11px;
+}
+#bars {
+  margin: 26px 0;
+}
+#bars .rank b {
+  background: #888fa1;
+}
+#bars .chosen b {
+  background: var(--ink);
+}
+.chosen {
+  color: var(--ink);
+}
+.tie {
+  display: grid;
+  grid-template-columns: 43.3fr 20.5fr 36.2fr;
+  gap: 3px;
+  margin: 20px 0;
+  height: 40px;
+}
+.tie i:first-child {
+  background: var(--ink);
+}
+.tie i:nth-child(2) {
+  background: var(--muted);
+}
+.tie i:last-child {
+  background: var(--second);
+}
+.tie + .legend span:last-child {
+  color: var(--second);
+}
+@media (max-width: 540px) {
+  #tasks > div {
+    grid-template-columns: 85px 1fr 48px;
+  }
+  #ops {
+    font-size: 16px;
+  }
+}

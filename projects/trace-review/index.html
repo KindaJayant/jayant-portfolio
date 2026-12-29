@@ -7,7 +7,7 @@
     <title>Trace Review · Jayant Singh Bisht</title>
     <meta
       name="description"
-      content="How AI judges perform on 350 difficult comparisons, why the task mix matters and what to do about a disputed grade."
+      content="Explore a payment support policy, comparison of AI candidates and a workflow to catch unsafe retries."
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="../research.css" />
@@ -22,131 +22,254 @@
     <main>
       <div class="hero">
         <div>
-          <div class="kicker">AI evaluation &nbsp; / &nbsp; December 2026</div>
-          <h1>Who grades <br />the <em>grader?</em></h1>
+          <div class="kicker">Fintech AI · December 2026</div>
+          <h1>Should I <em>pay again?</em></h1>
           <p>
-            On the same 350 difficult answer pairs, GPT-4o scored 178 correct
-            with a basic prompt and 198 with a structured judge. What happens
-            when a release depends on one of the other 152 calls?
+            A shopper sees “failed” after a ₹1,490 debit. A confident AI reply
+            could cost them a second payment. I designed a release test for the
+            assistant that answers them.
           </p>
-          <a href="#bench">Explore scores ↓</a> &nbsp;
-          <a href="#review">Review a grade ↓</a>
+          <a href="#policy">Test the policy ↓</a
+          ><a href="#review">Audit a reply ↓</a>
         </div>
         <figure class="art">
-          <div class="row">
-            <span class="cap">Judge accuracy</span
-            ><select id="judge" aria-label="Select judge"></select>
+          <div class="cap">Candidate models · Surge AI</div>
+          <h3>Two tasks, two leaders</h3>
+          <div class="filters">
+            <label
+              >Benchmark<select id="domain">
+                <option value="2">Complex instructions</option>
+                <option value="3">Accounting agents</option>
+              </select></label
+            >
           </div>
-          <div id="total" aria-live="polite"></div>
-          <div class="tiles" aria-hidden="true"></div>
-          <div id="key" class="legend"></div>
+          <div id="candidate" aria-live="polite"></div>
+          <p class="caption">
+            Published scores · 29 Dec 2026 snapshot<br /><a
+              href="https://surgehq.ai/benchmarks/complex-constraints"
+              >ComplexConstraints</a
+            >
+            ·
+            <a href="https://surgehq.ai/benchmarks/dayjob-accounting">DAYJOB</a>
+            · <a href="candidates.csv" download>CSV ↓</a>
+          </p>
         </figure>
       </div>
-      <section class="chapter" id="bench">
-        <div class="kicker">01 &nbsp; / &nbsp; JudgeBench · ICLR 2025</div>
-        <h2>One average hides four different jobs.</h2>
-        <p class="lead">
-          GPT-4o picked the correct answer in 42 of 56 maths pairs but only 25
-          of 42 coding pairs. A team shipping a coding assistant needs to know
-          which tests its grader struggles with.
+      <section class="chapter" id="policy">
+        <div class="kicker">Product decision · Proposed design</div>
+        <h2>The model can explain a decision. It cannot authorise a retry.</h2>
+        <p>
+          Astra leads Neon by 5 points on
+          <a href="https://github.com/surge-ai/complex-constraints"
+            >75 instruction-following prompts</a
+          >. Neon leads Astra by 1.6 points on
+          <a href="https://surgehq.ai/benchmarks/dayjob-accounting"
+            >50 accounting assignments</a
+          >. The settings differ by provider. Neither benchmark tests payment
+          safety. I’d shortlist both for a blinded support evaluation, with Opus
+          as a third comparison.
         </p>
         <p>
-          Each pair contained one correct answer and one incorrect answer.
-          Researchers swapped the order and judged twice. Contradictory picks
-          and two ties counted as incorrect. One tie plus a pick counted as the
-          pick. The marks above show counts grouped by outcome, not individual
-          records.
+          <a
+            href="https://razorpay.com/docs/payments/payments/late-authorisation/"
+            >Razorpay documents late authorisations</a
+          >
+          after interrupted payments. A failure screen alone is weak evidence.
+          I’d let a server check the order, all its attempts and the latest
+          provider response. The assistant can translate an approved message,
+          while the checkout controls the action.
         </p>
         <div class="panel">
           <div class="row">
-            <h3>Accuracy by task</h3>
-            <span id="active" class="cap"></span>
+            <h3>Replay a payment state</h3>
+            <span class="cap">Synthetic · no payment requests</span>
           </div>
-          <div id="tasks"></div>
-          <a href="#top">Change judge ↑</a>
+          <div class="filters">
+            <label
+              >Provider result<select id="status">
+                <option value="unknown">No final response</option>
+                <option value="failed">Confirmed technical decline</option>
+                <option value="paid">Captured</option>
+                <option value="business">Account limit reached</option>
+              </select></label
+            >
+            <label
+              >Order reconciliation<select id="ledger">
+                <option value="debit">Unresolved debit</option>
+                <option value="clear">No debit or open attempt</option>
+                <option value="settled">Order already paid</option>
+                <option value="stale">Stale status</option>
+              </select></label
+            >
+          </div>
+          <div id="outcome" aria-live="polite"></div>
+          <p class="caption">
+            A deterministic prototype. Only one of 16 input combinations enables
+            another attempt. The combinations are test cases, not estimates of
+            customer frequency.
+          </p>
+          <details>
+            <summary>Inspect all 16 policy checks</summary>
+            <div id="checks"></div>
+          </details>
         </div>
-        <div class="filters">
-          <label
-            >Sort by accuracy<select id="metric">
-              <option value="5">Overall</option>
-              <option value="1">Knowledge</option>
-              <option value="2">Reasoning</option>
-              <option value="3">Math</option>
-              <option value="4">Coding</option>
-            </select></label
+        <h3>What would earn a launch?</h3>
+        <p>
+          First compare a fixed template with model-written explanations on
+          identical, redacted payment histories. Hide the model name. Ask
+          support reviewers to flag unsupported refund dates, invented payment
+          status, requests for a PIN and unsafe retries. A single critical error
+          blocks that version. If a template performs just as well, ship the
+          template.
+        </p>
+        <p>
+          For an online pilot, keep the same action in both groups and randomise
+          only the explanation by customer. Measure repeat contacts within 24
+          hours and orders paid exactly once. Pause on any duplicate charge
+          linked to the flow. Reconcile delayed events before declaring a
+          winner.
+        </p>
+        <p class="note">
+          <b>Evidence boundary.</b> The model scores are external. The policy
+          below the chart is my design. No candidate has been evaluated here on
+          actual customer messages.
+          <a href="/projects/second-attempt/#test"
+            >Why I rejected bank rankings as a retry signal ↗</a
           >
+        </p>
+      </section>
+      <section class="chapter" id="bench">
+        <div class="kicker">01 &nbsp; / &nbsp; Cost and reliability</div>
+        <h2>Who audits the assistant?</h2>
+        <p>
+          These four models were tested as graders in a separate September
+          experiment. I’d use the results to budget offline review. They say
+          nothing about how well the three newer candidates above handle UPI.
+        </p>
+        <figure class="art">
+          <div class="row">
+            <span class="cap">Balanced agreement</span
+            ><select id="judge" aria-label="Select judge"></select>
+          </div>
+          <div id="total" aria-live="polite"></div>
+          <div id="tasks"></div>
+          <div class="row" id="ops"></div>
+          <p class="caption">
+            <a
+              href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+              >Elastic Observability Labs · Tables 2–3</a
+            >
+            · 3,301 cases<br />Tested 16–19 Sep 2026 · Published 11 Dec 2026
+          </p>
+        </figure>
+        <p>
+          Elastic tested 30 judges. These are the four candidates with detailed
+          results in its cost and performance tables. Change the monthly
+          workload to compare spending at the study’s observed token mix.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <label for="mix">Completed judgments per month</label
+            ><output id="share" for="mix"></output>
+          </div>
+          <input
+            id="mix"
+            type="range"
+            min="1000"
+            max="1000000"
+            step="1000"
+            value="100000"
+          />
+          <div class="row cap"><span>1,000</span><span>1 million</span></div>
+          <div id="bars" aria-live="polite"></div>
+          <button id="original">Reset to 100,000</button>
         </div>
+        <p class="caption">
+          Estimates use September 2026 Elastic hosted inference prices and the
+          mean cost of a non-empty response. They exclude retries, human review
+          and changes in token usage. Current provider pricing may differ.
+        </p>
         <div
           class="scroll"
           tabindex="0"
           role="region"
-          aria-label="JudgeBench percentage correct"
+          aria-label="Study results"
         >
-          <table class="scores">
+          <table>
             <thead>
               <tr>
-                <th>Judge</th>
-                <th>Knowledge<br />154 pairs</th>
-                <th>Reasoning<br />98 pairs</th>
-                <th>Math<br />56 pairs</th>
-                <th>Coding<br />42 pairs</th>
-                <th>Overall<br />350 pairs</th>
+                <th>Model</th>
+                <th>Balanced agreement</th>
+                <th>Non-empty</th>
+                <th>Mean time</th>
+                <th>USD / result</th>
               </tr>
             </thead>
             <tbody id="scores"></tbody>
           </table>
         </div>
-        <p class="caption">
-          Percentage correct with the Arena-Hard prompt. Selected historical
-          models, GPT-4o response set.
-          <a href="https://arxiv.org/pdf/2410.12784#page=7"
-            >JudgeBench, tables 1 and 2 ↗</a
-          >
-          · <a href="judges.csv" download>Download CSV ↓</a>
-        </p>
         <p class="note">
-          <b>What the study can establish.</b> Changing the judging setup
-          yielded 20 more correct decisions in aggregate. The paper’s totals
-          cannot identify which pairs flipped. These deliberately hard cases
-          tell us little about the error rate on a specific product.
+          For overnight evaluations I’d pilot GLM-5.2. At 100,000 completed
+          judgments it would save an estimated $632 a month versus Opus. For a
+          reviewer waiting on one answer, Opus returned a result 2.15 seconds
+          faster on average. I’d test both on the team’s own disputed releases
+          before letting either block one.
+        </p>
+        <details>
+          <summary>How the study measured agreement</summary>
+          <p>
+            Elastic used 1,000 JudgeSense cases across coherence, factuality and
+            relevance, plus 2,301 MT-Bench comparisons. It tested two
+            temperatures. Of 198,060 planned runs, 195,892 returned non-empty
+            responses. A non-empty response can still have an unusable verdict.
+          </p>
+          <p>
+            The overall score gives each task equal weight and balances the
+            reference labels within each task. It cannot be multiplied by 3,301
+            to count correct answers. The two dataset scores in the chart are
+            reported separately. The 0.1-point gap alone does not establish a
+            reliable advantage.
+          </p>
+        </details>
+        <p class="caption">
+          <a
+            href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+            >Elastic Observability Labs · Tables 2–3 and Figure 5 ↗</a
+          >
+          &nbsp; <a href="judges.csv" download>Download study subset ↓</a>
         </p>
       </section>
       <section class="chapter">
-        <div class="kicker">02 &nbsp; / &nbsp; Sensitivity analysis</div>
-        <h2>Would you pick the same judge?</h2>
+        <div class="kicker">02 &nbsp; / &nbsp; Failure analysis</div>
+        <h2>When people saw a tie, judges usually picked a winner.</h2>
         <p>
-          Claude 3.5 Sonnet beats GPT-4o overall. GPT-4o wins on maths. Change
-          the share of maths questions to see when those two rankings reverse.
+          Across
+          <a
+            href="https://www.elastic.co/observability-labs/blog/llm-judge-accuracy-human-agreement"
+            >Elastic’s judges (Figure 5)</a
+          >, only 20.5% of human-labelled ties stayed ties. A release dashboard
+          that counts wins could make a small wording change look like a
+          meaningful improvement.
         </p>
-        <div class="split">
-          <div>
-            <label for="mix">Maths share &nbsp; <b id="share">16%</b></label
-            ><input
-              style="width: 100%; accent-color: var(--ink); height: 44px"
-              type="range"
-              min="0"
-              max="100"
-              value="16"
-              id="mix"
-            />
-            <div class="row cap">
-              <span>0% maths</span><span>100% maths</span>
-            </div>
-            <button id="original">Restore benchmark mix</button>
+        <figure class="panel">
+          <figcaption>Model verdicts on human ties · MT-Bench</figcaption>
+          <div class="tie" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="legend">
+            <b>A wins · 43.3%</b><span>Tie · 20.5%</span
+            ><span>B wins · 36.2%</span>
           </div>
-          <div id="bars" aria-live="polite"></div>
-        </div>
-        <p class="caption">
-          Illustration only. The other categories retain their original
-          154 ∶ 98 ∶ 42 proportions. Each score is the weighted mean of the
-          published category accuracies. Changing the mix assumes accuracy
-          within each category stays fixed.
+        </figure>
+        <p>
+          Humans disagreed too. When the remaining votes indicated a tie, the
+          held-out voter also picked a tie in 57.6% of eligible cases. That
+          comparison covers cases with multiple annotations. The chart pools
+          model decisions and does not describe any one judge.
         </p>
         <p class="note">
-          I’d validate a grader against a sample of our own decisions before
-          using it to block releases. Include passes as well as failures.
-          Reviewing only disputes misses plausible answers that passed
-          incorrectly.
+          Before a rollout, I’d swap answer order, flag reversals for review and
+          sample consistent picks to catch confident mistakes. Track how often
+          human reviewers overturn apparent wins, alongside review time and
+          cost.
         </p>
       </section>
       <section id="brief">
@@ -220,15 +343,15 @@
       </section>
       <section class="chapter" id="review">
         <div class="kicker">04 &nbsp; / &nbsp; Review workflow</div>
-        <h2>Catch the wrong comparison.</h2>
+        <h2>Catch an unsafe retry.</h2>
         <p>
-          The first answer quotes a real number but compares the wrong quarters.
+          The first answer trusts a failure screen despite an unresolved debit.
           Read the source and decide whether to uphold the grade. Inspect the
           record to see which assertion supplied the reference.
         </p>
         <p class="caption">
-          Three fictional examples, separate from JudgeBench. The queue runs
-          locally. No account or API key required.
+          Three fictional examples, separate from the Elastic study. The queue
+          runs locally. No account or API key required.
         </p>
         <div class="toolbar">
           <div><b id="mode">Sample run</b> <small id="progress"></small></div>

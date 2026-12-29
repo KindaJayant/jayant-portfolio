@@ -27,7 +27,8 @@
             India processed 241.6 billion UPI transactions in FY 2025–26. When a
             payment fails, would switching banks actually help?
           </p>
-          <a href="#compare">Compare banks ↓</a>
+          <a href="#test">See the backtest ↓</a
+          ><a href="#compare">Compare banks ↓</a>
         </div>
         <figure class="art">
           <div class="row">
@@ -39,9 +40,106 @@
           </div>
           <div id="total" aria-live="polite"></div>
           <div id="growth"></div>
-          <div class="legend">Year ending March · Ministry of Finance</div>
+          <div class="legend">
+            Year ending March ·
+            <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2286608"
+              >Ministry of Finance ↗</a
+            >
+          </div>
         </figure>
       </div>
+      <section class="chapter" id="test">
+        <div class="kicker">Decision memo · Independent analysis</div>
+        <h2>Should checkout recommend last month’s best bank?</h2>
+        <p class="lead">
+          I’d leave the default account alone. In a replay of January 2025
+          through November 2026, following last month’s lowest decline rate did
+          worse than keeping the bank that led in 2024.
+        </p>
+        <div class="panel">
+          <div class="row">
+            <h3>Replay the decision</h3>
+            <span class="cap"
+              >Technical declines per 10,000 · lower is better</span
+            >
+          </div>
+          <div class="filters">
+            <label
+              >Evaluation window<select id="period">
+                <option value="60">Jan 2025 – Nov 2026</option>
+                <option value="12">Jan 2021 – Dec 2024</option>
+              </select></label
+            ><label
+              >Latest report available<select id="lag">
+                <option value="0">Prior month</option>
+                <option value="1">Two months ago</option>
+              </select></label
+            >
+          </div>
+          <div id="runs"></div>
+          <p id="finding" aria-live="polite"></p>
+          <details>
+            <summary>Inspect every monthly decision</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Extra lag</th>
+                    <th>Rule</th>
+                    <th>Selected bank</th>
+                    <th>Rate / 10k</th>
+                  </tr>
+                </thead>
+                <tbody id="audit"></tbody>
+              </table>
+            </div>
+          </details>
+          <div class="filters">
+            <a id="download" download="replay.csv">Export replay ↓</a
+            ><a href="history.csv" download>83 months of rates ↓</a
+            ><a href="backtest.mjs">Calculation code ↗</a>
+          </div>
+        </div>
+        <p class="caption">
+          Source ·
+          <a href="https://payments.report/upi/banks"
+            >NPCI remitter data via Payments Report</a
+          >, January 2020 – November 2026. Six banks × 83 monthly observations.
+          My calculations use the published percentages, rounded to one decline
+          per 10,000.
+        </p>
+        <div class="split">
+          <div>
+            <h3>How I tested the rule</h3>
+            <p>
+              For each month I chose the lowest mean technical decline rate over
+              the preceding one, three or six available months, then scored that
+              selection on the unseen month. The fixed comparison uses the full
+              calendar year before the test window and holds that bank
+              throughout. The lag control delays only the rolling rules. If
+              banks tied, I averaged their next-month rates.
+            </p>
+          </div>
+          <div>
+            <h3>Why the result matters</h3>
+            <p>
+              The six-month rule picked HDFC throughout the recent window. Its
+              apparent advantage over chasing last month’s leader came without a
+              single switch. A shorter window reacts quickly, but can chase a
+              brief improvement. Try the older period to see whether the same
+              pattern holds.
+            </p>
+          </div>
+        </div>
+        <p class="note">
+          <b>What this cannot prove.</b> These six banks were selected using
+          November 2026 volume. That introduces hindsight into the sample.
+          Months count equally regardless of volume. Customers rarely have all
+          six accounts. The comparison describes historical bank populations and
+          cannot estimate how many shoppers would recover by switching.
+        </p>
+      </section>
       <section class="chapter">
         <div class="kicker">01 &nbsp; / &nbsp; The shift</div>
         <h2>More payments, smaller amounts.</h2>
@@ -125,7 +223,8 @@
           Brighter amber means more declines. The last figure for each bank
           reflects the selected measure. Medians weight each month equally. A
           displayed zero can reflect rounding.
-          <a href="trends.csv" download>Monthly rates (%) ↓</a>
+          <a href="trends.csv" download>Monthly rates (%) ↓</a> ·
+          <a href="https://payments.report/upi/banks">Source ↗</a>
         </p>
       </section>
       <section class="chapter">
@@ -178,7 +277,8 @@
           Top 50 by volume on each side. A transfer can appear on both sides.
           Never sum the two. Published percentages are shown as supplied and may
           leave a residual.
-          <a href="banks.csv" download>Download all 100 rows ↓</a>
+          <a href="banks.csv" download>Download all 100 rows ↓</a> ·
+          <a href="https://payments.report/upi/banks">Source ↗</a>
         </p>
       </section>
       <section class="chapter">
@@ -238,18 +338,21 @@
           >
           via <a href="https://payments.report/upi/banks">Payments Report</a> ·
           <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
-          I selected the latest twelve months from the six-bank series,
-          converted percentages to rates per 10,000 and calculated medians.
-          Snapshot taken 29 December 2026. An approval is a bank-side result,
-          not proof of merchant fulfilment.
+          I used all 83 months for the replay and the latest twelve for the
+          heatmap, converted percentages to rates per 10,000 and calculated
+          medians. Snapshot taken 29 December 2026. An approval is a bank-side
+          result, not proof of merchant fulfilment.
         </p>
         <p>
           <a
-            href="https://razorpay.com/docs/my/payments/payments/late-authorisation/"
+            href="https://razorpay.com/docs/payments/payments/late-authorisation/"
             >Razorpay on delayed authorisation</a
           >
-          informs the pending-payment safeguard. The checkout proposal has not
-          been tested with a merchant.
+          informs the pending-payment safeguard.
+          <a href="/projects/trace-review/#policy"
+            >Inspect my AI support policy →</a
+          >
+          The checkout proposal has not been tested with a merchant.
         </p>
       </section>
     </main>
@@ -258,5 +361,6 @@
       ><a href="/projects/trace-review/">Next study · Trace Review →</a>
     </footer>
     <script type="module" src="app.mjs"></script>
+    <script type="module" src="backtest.mjs"></script>
   </body>
 </html>
