@@ -663,3 +663,21 @@ footer {
     font-size: 12px;
   }
 }
+@media (max-width: 540px) {
+  .pick label {
+    gap: 12px;
+  }
+  .pick output {
+    flex-shrink: 0;
+  }
+  .pick select {
+    padding-right: 28px;
+    background-position: right 8px center;
+  }
+  #month button {
+    min-height: 44px;
+  }
+  .hero h1 {
+    text-wrap: balance;
+  }
+}

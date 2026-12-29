@@ -67,7 +67,7 @@ function draw() {
           d.series
             .map(
               (v) =>
-                `<span style="background:color-mix(in srgb,#ffbd70 ${Math.round(Math.sqrt(v / 109) * 100)}%,#192028);color:${v < 20 ? "#fff" : "#101114"}">${v}</span>`,
+                `<span style="background:color-mix(in srgb,#ffbd70 ${Math.round(Math.sqrt(v / 109) * 100)}%,#192028);color:${v < 25 ? "#fff" : "#050608"}">${v}</span>`,
             )
             .join("") +
           `<div class="median" style="--row:${2 * i + 2}">${d[key]}</div>`,
@@ -100,11 +100,11 @@ function compare() {
     max = Math.ceil(Math.max(a.peak, b.peak) / 20) * 20,
     y = (v) => 204 - (v / max) * 182;
   el("lines").innerHTML =
-    `<svg viewBox="0 0 ${w} 235" role="img" aria-label="Monthly decline rates. Choose a month below for exact values.">
+    `<svg viewBox="0 0 ${w} ${short ? 216 : 235}" role="img" aria-label="Monthly decline rates. Choose a month below for exact values.">
  ${[0, 1, 2, 3, 4].map((i) => `<path d="M37 ${y((max * i) / 4)}H${w - 13}" stroke="var(--line)" stroke-dasharray="4 5"/><text x="26" text-anchor="end" y="${y((max * i) / 4) + 4}" font-size="13" fill="var(--muted)">${(max * i) / 4}</text>`).join("")}
  <path d="M${x(month)} 12V210" stroke="var(--muted)" stroke-dasharray="3 4"/>
  ${[a, b].map((d, j) => `<g stroke="${j ? "var(--second)" : "var(--ink)"}" stroke-width="2.5"><polyline fill="none" points="${d.series.map((v, i) => x(i) + "," + y(v)).join(" ")}" ${j ? 'stroke-dasharray="6 3"' : ""}/>${d.series.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === month ? 6 : 3}" fill="var(--panel)"/>`).join("")}</g>`).join("")}
- ${months.map((m, i) => `<text text-anchor="middle" x="${x(i)}" y="229" font-size="${short ? 11 : 14}" fill="${month === i ? "var(--text)" : "var(--muted)"}">${m}</text>`).join("")}</svg>`;
+ ${(short ? [] : months).map((m, i) => `<text text-anchor="middle" x="${x(i)}" y="229" font-size="${short ? 11 : 14}" fill="${month === i ? "var(--text)" : "var(--muted)"}">${m}</text>`).join("")}</svg>`;
   for (const button of el("month").children)
     button.setAttribute("aria-pressed", String(+button.dataset.idx === month));
   [a, b].forEach(
@@ -113,7 +113,7 @@ function compare() {
   el("contrast").textContent =
     a === b
       ? "Choose two different banks."
-      : `${months[month]} ${month ? 2026 : 2025} · ${a.name} recorded ${a.series[month]} declines per 10,000 against ${b.series[month]} for ${b.name}. Over 12 months, ${a.name} had fewer in ${wins}, ${b.name} in ${12 - wins - ties}, with ${ties} tied.`;
+      : `${months[month]} ${month ? 2026 : 2025} · ${a.name} recorded ${a.series[month]} declines per 10,000 versus ${b.series[month]} for ${b.name}. ${wins >= 12 - wins - ties ? a.name : b.name} had fewer declines in ${Math.max(wins, 12 - wins - ties)} of 12 months.${ties ? " Tied in " + ties + "." : ""}`;
 }
 new ResizeObserver(() => compare()).observe(el("lines"));
 for (const id of ["left", "right"]) {
@@ -140,7 +140,9 @@ function table() {
             .startsWith(q)),
     )
     .sort((a, b) => (a[key] - b[key]) * (key <= 3 ? -1 : 1));
-  el("count").textContent = rows.length + " of 50 banks · attempts in millions";
+  el("count").textContent = rows.length
+    ? rows.length + " of 50 banks · attempts in millions"
+    : "No banks match. Try a shorter name or switch bank role.";
   el("rows").innerHTML = rows
     .map(
       ([, name, n, ...rates]) =>

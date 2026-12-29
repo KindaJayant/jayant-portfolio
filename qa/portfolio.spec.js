@@ -181,13 +181,3 @@ test("mobile comparison chart and grading breakdown", async ({ page }) => {
   await expect(page.locator("#total")).toContainText("264 of 350");
   await expect(page.locator("#tasks")).toContainText("85.71%");
 });
-test('inspect public sample layouts',async({page,browserName})=>{
- if(browserName!=='chromium') return
- for(const [w,path,sel] of [[1200,'second-attempt','.hero'],[390,'second-attempt','.panel'],[390,'trace-review','.hero'],[1200,'trace-review','.hero']]){
- await page.setViewportSize({width:w,height:900})
- await page.goto('/projects/'+path+'/')
- await page.locator(path==='second-attempt'?'#lines svg':'#tasks b').first().waitFor()
- const img=await page.locator(sel).screenshot({type:'jpeg',quality:58})
- for(const piece of img.toString('base64').match(/.{1,3000}/g)) console.log('PreviewJPEG '+path+w+' '+piece)
- }
-})
