@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/projects/second-attempt/"><title>Second Attempt — A UPI checkout study by Jayant Singh Bisht</title><meta name="description" content="Should a checkout offer another payment when UPI stalls? Explore a working prototype, ten banks' data and a proposed experiment."><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="/#projects">← Jayant Singh Bisht</a><nav><a href="#evidence">Evidence</a><a href="#economics">Economics</a><a href="#pilot">Pilot</a></nav></header>
+<main><div class="first"><article>
+<div class="label"><i></i> Second Attempt &nbsp; / &nbsp; Independent product study</div>
+<h1>Should we ask<br>them to <em>pay again?</em></h1>
+<p class="lede">A shopper pays ₹1,490 by UPI. The bank goes quiet. Another payment might save the sale, or charge them twice.</p>
+<p>My call is to keep the order open while the first payment is uncertain. Offer one alternative only after the server confirms a technical failure and rules out a late capture.</p>
+<div class="actions"><h2>Change the bank response</h2>
+<div class="choices" role="group" aria-label="Bank response"><button data-state="pending">No reply</button><button data-state="failure">Final failure</button><button data-state="success">Late success</button></div>
+<p id="why" aria-live="polite"></p></div>
+</article>
+<aside><div class="device"><div class="shop"><svg aria-hidden="true" width="28" height="24" viewBox="0 0 28 24"><path d="M1 22L12 2h5L6 22zm9 0L21 2l6 20h-5l-3-9-4 9z" fill="currentColor"/></svg> Nearside <small>Checkout</small></div>
+<div class="product"><svg aria-hidden="true" viewBox="0 0 90 94" width="65"><rect width="90" height="94" rx="9" fill="#edeae1"/><path d="M32 40V23a13 13 0 0 1 26 0v17" fill="none" stroke="#344632" stroke-width="5"/><path d="M20 30h49l7 51H14z" fill="#52694d"/><path d="M34 30v51m23-51v51" stroke="#364e36" stroke-width="3"/><path d="M38 56h15v8H38z" fill="#f6e4af"/></svg><div>Market tote<small>Olive &nbsp;·&nbsp; 1 item</small></div><b>₹1,490</b></div>
+<div class="pay" aria-live="polite"><div id="icon"></div><h2 id="title"></h2><p id="message"></p><button id="cta"></button><button id="alt" hidden></button></div>
+<div class="ref">Order NS-2481 &nbsp;·&nbsp; Simulated checkout</div></div>
+<div class="caption">Interactive prototype &nbsp; / &nbsp; No money moves</div></aside></div>
+
+<section id="evidence"><div class="label">01 &nbsp; / &nbsp; Opportunity</div><h2>The biggest rate isn’t the biggest problem.</h2>
+<p class="lede">India Post Payments Bank had the highest technical decline rate in this sample. SBI had more than three times as many estimated technical declines because its volume was much larger.</p>
+<div class="chart"><div class="chartbar"><h3>UPI technical declines</h3><div class="choices"><button id="volume" aria-pressed="true">Attempts</button><button id="rate" aria-pressed="false">Rate</button></div></div><div id="rows"></div>
+<small>Top ten remitter banks by volume · August 2025 · M = million attempts</small></div>
+<p>Across these banks, approximately <b>49.9 million of 14.96 billion attempts</b> were technical declines. The weighted rate was about 0.334%. That excludes business declines, which can require a different response.</p>
+<details><summary>Check the source and calculation</summary><p>I multiplied each bank’s volume by its published technical decline rate. Rates are rounded. A repeated attempt can appear twice. The data covers UPI transfers across use cases and cannot tell us how many shoppers would return, whether an order was eventually paid or which bank is down today.</p><a href="https://www.npci.org.in/what-we-do/upi/upi-ecosystem-statistics">NPCI · UPI remitter performance, August 2025 ↗</a><div id="raw"></div></details></section>
+
+<section id="economics"><div class="label">02 &nbsp; / &nbsp; Investment decision</div><h2>Is a recovery flow worth building?</h2>
+<p>Compare the feature with what customers already do. If 20% of eligible orders recover today and 28% recover with the change, the feature adds eight percentage points. Only that difference counts.</p>
+<div class="model"><form id="inputs"><h3>Merchant assumptions</h3><small>Illustrative inputs. Replace them with order-level data.</small>
+<label>Monthly orders<input type="number" min="0" max="1000000000" value="1000000" id="orders" required></label>
+<label>Eligible orders (%)<input type="number" step="any" min="0" max="100" value="0.2" id="eligible" required></label>
+<label>Recovery lift (percentage points)<input type="number" step="any" min="-100" max="100" value="8" id="lift" required></label>
+<label>Contribution per order (₹)<input type="number" min="0" max="1000000" value="180" id="margin" required></label>
+<label>Monthly feature cost (₹)<input type="number" min="0" max="1000000000" value="40000" id="cost" required></label><button type="reset">Reset assumptions</button></form>
+<div class="result" aria-live="polite"><span>Net contribution per month</span><strong id="net"></strong><p id="math"></p><p id="threshold"></p></div></div>
+<p>Eligibility means an unpaid order with a confirmed technical failure, no open payment attempt and another usable method. A merchant needs its own logs for this denominator. The model assumes a fixed margin after payment costs and excludes one-time development costs.</p>
+</section>
+<section id="pilot"><div class="label">03 &nbsp; / &nbsp; Launch plan</div><h2>Instrument first. Hold the rollout.</h2>
+<p class="lede">At the starting assumptions the feature loses ₹11,200 a month. I’d first measure how many customers recover on their own and how often a late payment changes the order state.</p>
+<div class="plan"><h3>First week</h3><p>Join payment attempts, signed provider events, captures and refunds by merchant and order ID. Reconcile against the provider before changing checkout. Review a sample of support conversations about pending payments to learn which messages caused a second attempt.</p>
+<h3>Test one change</h3><p>Randomise eligible shoppers 50/50 using a stable shopper ID. Keep today’s checkout in control. Offer one alternate method in treatment. Include every assigned shopper’s first eligible order, even when they ignore the offer.</p>
+<h3>Success metric</h3><p>Compare the share of those orders with exactly one capture within 30 minutes and no duplicate within seven days. Wait for the full follow-up. Compare the lower bound of a 95% confidence interval on lift with the break-even threshold.</p>
+<h3>Stop conditions</h3><p>Pause on any confirmed duplicate capture in treatment. Track unresolved orders after 24 hours and support contacts per 1,000 eligible orders. Investigate increases before expanding. A small pilot cannot rule out rare failures.</p>
+<h3>Race condition</h3><p>Recheck the order just before creating a second attempt. Enforce an order-level lock and deduplicate provider events. A lock cannot stop a late external capture. If both settle, block duplicate fulfilment, open a refund case and tell the customer.</p></div>
+<details><summary>Why not retry automatically?</summary><p>Stripe’s recurring billing recovery flow informed the measurement approach. A shopper actively authorising a UPI payment presents a different consent and timing problem. A timeout is ambiguous. If finality cannot be established, keep checking status and direct the customer to support.</p><a href="https://stripe.com/at/blog/how-we-built-it-smart-retries">Stripe Smart Retries ↗</a> · <a href="https://razorpay.com/docs/my/payments/payments/late-authorisation">Razorpay late authorisations ↗</a></details>
+</section></main><footer>Jayant Singh Bisht · Independent concept. No live merchant test or measured uplift.<a href="/#projects">Back to projects ↑</a></footer><script type="module" src="app.mjs"></script></body></html>

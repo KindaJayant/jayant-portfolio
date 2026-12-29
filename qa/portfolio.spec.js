@@ -11,13 +11,14 @@ for (const width of [320, 390, 430, 768, 1440]) {
     await page.setViewportSize({ width, height: 840 });
     for (const path of [
       "/",
+      "/projects/second-attempt/",
       "/projects/databridge/",
       "/projects/incident-atlas/",
       "/projects/evalforge/",
     ]) {
       await page.goto(path);
       await expect(
-        page.locator(path === "/" ? ".toc" : "table").first(),
+        page.locator(path === "/" ? ".toc" : path.includes("second-attempt") ? "#cta" : "table").first(),
       ).toBeVisible();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -41,7 +42,7 @@ test("case anchors, keyboard toggle, theme and single CV", async ({ page }) => {
   );
   await expect(page.locator("#lab,#role,textarea")).toHaveCount(0);
   await page.locator(".more-projects summary").click();
-  await expect(page.locator(".more-projects h3")).toHaveCount(3);
+  await expect(page.locator(".more-projects h3")).toHaveCount(5);
   expect(
     (await page.request.get("/Jayant_Singh_Bisht_Resume.pdf")).status(),
   ).toEqual(200);
@@ -108,4 +109,18 @@ test("offsetting settlements on a phone", async ({page})=>{
  await expect(page.locator("#diff tr")).toHaveCount(7);
  await page.locator("#repair").click();
  await expect(page.locator("#diff")).toContainText("All payments match");
+});
+
+test("pending orders cannot retry and the margin threshold responds",async ({page})=>{
+  await page.goto('/projects/second-attempt/');
+  await expect(page.locator('#cta')).toHaveText('Check payment status');
+  await page.locator('[data-state=failure]').click();
+  await page.locator('#cta').click();
+  await page.locator('#alt').click();
+  await expect(page.locator('#title')).toHaveText('Order confirmed');
+  await page.locator('#alt').click();
+  await expect(page.locator('#title')).toHaveText('We found two charges');
+  await expect(page.locator('#net')).toHaveText('−₹11,200');
+  await page.locator('#lift').fill('15');
+  await expect(page.locator('#net')).toHaveText('₹14,000');
 });
