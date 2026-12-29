@@ -12,16 +12,25 @@ const fmt = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 const [annual, trend, bank] = await Promise.all(
   ["annual", "trends", "banks"].map(read),
 );
-el("growth").innerHTML =
-  '<svg viewBox="0 0 440 222" role="img" aria-label="Annual UPI volume in billions, data in table below">' +
-  annual
-    .map(([year, n], i) => {
-      const x = 10 + i * 87,
-        h = n / 150;
-      return `<rect x="${x}" y="${188 - h}" width="71" height="${h}" fill="${i === 4 ? "#aff5ce" : "#729aff"}"/><g text-anchor="middle" fill="white" font-size="16"><text x="${x + 35}" y="${179 - h}">${(n / 100).toFixed(1)}</text><text x="${x + 35}" y="211">${year}</text></g>`;
-    })
-    .join("") +
-  "</svg>";
+function plot(value) {
+  const vals = annual.map((r) => (value ? +r[2] : r[1] / 100));
+  const x = (i) => 38 + i * 110,
+    y = (v) => 215 - (v / (value ? 350 : 250)) * 172;
+  const pts = vals.map((v, i) => x(i) + "," + y(v)).join(" ");
+  el("value").setAttribute("aria-pressed", String(value));
+  el("volume").setAttribute("aria-pressed", String(!value));
+  el("total").innerHTML =
+    `<strong>${value ? "₹" : ""}${vals[4].toFixed(1)}<small>${value ? " lakh crore" : " billion"}</small></strong><span>${(vals[4] / vals[0]).toFixed(2)}× since FY22</span>`;
+  el("growth").innerHTML =
+    `<svg viewBox="0 0 516 265" role="img" aria-label="Annual UPI ${value ? "value in lakh crore" : "volume in billions"} from FY22 to FY26. Exact values below.">
+ <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient></defs>
+ ${[43, 86, 129, 172, 215].map((h) => `<path d="M38 ${h}H478" stroke="var(--line)" stroke-dasharray="4 5"/>`).join("")}
+ <polygon points="38,215 ${pts} 478,215" fill="url(#area)"/><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="3"/>
+ ${vals.map((v, i) => `<g transform="translate(${x(i)},0)" text-anchor="middle"><circle cy="${y(v)}" r="6" stroke="var(--bg)" stroke-width="2" fill="currentColor"/><text y="${y(v) - 18}" fill="var(--text)" font-size="19">${v.toFixed(1)}</text><text y="249" font-size="18" fill="var(--muted)">FY${i + 22}</text></g>`).join("")}</svg>`;
+}
+el("value").onclick = () => plot(true);
+el("volume").onclick = () => plot(false);
+plot(false);
 el("years").innerHTML = annual
   .map(
     ([year, n, v]) =>
@@ -54,11 +63,11 @@ function draw() {
       .sort((a, b) => a[key] - b[key])
       .map(
         (d, i) =>
-          `<b>${d.name}</b>` +
+          `<b style="--row:${2 * i + 2}">${d.name}</b>` +
           d.series
             .map(
               (v) =>
-                `<span style="background:hsl(221 70% ${97 - v * 0.59}%);color:${v > 56 ? "white" : "#101c30"}">${v}</span>`,
+                `<span style="background:color-mix(in srgb,#ffbd70 ${Math.round(Math.sqrt(v / 109) * 100)}%,#192028);color:${v < 20 ? "#fff" : "#101114"}">${v}</span>`,
             )
             .join("") +
           `<div class="median" style="--row:${2 * i + 2}">${d[key]}</div>`,
@@ -67,15 +76,46 @@ function draw() {
 }
 el("sort").onchange = draw;
 draw();
+let month = 10;
+const months = "Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov".split(" ");
+el("month").innerHTML = months
+  .map(
+    (m, i) =>
+      `<button data-idx="${i}" aria-label="${m} ${i ? 2026 : 2025}">${m}</button>`,
+  )
+  .join("");
+for (const button of el("month").children)
+  button.onclick = () => {
+    month = +button.dataset.idx;
+    compare();
+  };
 function compare() {
   const [a, b] = ["left", "right"].map((id) => data[el(id).value]);
   const wins = a.series.filter((v, i) => v < b.series[i]).length,
     ties = a.series.filter((v, i) => v === b.series[i]).length;
+  const short = el("lines").clientWidth < 560;
+  const w = short ? 360 : 900,
+    step = (w - 50) / 11,
+    x = (i) => 37 + i * step,
+    max = Math.ceil(Math.max(a.peak, b.peak) / 20) * 20,
+    y = (v) => 204 - (v / max) * 182;
+  el("lines").innerHTML =
+    `<svg viewBox="0 0 ${w} 235" role="img" aria-label="Monthly decline rates. Choose a month below for exact values.">
+ ${[0, 1, 2, 3, 4].map((i) => `<path d="M37 ${y((max * i) / 4)}H${w - 13}" stroke="var(--line)" stroke-dasharray="4 5"/><text x="26" text-anchor="end" y="${y((max * i) / 4) + 4}" font-size="13" fill="var(--muted)">${(max * i) / 4}</text>`).join("")}
+ <path d="M${x(month)} 12V210" stroke="var(--muted)" stroke-dasharray="3 4"/>
+ ${[a, b].map((d, j) => `<g stroke="${j ? "var(--second)" : "var(--ink)"}" stroke-width="2.5"><polyline fill="none" points="${d.series.map((v, i) => x(i) + "," + y(v)).join(" ")}" ${j ? 'stroke-dasharray="6 3"' : ""}/>${d.series.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="${i === month ? 6 : 3}" fill="var(--panel)"/>`).join("")}</g>`).join("")}
+ ${months.map((m, i) => `<text text-anchor="middle" x="${x(i)}" y="229" font-size="${short ? 11 : 14}" fill="${month === i ? "var(--text)" : "var(--muted)"}">${m}</text>`).join("")}</svg>`;
+  for (const button of el("month").children)
+    button.setAttribute("aria-pressed", String(+button.dataset.idx === month));
+  [a, b].forEach(
+    (d, i) => (el(i ? "bRate" : "aRate").textContent = d.series[month]),
+  );
   el("contrast").textContent =
     a === b
       ? "Choose two different banks."
-      : `${a.name} had fewer technical declines per 10,000 in ${wins} of 12 months. ${b.name} had fewer in ${12 - wins - ties}. Tied months at reported precision · ${ties}. Worst month · ${a.peak} vs ${b.peak} per 10,000 respectively.`;
+      : `${months[month]} ${month ? 2026 : 2025} · ${a.name} recorded ${a.series[month]} declines per 10,000 against ${b.series[month]} for ${b.name}. Over 12 months, ${a.name} had fewer in ${wins}, ${b.name} in ${12 - wins - ties}, with ${ties} tied.`;
 }
+new ResizeObserver(() => compare()).observe(el("lines"));
 for (const id of ["left", "right"]) {
   el(id).innerHTML = data
     .map((d, i) => `<option value="${i}">${d.name}</option>`)

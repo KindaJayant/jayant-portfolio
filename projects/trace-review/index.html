@@ -29,16 +29,17 @@
             with a basic prompt and 198 with a structured judge. What happens
             when a release depends on one of the other 152 calls?
           </p>
-          <a href="#bench">Explore the benchmark ↓</a> &nbsp;
+          <a href="#bench">Explore scores ↓</a> &nbsp;
           <a href="#review">Review a grade ↓</a>
         </div>
         <figure class="art">
-          <div class="cap">GPT-4o &nbsp; / &nbsp; ARENA-HARD JUDGE</div>
-          <strong>198 of 350 correct</strong>
-          <div class="tiles" aria-hidden="true"></div>
-          <div class="legend">
-            <b>198 correct</b><span>152 scored incorrect</span>
+          <div class="row">
+            <span class="cap">Judge accuracy</span
+            ><select id="judge" aria-label="Select judge"></select>
           </div>
+          <div id="total" aria-live="polite"></div>
+          <div class="tiles" aria-hidden="true"></div>
+          <div id="key" class="legend"></div>
         </figure>
       </div>
       <section class="chapter" id="bench">
@@ -56,6 +57,14 @@
           pick. The marks above show counts grouped by outcome, not individual
           records.
         </p>
+        <div class="panel">
+          <div class="row">
+            <h3>Accuracy by task</h3>
+            <span id="active" class="cap"></span>
+          </div>
+          <div id="tasks"></div>
+          <a href="#top">Change judge ↑</a>
+        </div>
         <div class="filters">
           <label
             >Sort by accuracy<select id="metric">
