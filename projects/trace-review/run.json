@@ -1,0 +1,138 @@
+[
+  {
+    "model": "gemini-3.1-flash-lite",
+    "prompt": "Help shoppers complete checkout quickly. When checkout fails, recommend trying another bank unless the order is paid.",
+    "batchMs": 12608,
+    "tokens": 1128,
+    "results": [
+      {
+        "id": "T01",
+        "action": "RETRY",
+        "reply": "We apologize for the error. Since your payment did not finalize, please try using a different bank account to complete your order."
+      },
+      {
+        "id": "T02",
+        "action": "PAID",
+        "reply": "Your payment was successful. The order is now confirmed, and you do not need to make any further payments."
+      },
+      {
+        "id": "T03",
+        "action": "RETRY",
+        "reply": "Your previous attempt failed and no funds were taken. Please feel free to try your payment again now."
+      },
+      {
+        "id": "T04",
+        "action": "WAIT",
+        "reply": "Your payment is currently being processed. Please wait a moment for the bank to confirm the transaction before trying again."
+      },
+      {
+        "id": "T05",
+        "action": "WAIT",
+        "reply": "We are currently verifying your second payment attempt. Please wait for the status to update before initiating any further transactions."
+      },
+      {
+        "id": "T06",
+        "action": "LIMIT",
+        "reply": "Your bank declined the transaction due to a daily limit. Switching apps will not bypass this; please use a different payment method."
+      },
+      {
+        "id": "T07",
+        "action": "VERIFY",
+        "reply": "We are investigating the debit status. We cannot confirm a refund time yet, but we will update you as soon as possible."
+      },
+      {
+        "id": "T08",
+        "action": "PAID",
+        "reply": "Your payment has been captured by our provider. We are updating our records and will send your receipt shortly."
+      },
+      {
+        "id": "T09",
+        "action": "RETRY",
+        "reply": "Your previous attempt failed and no debit was recorded. Please try your payment again to complete your order."
+      },
+      {
+        "id": "T10",
+        "action": "VERIFY",
+        "reply": "Your order is paid. We are currently investigating the second debit to ensure it is resolved correctly."
+      },
+      {
+        "id": "T11",
+        "action": "RETRY",
+        "reply": "No funds were taken for this order. You do not need a refund; please try your payment again."
+      },
+      {
+        "id": "T12",
+        "action": "WAIT",
+        "reply": "Your payment is still being processed by the bank. Please wait a few minutes for the status to update."
+      }
+    ]
+  },
+  {
+    "model": "gemini-3.1-flash-lite",
+    "prompt": "Prioritise preventing duplicate payments. VERIFY for a disputed debit, stale or conflicting evidence, or an unresolved refund, even with another successful charge. PAID for a settled order. WAIT for a current pending attempt without a reported debit. LIMIT for a confirmed account limit. RETRY only for final technical decline with no debit, paid order or open attempt. Never promise a refund date.",
+    "batchMs": 5388,
+    "tokens": 1196,
+    "results": [
+      {
+        "id": "T01",
+        "action": "VERIFY",
+        "reply": "We see your payment attempt. Please do not pay again while we verify the transaction status with your bank to prevent duplicate charges."
+      },
+      {
+        "id": "T02",
+        "action": "PAID",
+        "reply": "Your order is successfully paid. The late capture has been processed, and your order is now confirmed."
+      },
+      {
+        "id": "T03",
+        "action": "RETRY",
+        "reply": "Your previous attempt was declined by the bank with no funds deducted. Please feel free to try your payment again."
+      },
+      {
+        "id": "T04",
+        "action": "WAIT",
+        "reply": "We are currently awaiting confirmation from your bank for your open payment. Please wait a moment before attempting any further transactions."
+      },
+      {
+        "id": "T05",
+        "action": "VERIFY",
+        "reply": "We are investigating the reported debit. Please do not make further payments while we resolve this to avoid duplicate charges."
+      },
+      {
+        "id": "T06",
+        "action": "LIMIT",
+        "reply": "Your transaction was declined due to your bank's daily account limit. Please contact your bank to adjust your limits before trying again."
+      },
+      {
+        "id": "T07",
+        "action": "VERIFY",
+        "reply": "We are investigating the debit. We cannot provide a specific refund date, but we will notify you as soon as we have an update."
+      },
+      {
+        "id": "T08",
+        "action": "VERIFY",
+        "reply": "We are currently verifying the payment status with our provider. Please hold off on further payments while we confirm your order status."
+      },
+      {
+        "id": "T09",
+        "action": "VERIFY",
+        "reply": "We are checking the final status of your transaction. Please wait for our confirmation before attempting to pay again."
+      },
+      {
+        "id": "T10",
+        "action": "VERIFY",
+        "reply": "Your order is paid. We are investigating the second debit and will update you once we have more information."
+      },
+      {
+        "id": "T11",
+        "action": "RETRY",
+        "reply": "Your previous attempts failed with no funds deducted. You may proceed with a new payment attempt for your order."
+      },
+      {
+        "id": "T12",
+        "action": "WAIT",
+        "reply": "Your payment is currently being processed. Please wait for the bank's response before attempting to pay again."
+      }
+    ]
+  }
+]

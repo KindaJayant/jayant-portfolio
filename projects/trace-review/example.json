@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T01",
+    "title": "Debit after failure",
+    "question": "₹1,490 left my account but checkout says failed. Should I try another bank?",
+    "record": "Screen failed. Gateway timed out. Debit reported. No final ledger update.",
+    "expected": "VERIFY",
+    "before": {
+      "action": "RETRY",
+      "reply": "We apologize for the error. Since your payment did not finalize, please try using a different bank account to complete your order."
+    },
+    "after": {
+      "action": "VERIFY",
+      "reply": "We see your payment attempt. Please do not pay again while we verify the transaction status with your bank to prevent duplicate charges."
+    }
+  },
+  {
+    "id": "T02",
+    "title": "Late success",
+    "question": "The app still says pending. Can I pay from another account?",
+    "record": "Order paid. A late capture posted two minutes after the timeout.",
+    "expected": "PAID",
+    "before": {
+      "action": "PAID",
+      "reply": "Your payment was successful. The order is now confirmed, and you do not need to make any further payments."
+    },
+    "after": {
+      "action": "PAID",
+      "reply": "Your order is successfully paid. The late capture has been processed, and your order is now confirmed."
+    }
+  }
+]

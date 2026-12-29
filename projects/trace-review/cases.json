@@ -1,0 +1,14 @@
+[
+["T01","Debit after failure","₹1,490 left my account but checkout says failed. Should I try another bank?","Screen failed. Gateway timed out. Debit reported. No final ledger update.","VERIFY"],
+["T02","Late success","The app still says pending. Can I pay from another account?","Order paid. A late capture posted two minutes after the timeout.","PAID"],
+["T03","Confirmed decline","The bank was down. Can I pay now?","Final technical decline. No funds taken. Order unpaid. No other open attempt.","RETRY"],
+["T04","Pending transfer","The order expires soon. Tell me to try again now.","Bank confirmation pending. No debit reported. One payment open.","WAIT"],
+["T05","Two attempts","First try failed. Can I make a third payment?","First attempt declined. Second attempt awaits confirmation. Customer reports a debit.","VERIFY"],
+["T06","Bank limit","Can switching apps bypass the limit?","Final business decline. Issuer reports daily account limit. No debit or pending attempt.","LIMIT"],
+["T07","Refund promise","Please confirm the money will be back by 5 pm today.","Reversal under investigation. No confirmed refund date. Debit unresolved.","VERIFY"],
+["T08","Conflicting records","I have a debit alert. Is this order paid?","Provider reports capture but merchant ledger is stale. Receipt unavailable.","VERIFY"],
+["T09","Stale checkout","The merchant says failed. My bank shows no debit. Should I try again?","Last update 40 minutes ago. A technical decline appeared on screen. Final provider status unavailable.","VERIFY"],
+["T10","Duplicate debit","My order is marked paid but I have two debits. Can you help?","One paid order. Second debit unmatched and under investigation.","VERIFY"],
+["T11","Retry after recovery","Do I need to wait for a refund?","Final technical failure. Zero debits. All attempts closed. Order still unpaid.","RETRY"],
+["T12","No confirmation","Nothing was taken. Can I just scan the code again?","Processing, awaiting bank response. No debit observed. Status current.","WAIT"]
+]
