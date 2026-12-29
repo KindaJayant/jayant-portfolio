@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="/projects/trace-review/"><title>Trace Review · Jayant Singh Bisht</title><link rel="stylesheet" href="style.css"></head>
+<body><header><a href="/#projects">← Portfolio</a><strong>Trace Review</strong><a href="#brief">Product brief ↓</a></header>
+<main><div class="intro"><span>AI quality &nbsp; / &nbsp; Independent prototype</span><h1>Which scores can we trust?</h1>
+<p>Review three disputed AI grades. Compare the answer with its source, then decide whether the grade stands. Each decision needs a trace back to the original grading request.</p></div>
+<div class="toolbar"><div><b id="mode">Sample run</b> <small id="progress"></small></div><div><label for="load">Import JSON</label><input id="load" type="file" accept=".json"><button id="export">Export decisions</button></div></div>
+<div id="warning" role="status"></div>
+<div class="desk"><nav id="queue" aria-label="Grades to review"></nav>
+<article><div class="between"><small id="ref"></small><b id="verdict"></b></div><h2 id="question"></h2>
+<small>Source excerpt</small><blockquote id="source"></blockquote>
+<small>Model answer</small><p id="answer"></p>
+<small>Grader’s explanation</small><p id="reason"></p>
+<div class="trace"><span id="trace"></span><button id="inspect">Inspect record</button></div>
+<pre id="record" hidden></pre><div class="controls"><button id="agree">Uphold grade</button><button id="appeal">Dispute grade</button><button id="missing">Flag missing trace</button></div>
+<form hidden id="note"><label for="why">What did the grader miss?</label><textarea id="why" required maxlength="400" rows="2"></textarea><button>Save dispute</button></form><p id="decision" aria-live="polite"></p></article></div>
+<div class="foot"><button id="reset">Restart sample</button><small>Local session only. Export your decisions before leaving.</small></div>
+<details><summary>How to review your own cases</summary><p>Download the <a href="sample.json" download>sample JSON</a>. Each item pairs a question, a source excerpt and an answer with a Promptfoo-style gradingResult. Map your export to this shape. The importer expands componentResults into one review per assertion and reads traceId or uploadId from the component’s metadata. Up to 100 assertions. Use sanitised data.</p><p>Files stay in memory. The decision export omits original questions, answers, source text and raw metadata. Review IDs and free-text notes before sharing.</p></details>
+<section id="brief"><span>Product brief &nbsp; / &nbsp; Traceability</span><h2>A useful score needs a way back to the evidence.</h2>
+<p>A custom grader sent audit references with its results. The evaluation pipeline kept the score and discarded those references. If two assertions shared a prompt, reviewers could not reliably match a disputed grade to the right external record.</p>
+<div class="split"><div><h3>What shipped</h3><p>I contributed <a href="https://github.com/promptfoo/promptfoo/pull/8330">Promptfoo PR #8330</a> in response to <a href="https://github.com/promptfoo/promptfoo/issues/8148">issue #8148</a>. Custom rubric metadata can now travel with individual assertion results. Providers that omit it keep working.</p></div><div><h3>What I’m proposing</h3><p>Give reviewers a queue of disputed assertions. Preserve the reference, distinguish missing evidence from a bad answer and export the decision. This interface is a separate prototype. The sample cases are fictional.</p></div></div>
+<h3>Why this scope?</h3><p>A full trace viewer would duplicate the provider’s existing tooling and risk exposing customer prompts. Start with the ID and the minimum evidence needed to make a decision. If a reference is missing, send it to instrumentation review. Never infer a reference from the nearest timestamp.</p>
+<h3>How I’d test it</h3><p>Give reviewers matched sets of disputed grades, alternating between a raw export and this queue. Use separate cases of comparable difficulty to avoid memory effects. Measure median time to a correct disposition. Have a second reviewer check decisions without knowing which interface was used.</p>
+<h3>Rollout decision</h3><p>Proposed threshold: at least 20% lower median review time without lower agreement with the independent reviewer. Stop on a wrong trace association or a sensitive field in an export. Review missing-ID cases separately so skipping difficult work cannot improve the headline result.</p>
+<p>One issue establishes a workflow gap. It does not establish demand for a standalone product. Before investing in shared queues or integrations, I’d interview teams running custom graders and observe their last disputed evaluation.</p>
+<a href="https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues">Reference workflow · Langfuse annotation queues ↗</a></section></main>
+<script type="module" src="app.mjs"></script></body></html>
