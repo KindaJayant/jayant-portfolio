@@ -1,6 +1,9 @@
+import { explore } from "./explore.mjs";
 import { funds, parse, testPlan, days, median } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
-  codes = [120716, 120684, 118778, 119132],
+  codes = [
+    120716, 120684, 118778, 119132, 118955, 118989, 119598, 119707, 119063,
+  ],
   data = {};
 const cash = (n) => "₹" + Math.round(n).toLocaleString("en-IN"),
   pct = (n) => (n > 0 ? "+" : "") + n.toFixed(2) + "%",
@@ -251,6 +254,7 @@ try {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  explore(data, codes);
   $("lab").hidden = false;
   render();
   $("loading").hidden = true;

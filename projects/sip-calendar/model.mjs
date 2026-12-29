@@ -1,4 +1,9 @@
 export const funds = {
+  118955: "HDFC Flexi Cap",
+  118989: "HDFC Mid Cap",
+  119598: "SBI Large Cap",
+  119707: "SBI Gilt",
+  119063: "HDFC Nifty 50",
   120716: "UTI Nifty 50",
   120684: "ICICI Prudential Nifty Next 50",
   119132: "HDFC Gold ETF FoF",

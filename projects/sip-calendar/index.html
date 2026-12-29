@@ -6,7 +6,7 @@
     <title>The SIP Calendar | Jayant Singh Bisht</title>
     <meta
       name="description"
-      content="Would the best historical SIP date have held up? Replay 13,689 daily fund NAVs through a rolling out-of-sample test."
+      content="Compare nine SIP histories, missed payments and rolling loss rates. Replay 30,757 daily fund NAVs through a rolling out-of-sample test."
     />
     <link rel="stylesheet" href="style.css" />
     <script type="module" src="app.mjs"></script>
@@ -17,17 +17,145 @@
       ><a href="#methods">Data &amp; methods ↓</a>
     </header>
     <main>
-      <div class="lead">
-        <div>
-          <small>Investment research &nbsp; / &nbsp; December 2026</small>
-          <h1>Can an app pick a <em>better SIP date?</em></h1>
-        </div>
+      <div class="opening" id="growth">
+        <small
+          >India &nbsp; / &nbsp; 2013 – 2026 &nbsp; / &nbsp; Direct growth
+          plans</small
+        >
+        <h1>Where did the same <em>monthly SIP</em> go?</h1>
         <p>
-          Imagine a savings app highlights one day as the best time to invest
-          each month. I tested what would have happened if you’d followed its
-          advice with ₹5,000 a month.
+          Compare three funds with the same deposits. Then check how often
+          investors starting in other months finished below what they put in.
         </p>
       </div>
+      <nav class="chapters" aria-label="Study sections">
+        <a href="#growth">Growth</a><a href="#reliability">Consistency</a
+        ><a href="#pause">Missed SIPs</a><a href="#timing">Best date?</a
+        ><a href="#methods">Sources</a>
+      </nav>
+      <div id="explorer" hidden>
+        <div class="controls">
+          <label
+            >Monthly SIP<select id="amount">
+              <option value="1000">₹1,000</option>
+              <option value="5000" selected>₹5,000</option>
+              <option value="10000">₹10,000</option>
+              <option value="25000">₹25,000</option>
+              <option value="50000">₹50,000</option>
+            </select></label
+          >
+          <label
+            >Duration<select id="span">
+              <option value="12">1 year</option>
+              <option value="36">3 years</option>
+              <option value="60" selected>5 years</option>
+              <option value="84">7 years</option>
+              <option value="120">10 years</option>
+            </select></label
+          >
+          <label>Last month<select id="until"></select></label>
+          <label>Debit day<select id="day"></select></label>
+        </div>
+        <div class="panel">
+          <div id="lines"></div>
+          <div id="wealth"></div>
+          <label for="point" id="pointLabel"></label>
+          <input type="range" id="point" min="0" />
+          <p id="leadResult" aria-live="polite"></p>
+          <details>
+            <summary>Check each deposit and download the data</summary>
+            <div id="audit" class="scroll"></div>
+            <button id="savePlan">Download monthly balances ↓</button>
+          </details>
+        </div>
+        <section id="reliability">
+          <small>Risk &nbsp; / &nbsp; All nine funds</small>
+          <h2>How often did a SIP finish in the red?</h2>
+          <p id="sample"></p>
+          <div class="controls">
+            <label>Compare over<select id="riskSpan"></select></label
+            ><label
+              >Order by<select id="sort">
+                <option>Fewest losses</option>
+                <option>Best worst case</option>
+                <option>Highest median</option>
+              </select></label
+            >
+          </div>
+          <div id="riskRows"></div>
+          <h3>Does a longer horizon change the picture?</h3>
+          <p id="contrast"></p>
+          <p class="fine">
+            Share of periods ending below contributions. Darker orange means
+            more losses. Select a cell to see that horizon above.
+          </p>
+          <div id="horizons"></div>
+          <p class="fine">
+            Bars show the share of windows below contributions. Worst and median
+            show the total gain or loss divided by money contributed, without
+            annualising. A zero loss count cannot guarantee future safety.
+            Different funds take different risks. Compare the two Nifty 50 funds
+            for a closer match.
+          </p>
+          <details>
+            <summary>Find the worst start and end dates</summary>
+            <div id="worst"></div>
+          </details>
+        </section>
+        <section id="pause">
+          <small>Investor behaviour &nbsp; / &nbsp; What if?</small>
+          <h2>What did a pause actually cost?</h2>
+          <p>
+            Imagine a missed debit or a break during a sell-off. Keep the
+            skipped money as cash earning zero interest and resume on schedule.
+            Compare the same total budget in both cases.
+          </p>
+          <div class="controls">
+            <label>Fund<select id="pausedFund"></select></label
+            ><label>First missed debit<select id="skip"></select></label
+            ><label
+              >Break<select id="length">
+                <option value="1">1 month</option>
+                <option value="3" selected>3 months</option>
+                <option value="6">6 months</option>
+              </select></label
+            >
+          </div>
+          <button id="shock">
+            Pause after the steepest eligible monthly fall
+          </button>
+          <div class="panel" style="margin-top: 18px">
+            <div id="scenario"></div>
+            <div id="pauseChart"></div>
+            <p id="gap"></p>
+          </div>
+          <p class="fine">
+            This uses the growth chart’s duration, end month, amount and day.
+            The stress example uses hindsight to pick the largest negative
+            month-end change followed by enough months to pause. It tests a
+            scenario, not an observed investor response.
+          </p>
+          <h3>What I’d change in the app</h3>
+          <p>
+            Show the cash set aside separately from the gain or loss on missed
+            units. Test a one-tap restart reminder against the usual pause
+            confirmation. Measure resumed debits within 30 days of the chosen
+            restart date, and monitor failed debits and unwanted reminders.
+            Never restart a cancelled mandate automatically.
+          </p>
+        </section>
+      </div>
+      <section id="timing">
+        <small
+          >Separate experiment &nbsp; / &nbsp; Fixed ₹5,000 per month</small
+        >
+        <h2>Can past results pick a better SIP date?</h2>
+        <p>
+          Here the app chooses the best historical date and sticks with it for
+          the next period. Compare that rule with one fixed date. These controls
+          are independent of the growth chart.
+        </p>
+      </section>
       <noscript
         >Enable JavaScript to explore the data. The findings and source links
         are below.</noscript
@@ -170,7 +298,7 @@
       </section>
       <section id="methods">
         <small>04 &nbsp; / &nbsp; Reproducibility</small>
-        <h2>13,689 published NAVs. Four funds.</h2>
+        <h2>30,757 published NAVs. Nine funds.</h2>
         <p>
           January 2013 through November 2026, the last full month in this
           snapshot. A
@@ -181,6 +309,19 @@
           invests a fixed sum periodically. NAV is the price per unit. These are
           hypothetical purchases using daily prices from MFapi.
         </p>
+        <p>
+          Growth and interruption charts use fractional units, the first
+          published NAV on or after the chosen day and the last available NAV in
+          each month. Actual allotment depends on
+          <a
+            href="https://www.amfiindia.com/investor/knowledge-center-info?zoneName=CutOffTimingsAndNewRuleOnApplicableNAV"
+            >when the fund receives the money</a
+          >. A fund’s drawdown is its largest percentage fall from a prior
+          month-end high during the chosen window, excluding contributions. The
+          consistency comparison moves the start by one month at a time across
+          the full archive.
+        </p>
+        <h3>How the date experiment works</h3>
         <div id="sources"></div>
         <p>
           For each calendar day from 1 through 25, buy ₹5,000 divided by the
@@ -191,7 +332,7 @@
           the final month. Advance the start one month and repeat.
         </p>
         <p>
-          These four surviving funds illustrate different exposures. They do not
+          These nine surviving funds illustrate different exposures. They do not
           represent the fund universe. A simulated schedule ignores actual debit
           availability, settlement delays, cash interest, taxes and exit loads.
           No investor transactions were observed. The windows overlap and the

@@ -21,3 +21,7 @@ The six senders with full histories are the six largest in the November table. A
 - voices.json links every paraphrase to the relevant public thread or article. These accounts illustrate problems, not prevalence. A thread can contain opposing views. No review text was used to score banks.
 
 The study proposes an experiment. No checkout conversion, complaint reduction or live service status is inferred from these data.
+
+## Broker complaints
+
+The separate SCORES 2.0 view transcribes NSE member pages for 2516, 397, 2513 and 346. Each link is in the export. The visible extract did not expose calendar headings. P1 to P6 use continuity of opening and pending counts. brokers.mjs rejects broken chains and inconsistent balances. No inference about customer prevalence or resolution quality is possible.

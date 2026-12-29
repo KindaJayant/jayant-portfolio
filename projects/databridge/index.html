@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
-  <head><base href="/projects/databridge/">
+  <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>DataBridge · Payment reconciliation</title>
+    <title>DataBridge · Payment and financial claim reconciliation</title>
     <meta
       name="description"
       content="Compare orders with bank deposits. Equal totals can hide missing payments."
@@ -28,13 +28,114 @@
       ><a href="https://github.com/KindaJayant/databridge">GitHub ↗</a>
     </header>
     <main>
+      <div class="bridgeNav">
+        <a href="#app">Reconcile payments</a
+        ><a href="#filings">Check AI claims ↓</a>
+      </div>
       <div id="app"></div>
       <p role="status" id="status"></p>
+      <div id="filings">
+        <p class="eyebrow">
+          Financial AI &nbsp; / &nbsp; Statement reconciliation
+        </p>
+        <h2>Right number. Wrong answer?</h2>
+        <p>
+          Ask an AI assistant how much profit belonged to Infosys shareholders
+          in FY26. It might say ₹29,474 crore. That number is in the report. It
+          includes ₹34 crore attributable to minority interests. The answer for
+          owners is ₹29,440 crore.
+        </p>
+        <section>
+          <h3>Check a research answer before publishing it</h3>
+          <p>
+            Paste structured claims from a model or analyst. Each line checks
+            one fact against 32 consolidated financial figures from Infosys and
+            TCS. Edit the first value to 29440 to see the result change.
+          </p>
+          <label for="claims"
+            >Company | Period | Metric | Amount without commas | Unit</label
+          >
+          <textarea
+            id="claims"
+            spellcheck="false"
+            rows="8"
+            maxlength="12000"
+          ></textarea>
+          <div class="row">
+            <button id="examples">Reset examples</button
+            ><button id="saveFacts">Export review ↓</button>
+          </div>
+          <p>
+            Eight deliberately constructed test claims. This is a check of the
+            matching rule, not a measured model error rate. Everything runs
+            locally.
+          </p>
+          <details>
+            <summary>Prompt for an AI research assistant</summary>
+            <p>
+              Extract every supported consolidated INR claim as one line in the
+              format above. Use the exact names and periods from the reference
+              table, either crore or million and no digit separators. Keep
+              profit to owners separate from profit including minorities. Leave
+              unsupported values out and flag them separately. Do not infer
+              annual values from quarters.
+            </p>
+          </details>
+          <details>
+            <summary>View reference table and original filings</summary>
+            <p>
+              <a
+                href="https://www.infosys.com/investors/reports-filings/financials/profit-loss-data.html"
+                >Infosys consolidated IFRS P&amp;L ↗</a
+              >
+              · FY24–26.
+              <a
+                href="https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2025-26/q4/IND%20AS/Press%20Release%20-%20INR.pdf"
+                >TCS March 2026 results ↗</a
+              >
+              · FY26 revenue and the March quarters of 2025 and 2026. FY26 ends
+              March 2026. TCS’s net profit row is after non-controlling
+              interests. ₹10 million equals ₹1 crore.
+            </p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Issuer</th>
+                  <th>Period</th>
+                  <th>Metric</th>
+                  <th>INR</th>
+                </tr>
+              </thead>
+              <tbody id="factsTable"></tbody>
+            </table>
+          </details>
+        </section>
+        <h3>Which answers need an analyst?</h3>
+        <div id="outcomes" aria-live="polite"></div>
+        <div id="factCards"></div>
+        <section>
+          <h3>Release decision</h3>
+          <p>
+            Block a numerical mismatch. Send unsupported rows to an analyst.
+            Even an exact match proves only the extracted row. An assistant
+            could still omit a material cost, use a standalone statement or
+            answer a different question.
+          </p>
+          <p>
+            Before automating publication, have analysts independently label
+            complete answers on unseen companies. Measure incorrect claims that
+            pass, correct claims blocked and time spent per review. Include
+            rounded numbers and revised filings. This snapshot requires exact
+            values and does not parse prose or verify extraction coverage.
+          </p>
+        </section>
+      </div>
     </main>
     <footer>
       Sample data · Use fictional records only. Changes stay in this
       browser.<button id="download">Export import check ↓</button>
     </footer>
     <script type="module" src="./app.mjs"></script>
+    <script type="module" src="./claims.mjs"></script>
   </body>
 </html>
