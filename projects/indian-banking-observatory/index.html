@@ -10,27 +10,46 @@
     />
     <link rel="stylesheet" href="../research.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../editorial.css" />
+    <script type="module" src="../editorial.mjs"></script>
   </head>
   <body class="study" id="top">
     <header class="mast">
-      <b>Indian Banking Observatory</b
-      ><span class="edition">Jayant Singh Bisht · 29 Dec 2026</span
+      <b
+        ><svg
+          width="28"
+          height="28"
+          viewBox="0 0 28 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 10L14 3L26 10ZM5 14V22M11 14V22M17 14V22M23 14V22M2 26H26"
+          /></svg
+        >Indian Banking Observatory</b
       ><a href="/#projects">← Portfolio</a>
     </header>
     <main>
-      <div class="intro">
-        <div class="kicker">India / Retail banking · Independent research</div>
-        <h1>Which bank fits <em>your day?</em></h1>
+      <div class="cover" id="overview">
+        <div>
+          <small
+            >Retail banking &nbsp; / &nbsp; India &nbsp; / &nbsp; Nov
+            2026</small
+          >
+          <h1>Which bank fits your needs?</h1>
+        </div>
         <p>
-          Buying lunch, collecting a payment and finding cash are three
-          different jobs. Choose yours to see which bank leads, what the numbers
-          mean and where the comparison falls short.
+          Choose a banking task to see how the leader changes. Compare
+          reliability, access and the trade-offs behind each result.
         </p>
       </div>
       <nav class="jump" aria-label="Choose a topic">
-        <a href="#use">Banks</a><a href="#pair">Compare</a
-        ><a href="#complaints">Complaints</a><a href="#brokers">Brokers</a
-        ><a href="#voices">Customer stories</a><a href="#sources">Sources</a>
+        <a href="#use">Rankings</a><a href="#months">Monthly risk</a
+        ><a href="#pair">Compare</a><a href="#complaints">Complaints</a
+        ><a href="#brokers">Brokers</a><a href="#voices">Customer stories</a
+        ><a href="#sources">Sources</a>
       </nav>
       <div id="use" role="group" aria-label="Choose your priority">
         <button aria-pressed="true">Daily UPI</button
@@ -51,7 +70,7 @@
         ><a href="#voices">Read customer accounts ↓</a
         ><a href="#sources">Data and methodology ↓</a>
       </div>
-      <section class="chapter">
+      <section class="chapter" id="months">
         <div class="kicker">UPI sending · December 2025 to November 2026</div>
         <h2>How bad was the worst month?</h2>
         <p>

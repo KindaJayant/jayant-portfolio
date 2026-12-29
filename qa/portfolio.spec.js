@@ -59,7 +59,7 @@ test("case anchors, keyboard toggle, theme and single CV", async ({ page }) => {
   );
   await expect(page.locator("#lab,#role,textarea")).toHaveCount(0);
   await page.locator(".more-projects summary").click();
-  await expect(page.locator(".more-projects h3")).toHaveCount(5);
+  await expect(page.locator(".more-projects h3")).toHaveCount(8);
   expect(
     (await page.request.get("/Jayant_Singh_Bisht_Resume.pdf")).status(),
   ).toEqual(200);
@@ -341,4 +341,20 @@ test("SIP history, skipped cash, broker queues and filing checks", async ({
   await page.locator("#claims").fill("<img>|FY26|Revenue|800|crore");
   await expect(page.locator(".fact.Review")).toHaveCount(1);
   await expect(page.locator("#factCards img")).toHaveCount(0);
+});
+test("research navigation, compact mastheads and monthly trends", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#projects > ul > li")).toHaveCount(2);
+  await page.goto("/projects/indian-banking-observatory/");
+  await expect(page.locator("#ranking svg")).toHaveCount(6);
+  expect((await page.locator(".mast").boundingBox()).height).toBeLessThan(90);
+  await page.locator("#use button").nth(1).click();
+  await expect(page.locator("#ranking svg")).toHaveCount(0);
+  await page.goto("/projects/sip-calendar/");
+  await expect(page.locator("#asof")).toHaveText("2026-11");
+  await expect(page.locator(".chapters [aria-current]")).toHaveText("Growth");
+  await page.locator("#wealth svg").click({ position: { x: 54, y: 100 } });
+  await expect(page.locator("#asof")).toHaveText("2021-12");
 });

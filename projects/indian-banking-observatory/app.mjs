@@ -83,13 +83,28 @@ function view(i) {
   $("pick").innerHTML =
     `<div class="kicker">Leader among ${sorted.length} banks</div><h2>${sorted[0].name}</h2><p>${why}</p><div class="limit">${limit}</div><a href="${url}">Source · ${i === 2 ? "RBI" : "NPCI"} via Payments Report ↗</a>`;
   $("metric").textContent = metric;
+  $("ranking").classList.toggle("hasTrend", i === 0);
+  function trend(d) {
+    if (i !== 0) return "";
+    const values = series
+      .find((r) => r[0] === d.name)
+      .slice(1)
+      .map((x) => Math.round(x * 100));
+    const points = values.map((v, j) => [j * 10 + 2, 31 - (v * 29) / 110]);
+    const peak = points[values.indexOf(d.worst)];
+    return `<svg role="img" aria-label="${d.short}, monthly declines per 10,000, ${values.join(", ")}" viewBox="0 0 114 34" preserveAspectRatio="none"><path d="M2 31H112" stroke="#414955"/><polyline points="${points.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle cx="${peak[0]}" cy="${peak[1]}" r="2.3" fill="#ffc380"/></svg>`;
+  }
   $("ranking").innerHTML = sorted
     .map(
       (d) =>
-        `<div><span>${d.short}</span><div><i style="width:${(d[key] * 100) / max}%"></i></div><strong>${value(d)}</strong></div>`,
+        `<div><span>${d.short}</span><div><i style="width:${(d[key] * 100) / max}%"></i></div><strong>${value(d)}</strong>${trend(d)}</div>`,
     )
     .join("");
-  $("legend").textContent = legend;
+  $("legend").textContent =
+    legend +
+    (i === 0
+      ? ". Lines show monthly declines on the same 0–110 scale. Amber marks the worst month."
+      : "");
 }
 function tabs(id, f) {
   const buttons = [...$(id).children];
