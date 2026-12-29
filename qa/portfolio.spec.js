@@ -12,6 +12,7 @@ for (const width of [320, 390, 430, 768, 1440, 1920, 2560]) {
     for (const path of [
       "/",
       "/projects/indian-banking-observatory/",
+      "/projects/sip-calendar/",
       "/projects/second-attempt/",
       "/projects/trace-review/",
       "/projects/databridge/",
@@ -24,13 +25,15 @@ for (const width of [320, 390, 430, 768, 1440, 1920, 2560]) {
           .locator(
             path === "/"
               ? ".toc"
-              : path.includes("observatory")
-                ? "#ranking strong"
-                : path.includes("trace-review")
-                  ? "#queue button"
-                  : path.includes("second-attempt")
-                    ? "#heat span"
-                    : "table",
+              : path.includes("sip-calendar")
+                ? "#score"
+                : path.includes("observatory")
+                  ? "#ranking strong"
+                  : path.includes("trace-review")
+                    ? "#queue button"
+                    : path.includes("second-attempt")
+                      ? "#heat span"
+                      : "table",
           )
           .first(),
       ).toBeVisible();
@@ -285,4 +288,27 @@ test("large monitor profile spacing", async ({ page }) => {
         .evaluate((el) => getComputedStyle(el, "::before").content),
     ).toBe("none");
   }
+});
+test("forward returns, historical peaks and offsetting payments", async ({
+  page,
+}) => {
+  await page.goto("/projects/sip-calendar/");
+  await expect(page.locator("#score")).toContainText("38 of 96");
+  await expect(page.locator("#ledger tr")).toHaveCount(36);
+  await page.locator("#fund").selectOption("119132");
+  await expect(page.locator("#score")).toContainText("81 of 96");
+  await page.locator("#high").click();
+  await expect(page.locator("#difference")).toContainText("ahead");
+  await page.locator("#years").selectOption("12");
+  await page.locator("#base").selectOption("25");
+  await expect(page.locator("#ledger tr")).toHaveCount(12);
+  await expect(page.locator("#score")).toContainText("of 144");
+  await page.goto("/projects/indian-banking-observatory/");
+  await expect(page.locator("#historyGrid svg")).toHaveCount(6);
+  await page.locator("#focusMonth").press("End");
+  await expect(page.locator("#monthText")).toHaveText("Nov 2026");
+  await page.goto("/projects/databridge/");
+  await expect(page.locator("#flow")).toContainText("cancels out");
+  await page.locator("#repair").click();
+  await expect(page.locator("#flow")).toBeHidden();
 });

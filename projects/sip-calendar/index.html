@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The SIP Calendar | Jayant Singh Bisht</title>
+    <meta
+      name="description"
+      content="Would the best historical SIP date have held up? Replay 13,689 daily fund NAVs through a rolling out-of-sample test."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/#projects">← Jayant Singh Bisht</a
+      ><a href="#methods">Data &amp; methods ↓</a>
+    </header>
+    <main>
+      <div class="lead">
+        <div>
+          <small>Investment research &nbsp; / &nbsp; December 2026</small>
+          <h1>Can an app pick a <em>better SIP date?</em></h1>
+        </div>
+        <p>
+          Imagine a savings app highlights one day as the best time to invest
+          each month. I tested what would have happened if you’d followed its
+          advice with ₹5,000 a month.
+        </p>
+      </div>
+      <noscript
+        >Enable JavaScript to explore the data. The findings and source links
+        are below.</noscript
+      >
+      <div id="lab" hidden>
+        <div class="controls">
+          <label>Direct growth fund<select id="fund"></select></label
+          ><label
+            >Look back &amp; invest for<select id="years">
+              <option value="12">1 year each</option>
+              <option value="24">2 years each</option>
+              <option value="36" selected>3 years each</option>
+            </select></label
+          ><label>Compare with<select id="base"></select></label>
+        </div>
+        <section class="panel" aria-label="Forward test">
+          <div class="headline">
+            <div>
+              <small>Historical pick vs fixed date</small>
+              <h2 id="score" aria-live="polite"></h2>
+            </div>
+            <div id="median"></div>
+          </div>
+          <p id="explanation"></p>
+          <div id="plot"></div>
+          <div class="key">
+            <span>● Higher final value</span><span>● Lower final value</span
+            ><span>— Equal</span>
+          </div>
+          <p class="fine">
+            Each bar is a separate start month. Height shows the difference in
+            final value as a percentage of the fixed plan. Adjacent windows
+            share most of their payments.
+          </p>
+        </section>
+        <section>
+          <small>01 &nbsp; / &nbsp; Inspect a decision</small>
+          <h2>What did the app know at the time?</h2>
+          <div class="split">
+            <div>
+              <p id="case"></p>
+              <label
+                >Investment start &nbsp; <b id="date"></b
+                ><input type="range" id="window" min="0" value="0"
+              /></label>
+              <div class="buttons">
+                <button id="low">Worst result</button
+                ><button id="high">Best result</button>
+              </div>
+            </div>
+            <div class="panel">
+              <small>Final balance · same contributions</small>
+              <div id="balance"></div>
+              <p id="difference"></p>
+            </div>
+          </div>
+          <details>
+            <summary>Audit every monthly purchase</summary>
+            <div class="scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th>Pick · NAV date</th>
+                    <th>NAV (₹)</th>
+                    <th>Fixed · NAV date</th>
+                    <th>NAV (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <section>
+          <small>02 &nbsp; / &nbsp; Sensitivity</small>
+          <h2>Does the result travel across funds?</h2>
+          <p id="compare"></p>
+          <div id="matrix"></div>
+          <p class="fine">
+            Median difference in final value. Each column uses the same number
+            of years for training and investing. Select any result to explore it
+            above.
+          </p>
+          <button id="export">Download selected runs ↓ CSV</button>
+        </section>
+      </div>
+      <p id="loading">Reading the daily NAV files…</p>
+      <section>
+        <small>03 &nbsp; / &nbsp; Product decision</small>
+        <h2>Leave the “best date” badge out.</h2>
+        <div class="split">
+          <div>
+            <h3>The question behind the calendar</h3>
+            <p>
+              In
+              <a href="https://www.reddit.com/r/mutualfunds/comments/1hobex8/"
+                >a public investor discussion</a
+              >, a question about timing drew replies about the first week after
+              payday. That suggests a second problem to investigate. Can the
+              customer keep enough cash available when the debit arrives?
+            </p>
+            <p>
+              <a
+                href="https://cafemutual.com/news/industry/27763-which-sip-date-is-ideal-for-your-clients"
+                >WhiteOak’s historical comparison</a
+              >
+              examined fixed dates. Here the app gets to learn from history,
+              then has to live with its choice for a new period.
+            </p>
+          </div>
+          <div>
+            <h3>Why the distinction matters</h3>
+            <p>
+              At the original three-year setting against day 5, the historical
+              pick wins 81 of 96 times for gold. Its median advantage is only
+              0.46% of the ending balance. For UTI Nifty 50 it wins 38 times and
+              the median is −0.04%.
+            </p>
+            <p>
+              Earlier dates get more time in the market. Change the comparison
+              from day 5 to day 25 to see how much credit the algorithm can get
+              simply by investing sooner.
+            </p>
+          </div>
+        </div>
+        <h3>What I would test with first-time salaried investors</h3>
+        <p>
+          Randomise eligible users before they choose a date. Keep the standard
+          calendar for half. Offer the rest an optional payday reminder and an
+          editable date after their usual salary credit. Never move a debit
+          without consent.
+        </p>
+        <p>
+          Compare the share of all assigned users who complete three scheduled
+          investments within 100 days. Track setup abandonment, failed debits
+          and cancellations separately. Stop if failed debits increase. The NAV
+          study cannot tell us whether reminders work.
+        </p>
+      </section>
+      <section id="methods">
+        <small>04 &nbsp; / &nbsp; Reproducibility</small>
+        <h2>13,689 published NAVs. Four funds.</h2>
+        <p>
+          January 2013 through November 2026, the last full month in this
+          snapshot. A
+          <a
+            href="https://www.amfiindia.com/investor/become-mf-distributor?zoneName=sip"
+            >systematic investment plan</a
+          >
+          invests a fixed sum periodically. NAV is the price per unit. These are
+          hypothetical purchases using daily prices from MFapi.
+        </p>
+        <div id="sources"></div>
+        <p>
+          For each calendar day from 1 through 25, buy ₹5,000 divided by the
+          first published NAV on or after that day each month. Pick the day with
+          the highest closing balance in the preceding period, breaking ties
+          toward the earliest day. Start a fresh portfolio next month. Hold that
+          date fixed, then price both portfolios at the last published NAV in
+          the final month. Advance the start one month and repeat.
+        </p>
+        <p>
+          These four surviving funds illustrate different exposures. They do not
+          represent the fund universe. A simulated schedule ignores actual debit
+          availability, settlement delays, cash interest, taxes and exit loads.
+          No investor transactions were observed. The windows overlap and the
+          benchmark is adjustable. This is an exploratory product study, not
+          investment advice.
+        </p>
+        <a
+          href="https://github.com/KindaJayant/jayant-portfolio/tree/main/projects/sip-calendar"
+          >Source, tests and data pipeline ↗</a
+        >
+      </section>
+    </main>
+  </body>
+</html>

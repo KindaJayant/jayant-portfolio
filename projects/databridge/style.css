@@ -528,3 +528,90 @@ h1 {
     width: 27%;
   }
 }
+:root {
+  color-scheme: dark;
+  --bg: #0e131c;
+  --paper: #171f2d;
+  --ink: #edf1fa;
+  --dim: #afbdd2;
+  --line: #303e54;
+  --accent: #9ab8ff;
+  --good: #80e1cb;
+  --bad: #ffbb91;
+  --on: #0e1b33;
+}
+main,
+header,
+footer {
+  max-width: 1020px;
+}
+.switcher,
+aside {
+  background: #1b2638;
+}
+.switcher button {
+  color: var(--dim);
+}
+.switcher button[aria-pressed="true"],
+#repair {
+  color: var(--on);
+  background: var(--accent);
+}
+#receipts > div {
+  background: var(--paper);
+  border-radius: 14px;
+}
+#receipts > div:after {
+  display: none;
+}
+#receipts > div + div {
+  border-color: var(--good);
+}
+#guide {
+  background: #182a47;
+  border: 1px solid #35527e;
+  border-radius: 14px;
+}
+.selected,
+#incoming tr:has(.bad) {
+  background: #342824;
+  color: #ffd3ac;
+}
+#flow {
+  padding: 18px 0 4px;
+}
+#flow p {
+  font-size: 14px;
+  color: var(--dim);
+  margin: 10px 0;
+}
+.flowLabel,
+.tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.flowLabel b {
+  color: var(--bad);
+  overflow-wrap: anywhere;
+}
+.flowLabel b + b {
+  text-align: right;
+  color: var(--good);
+}
+.tracks div {
+  background: #293344;
+  border-radius: 6px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.tracks i {
+  display: block;
+  height: 11px;
+  background: var(--bad);
+  margin-left: auto;
+}
+.tracks div + div i {
+  margin-left: 0;
+  background: var(--good);
+}
