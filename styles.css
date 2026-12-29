@@ -400,3 +400,9 @@ h2.tag { font-size: inherit; }
   .evidence dl { grid-template-columns: 1fr; gap: .2rem }
   .evidence dd + dt { margin-top: .8rem }
 }
+
+/* Share the opening inset without adding height to the sticky sidebar. */
+@media screen and (min-width: 1001px) and (min-height: 651px) {
+  .shell { padding-top: clamp(24px, 4.5vh, 48px); }
+  #about { scroll-margin-top: 132px; }
+}
