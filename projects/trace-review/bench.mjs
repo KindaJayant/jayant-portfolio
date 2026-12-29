@@ -1,62 +1,56 @@
 const $ = (id) => document.getElementById(id);
-const csv = await fetch("judges.csv");
-const data = (await csv.text())
+const response = await fetch("judges.csv");
+const data = (await response.text())
   .trim()
   .split(/\r?\n/)
   .slice(1)
-  .map((line) => line.split(","));
+  .map((row) => {
+    const [name, ...nums] = row.split(",");
+    const [overall, sense, mt, success, time, cost] = nums.map(Number);
+    return { name, overall, sense, mt, success, time, cost };
+  });
 $("judge").innerHTML = data
-  .map(([name], i) => `<option value="${i}">${name}</option>`)
+  .map(({ name }, i) => `<option value="${i}">${name}</option>`)
   .join("");
-function judge() {
-  const d = data[+$("judge").value],
-    n = Math.round(d[5] * 3.5);
-  $("total").innerHTML =
-    `<strong>${d[5]}%</strong><span>${n} of 350 correct</span>`;
-  document.querySelector(".tiles").innerHTML =
-    "<i></i>".repeat(n) + '<i class="miss"></i>'.repeat(350 - n);
-  $("key").innerHTML =
-    `<b>● &nbsp;${n} correct</b><span>○ &nbsp;${350 - n} incorrect</span>`;
-  $("active").textContent = d[0];
-  $("tasks").innerHTML = ["Knowledge", "Reasoning", "Math", "Coding"]
-    .map(
-      (name, i) =>
-        `<div><span>${name}</span><div><i style="width:${d[i + 1]}%"></i></div><b>${d[i + 1]}%</b></div>`,
-    )
-    .join("");
-  show();
-}
-$("judge").onchange = judge;
+$("judge").value = "1";
 function show() {
-  const key = +$("metric").value;
-  $("scores").innerHTML = [...data]
-    .sort((a, b) => b[key] - a[key])
-    .map(
-      ([name, ...rates]) =>
-        `<tr class="${name === data[+$("judge").value][0] ? "selected" : ""}"><th>${name}</th>${rates.map((r) => `<td style="--score:${r}%">${r}%</td>`).join("")}</tr>`,
-    )
-    .join("");
-  $("scores").closest(".scroll").scrollTop = 0;
-}
-function mix() {
-  const part = $("mix").value / 100;
-  $("share").textContent = $("mix").value + "%";
-  const scores = [data[0], data[4]].map(([name, k, r, m, c]) => [
-    name,
-    m * part + ((1 - part) * (154 * k + 98 * r + 42 * c)) / 294,
-  ]);
-  $("bars").innerHTML = scores
+  const d = data[+$("judge").value];
+  $("total").innerHTML =
+    `<strong>${d.overall}%</strong><span>4 tasks · equal weight</span>`;
+  $("tasks").innerHTML = [
+    ["JudgeSense", d.sense],
+    ["MT-Bench", d.mt],
+  ]
     .map(
       ([name, n]) =>
-        `<div class="rank"><div class="row">${name}<strong>${n.toFixed(2)}%</strong></div><b style="width:${n}%"></b></div>`,
+        `<div><span>${name}</span><div><i style="width:${n}%"></i></div><b>${n}%</b></div>`,
+    )
+    .join("");
+  $("ops").innerHTML =
+    `<div><small>Mean latency</small><br>${d.time.toFixed(2)} s</div><div><small>Per 1k results</small><br>$${(d.cost * 1000).toFixed(2)}</div><div><small>Non-empty</small><br>${d.success}%</div>`;
+  $("scores").innerHTML = data
+    .map(
+      (m) =>
+        `<tr class="${m === d ? "chosen" : ""}"><th>${m.name}</th><td>${m.overall}%</td><td>${m.success}%</td><td>${m.time.toFixed(2)} s</td><td>$${m.cost.toFixed(5)}</td></tr>`,
+    )
+    .join("");
+  mix();
+}
+function mix() {
+  const n = +$("mix").value;
+  $("share").textContent = n.toLocaleString("en-US");
+  const max = Math.max(...data.map((d) => d.cost));
+  $("bars").innerHTML = data
+    .map(
+      (d, i) =>
+        `<div class="rank ${i === +$("judge").value ? "chosen" : ""}"><div class="row">${d.name}<strong>$${(d.cost * n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></div><b style="width:${(100 * d.cost) / max}%"></b></div>`,
     )
     .join("");
 }
-$("metric").onchange = show;
+$("judge").onchange = show;
 $("mix").oninput = mix;
 $("original").onclick = () => {
-  $("mix").value = 16;
+  $("mix").value = 100000;
   mix();
 };
-mix();
-judge();
+show();

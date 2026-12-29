@@ -134,14 +134,14 @@ test("bank histories and role filters", async ({ page }) => {
   await page.locator("#left").selectOption("0");
   await expect(page.locator("#contrast")).toContainText("different banks");
 });
-test("benchmark and task mix", async ({ page }) => {
+test("judge study costs and selection", async ({ page }) => {
   await page.goto("/projects/trace-review/");
-  await expect(page.locator(".tiles i.miss")).toHaveCount(152);
-  await expect(page.locator("#scores tr")).toHaveCount(11);
-  await page.locator("#mix").fill("100");
-  await expect(page.locator("#bars")).toContainText("75.00%");
+  await expect(page.locator("#scores tr")).toHaveCount(4);
+  await expect(page.locator("#judge option:checked")).toHaveText("GLM-5.2");
+  await page.locator("#mix").fill("1000");
+  await expect(page.locator("#bars")).toContainText("$10.72");
   await page.locator("#original").click();
-  await expect(page.locator("#bars")).toContainText("56.57%");
+  await expect(page.locator("#bars")).toContainText("$1,072.00");
 });
 test("review a disputed grade without attributing an unknown trace", async ({
   page,
@@ -178,6 +178,6 @@ test("mobile comparison chart and grading breakdown", async ({ page }) => {
   expect(Math.max(...y)).toBeLessThan(6);
   await page.goto("/projects/trace-review/");
   await page.locator("#judge").selectOption("2");
-  await expect(page.locator("#total")).toContainText("264 of 350");
-  await expect(page.locator("#tasks")).toContainText("85.71%");
+  await expect(page.locator("#total")).toContainText("67.7%");
+  await expect(page.locator("#tasks")).toContainText("62.6%");
 });
