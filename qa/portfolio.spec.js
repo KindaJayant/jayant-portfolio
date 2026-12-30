@@ -131,7 +131,7 @@ test("offsetting settlements on a phone", async ({ page }) => {
 
 test("bank histories and role filters", async ({ page }) => {
   await page.goto("/projects/second-attempt/");
-  await expect(page.locator("#heat span")).toHaveCount(72);
+  await expect(page.locator("#heat span")).toHaveCount(9 * 12);
   await expect(page.locator("#years")).toContainText("1,301");
   await expect(page.locator("#rows tr")).toHaveCount(50);
   await page.locator("#find").fill("State Bank of India");
@@ -326,6 +326,8 @@ test("SIP history, skipped cash, broker queues and filing checks", async ({
   await page.locator("#one").selectOption("118955");
   await expect(page.locator("#gap")).toContainText("30,000 cash");
   await page.locator("#shock").click();
+  await expect(page.locator("#pauseChart polyline")).toHaveCount(1);
+  await expect(page.locator("#sensitivity")).toContainText("day 5");
   await expect(page.locator("#wealth svg")).toBeVisible();
   await page.locator("#riskSpan").selectOption("12");
   await expect(page.locator("#sample")).toContainText("156 overlapping");
