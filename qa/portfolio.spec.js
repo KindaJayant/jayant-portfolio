@@ -361,7 +361,7 @@ test("research navigation, compact mastheads and monthly trends", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("#projects > ul > li")).toHaveCount(2);
+  await expect(page.locator("#projects > ul > li")).toHaveCount(3);
   await page.goto("/projects/indian-banking-observatory/");
   await expect(page.locator("#ranking svg")).toHaveCount(9);
   expect((await page.locator(".mast").boundingBox()).height).toBeLessThan(90);
