@@ -13,3 +13,7 @@ Invite volunteers through the feedback links. Keep scheduling replies private. G
 3. SIP task — compare two funds using the same monthly budget and horizon. Ask them to find a losing start and explain what overlapping periods mean.
 4. Record unassisted completion, time, first wrong turn and one paraphrased observation per task. Separate assisted attempts and withdrawals. Ask which information they still need.
 5. Prioritise repeated errors and single high-consequence misunderstandings. Retest the change with new volunteers. Report counts with denominators and selection limits. Keep email addresses and raw notes out of Git.
+
+## Traffic measurement
+
+The portfolio and the three main study pages use Vercel Web Analytics on the production hostname. The loader skips browser automation, Global Privacy Control and Do Not Track, removes URL queries and fragments and sends no custom events. The vendored module comes from @vercel/analytics 2.0.1 (dist/index.mjs without its source map comment). Page views include repeat visits and may include manual QA. A visit does not establish completion or usefulness. Compare visits and voluntary feedback separately.
