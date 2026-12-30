@@ -15,8 +15,8 @@ assert.equal((html.match(/href="[^"]+\.pdf"/g)||[]).length,1)
 assert.doesNotMatch(html,/id="role"|id="paper"|Download selected PDF|<select/)
 assert.deepEqual(fs.readdirSync('.').filter(f=>f.endsWith('.pdf')),['Jayant_Singh_Bisht_Resume.pdf'])
 for(const id of ["ai-cost","help-support","stock-scoring","evaluation"]){
- const target={matches:()=>true,scrollIntoView(){}};
- vm.runInNewContext(js,{location:{hash:"#"+id},document:{getElementById:key=>key===id?target:null},window:{addEventListener(){}}});
+ const target={closest:s=>s==="details.study"?target:null,scrollIntoView(){}};
+ vm.runInNewContext(js,{location:{hash:"#"+id},document:{querySelectorAll:()=>[],getElementById:key=>key===id?target:null},window:{addEventListener(){}}});
  assert.ok(target.open)
 }
 console.log("Homepage links, studies, project routes and single résumé passed")

@@ -1,4 +1,4 @@
-import { analyze } from "./engine.mjs";
+import { analyze, records } from "./engine.mjs";
 import { $, table, metrics, output } from "./ui.mjs";
 const clean =
   "payment,account,amount\nP-401,C12,100.20\nP-402,C15,80.01\nP-403,C15,49.99\nP-401,C12,100.20";
@@ -35,13 +35,8 @@ function preview() {
 
     const seen = new Set(state.ledger.map((x) => x[0])),
       errors = new Map(r.errors.map((x) => [x[0], x[2]]));
-    const items = $("csv")
-      .value.trim()
-      .split(/\r?\n/)
-      .slice(1)
-      .map((line, i) => {
-        const values = line.split(",").map((x) => x.trim()),
-          [id, c, v] = selects.map((s) => values[+s.value] || "—");
+    const items = records($("csv").value).slice(1).map((values, i) => {
+        const [id, c, v] = selects.map((s) => values[+s.value] || "—");
         const status = errors.has(i + 2)
           ? "Check"
           : seen.has(id)
@@ -96,12 +91,11 @@ function save(next) {
 }
 function load(value, order = [0, 1, 2]) {
   $("csv").value = value;
+  let headers;
+  try { headers = records(value)[0]; } catch { preview(); return; }
   selects.forEach((s, i) => {
     s.replaceChildren(
-      ...value
-        .split("\n")[0]
-        .split(",")
-        .map((v, j) => new Option(v, String(j))),
+      ...headers        .map((v, j) => new Option(v, String(j))),
     );
     s.selectedIndex = order[i];
     s.onchange = preview;

@@ -49,6 +49,9 @@ test("case anchors, keyboard toggle, theme and single CV", async ({ page }) => {
   await expect(page.locator("#stock-scoring")).toHaveAttribute("open", "");
   await page.locator("#stock-scoring summary").press("Enter");
   await expect(page.locator("#stock-scoring")).not.toHaveAttribute("open", "");
+  await expect(page).toHaveURL(/#work$/);
+  await page.locator("#ai-cost summary").click();
+  await expect(page).toHaveURL(/#ai-cost$/);
   await page.locator(".theme-toggle").click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -346,6 +349,8 @@ test("SIP history, skipped cash, broker queues and filing checks", async ({
   await page
     .locator("#claims")
     .fill("Infosys | FY26 | Profit to owners | 29440 | crore");
+  await expect(page.locator(".fact.Match")).toHaveCount(1);
+  await page.locator("#claims").fill("infosys | fy26 | REVENUE | 1,78,650 | CRORE");
   await expect(page.locator(".fact.Match")).toHaveCount(1);
   await page.locator("#claims").fill("<img>|FY26|Revenue|800|crore");
   await expect(page.locator(".fact.Review")).toHaveCount(1);

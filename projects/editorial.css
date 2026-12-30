@@ -165,7 +165,8 @@ main select {
   padding: 10px 12px;
 }
 main select {
-  padding-right: 4px;
+  appearance: auto;
+  padding-right: 8px;
 }
 main :focus-visible {
   outline: 2px solid var(--accent);

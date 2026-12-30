@@ -1,8 +1,8 @@
-import { analyze } from "./engine.mjs";
+import { analyze, records } from "./engine.mjs";
 export function compare(orders, bank) {
   const parse = (csv, name) => {
     const r = analyze({ csv });
-    if (csv.trim().split(/\r?\n/)[0] !== "payment,account,amount")
+    if (JSON.stringify(records(csv)[0]) !== JSON.stringify(["payment","account","amount"]))
       throw Error(name + ": expected payment,account,amount");
     if (r.errors.length)
       throw Error(name + " line " + r.errors[0][0] + ": " + r.errors[0][2]);
