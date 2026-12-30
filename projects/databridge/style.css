@@ -266,15 +266,15 @@ footer {
   }
 }
 :root {
-  --bg: #f6f6ef;
-  --paper: #fff;
-  --line: #d7ddd6;
-  --ink: #16352f;
-  --accent: #075945;
+  --bg: var(--tone-f6f6ef, #f6f6ef);
+  --paper: var(--tone-fff, #fff);
+  --line: var(--tone-d7ddd6, #d7ddd6);
+  --ink: var(--tone-16352f, #16352f);
+  --accent: var(--tone-075945, #075945);
   --on: white;
-  --dim: #53675f;
-  --bad: #a03018;
-  --good: #036445;
+  --dim: var(--tone-53675f, #53675f);
+  --bad: var(--tone-a03018, #a03018);
+  --good: var(--tone-036445, #036445);
 }
 h1,
 .metric {
@@ -282,14 +282,14 @@ h1,
   font-weight: 400;
 }
 aside {
-  background: #e4efe5;
+  background: var(--tone-e4efe5, #e4efe5);
   border: none;
   border-top: 5px solid var(--accent);
   border-radius: 3px;
 }
 aside .metrics > div:first-child {
   flex-basis: 100%;
-  border-bottom: 1px dashed #9cafa5;
+  border-bottom: 1px dashed var(--tone-9cafa5, #9cafa5);
   padding-bottom: 14px;
 }
 aside .metrics > div:first-child b {
@@ -310,7 +310,7 @@ aside .metrics > div:first-child b {
   font-weight: 600;
 }
 #incoming tr:has(.bad) {
-  background: #fff3ea;
+  background: var(--tone-fff3ea, #fff3ea);
 }
 #ledger table:not(:has(td)):after {
   content: "No payments yet";
@@ -322,12 +322,12 @@ aside .metrics > div:first-child b {
   display: none !important;
 }
 :root {
-  --bg: #f4f6fa;
-  --ink: #142037;
-  --dim: #506077;
-  --line: #d8dee9;
-  --accent: #214ac6;
-  --good: #176653;
+  --bg: var(--tone-f4f6fa, #f4f6fa);
+  --ink: var(--tone-142037, #142037);
+  --dim: var(--tone-506077, #506077);
+  --line: var(--tone-d8dee9, #d8dee9);
+  --accent: var(--tone-214ac6, #214ac6);
+  --good: var(--tone-176653, #176653);
   --paper: white;
 }
 main,
@@ -360,7 +360,7 @@ h1 {
 }
 .switcher {
   width: fit-content;
-  background: #e5eaf3;
+  background: var(--tone-e5eaf3, #e5eaf3);
   margin: 24px 0 16px;
   padding: 4px;
   border-radius: 10px;
@@ -369,12 +369,12 @@ h1 {
 .switcher button {
   background: transparent;
   border: 0;
-  color: #475874;
+  color: var(--tone-475874, #475874);
 }
 .switcher button[aria-pressed="true"] {
   background: white;
   box-shadow: 0 1px 5px #051b4020;
-  color: #13254e;
+  color: var(--tone-13254e, #13254e);
 }
 #receipts {
   display: grid;
@@ -391,7 +391,7 @@ h1 {
   box-shadow: 0 1px 8px #15275709;
 }
 #receipts > div + div {
-  border-color: #00846f;
+  border-color: var(--tone-00846f, #00846f);
 }
 #receipts > div:after {
   content: "";
@@ -429,7 +429,7 @@ h1 {
   margin: 14px 0;
 }
 #guide {
-  background: #14264c;
+  background: var(--tone-14264c, #14264c);
   color: white;
   border: 0;
   padding: 20px 26px 24px;
@@ -439,22 +439,22 @@ h1 {
   margin: 8px 0;
 }
 #guide p {
-  color: #e2eaff;
+  color: var(--tone-e2eaff, #e2eaff);
   font-size: 16px;
 }
 #step {
-  color: #ffcf82;
+  color: var(--tone-ffcf82, #ffcf82);
   text-transform: uppercase;
   letter-spacing: 0.09em;
   font-size: 12px;
   font-weight: 700;
 }
 #next {
-  color: #14264c;
+  color: var(--tone-14264c, #14264c);
   background: white;
 }
 #next:hover {
-  background: #dbe8ff;
+  background: var(--tone-dbe8ff, #dbe8ff);
 }
 .audit {
   margin: 20px 0;
@@ -473,9 +473,9 @@ h1 {
   padding-right: 12px;
 }
 .selected {
-  background: #fff3da;
-  color: #733f00;
-  box-shadow: inset 3px 0 #db8900;
+  background: var(--tone-fff3da, #fff3da);
+  color: var(--tone-733f00, #733f00);
+  box-shadow: inset 3px 0 var(--tone-db8900, #db8900);
 }
 #repair {
   color: white;
@@ -530,15 +530,15 @@ h1 {
 }
 :root {
   color-scheme: dark;
-  --bg: #0e131c;
-  --paper: #171f2d;
-  --ink: #edf1fa;
-  --dim: #afbdd2;
-  --line: #303e54;
-  --accent: #9ab8ff;
-  --good: #80e1cb;
-  --bad: #ffbb91;
-  --on: #0e1b33;
+  --bg: var(--tone-0e131c, #0e131c);
+  --paper: var(--tone-171f2d, #171f2d);
+  --ink: var(--tone-edf1fa, #edf1fa);
+  --dim: var(--tone-afbdd2, #afbdd2);
+  --line: var(--tone-303e54, #303e54);
+  --accent: var(--tone-9ab8ff, #9ab8ff);
+  --good: var(--tone-80e1cb, #80e1cb);
+  --bad: var(--tone-ffbb91, #ffbb91);
+  --on: var(--tone-0e1b33, #0e1b33);
 }
 main,
 header,
@@ -547,7 +547,7 @@ footer {
 }
 .switcher,
 aside {
-  background: #1b2638;
+  background: var(--tone-1b2638, #1b2638);
 }
 .switcher button {
   color: var(--dim);
@@ -568,14 +568,14 @@ aside {
   border-color: var(--good);
 }
 #guide {
-  background: #182a47;
-  border: 1px solid #35527e;
+  background: var(--tone-182a47, #182a47);
+  border: 1px solid var(--tone-35527e, #35527e);
   border-radius: 14px;
 }
 .selected,
 #incoming tr:has(.bad) {
-  background: #342824;
-  color: #ffd3ac;
+  background: var(--tone-342824, #342824);
+  color: var(--tone-ffd3ac, #ffd3ac);
 }
 #flow {
   padding: 18px 0 4px;
@@ -600,7 +600,7 @@ aside {
   color: var(--good);
 }
 .tracks div {
-  background: #293344;
+  background: var(--tone-293344, #293344);
   border-radius: 6px;
   margin-top: 8px;
   overflow: hidden;

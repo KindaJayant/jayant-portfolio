@@ -70,7 +70,7 @@ blockquote {
   color: var(--second);
 }
 #appeal {
-  color: #ffbc9a;
+  color: var(--tone-ffbc9a, #ffbc9a);
 }
 .foot {
   margin: 14px 0 30px;
@@ -114,7 +114,7 @@ pre {
   margin: 26px 0;
 }
 #bars .rank b {
-  background: #888fa1;
+  background: var(--tone-888fa1, #888fa1);
 }
 #bars .chosen b {
   background: var(--ink);

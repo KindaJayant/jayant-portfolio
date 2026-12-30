@@ -31,3 +31,15 @@ The separate SCORES 2.0 view transcribes NSE member pages for 2516, 397, 2513 an
 At #base, switch between FY26 ombudsman escalations and cases per million reported customers at March 31, 2026. Five banks have matched inputs in this study. Each bank name links to the underlying customer figure. The annual flow divided by a rounded year-end stock is descriptive. HDFC and PNB denominators are lower bounds. Coverage, active status and the count of unique complainants vary or are unknown.
 
 Run `node render.mjs` here after updating the bank snapshot to regenerate the opening comparison. Run `node render.mjs --check` to verify it matches the data.
+
+### Does one unusual month change the comparison?
+
+Pair each bank with the other in the same calendar month. Count lower technical declines and ties separately. Remove one month at a time and check the sign of the difference between the two bank medians across all twelve omissions. This checks sensitivity to a single month. Rounded published rates can conceal small differences and the twelve months do not establish future performance.
+
+```mermaid
+flowchart LR
+  A[NPCI monthly rates] --> B[Match sender banks by month]
+  B --> C[Lower rate or tie]
+  B --> D[12 leave-one-out samples]
+  D --> E[Compare median directions]
+```

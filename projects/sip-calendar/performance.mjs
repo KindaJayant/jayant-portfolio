@@ -1,3 +1,4 @@
+import {activeStats} from './relative.mjs';
 import {distribution} from './returns.mjs';
 import {plan} from './compare.mjs';
 import {funds} from './model.mjs';
@@ -16,6 +17,16 @@ export function compareRates(data,picks,start,n,day) {
     }
     return memo.get(key);
   };
+  const nav=k=>data[k].slice(start,start+n).map(r=>r.end.nav);
+  const relative=picks.map(k=>activeStats(nav(k),nav(ref)));
+  const bound=Math.max(0.001,...relative.map(r=>Math.abs(r.ratio??0)));
+  $('relative').innerHTML=relative.map(({active,tracking,ratio},i)=>{
+    const width=50*Math.abs(ratio??0)/bound;
+    return `<div class="relative-row"><strong>${funds[picks[i]]}</strong><b>${picks[i]===ref?'Reference':ratio===null?'Undefined':ratio.toFixed(2)}</b>
+      <div class="diverge" aria-hidden="true"><i style="left:${ratio<0?50-width:50}%;width:${width}%;background:var(--${ratio<0?'peach':'sea'})"></i></div>
+      <small>Active return ${diff(active)} · Tracking error ${fmt(tracking)}</small></div>`;
+  }).join('');
+  $('relativeNote').textContent=`Compared with ${funds[ref]} across ${n-1} monthly changes. ${n<25?'Short windows can give unstable estimates. ':''}The centre line is zero. Positive values mean the fund outpaced the reference on average.`;
   const base=rates(ref), samples=picks.map(rates);
   const min=Math.min(0,...samples.flat().map(x=>real(x,inflation)));
   const max=Math.max(.01,...samples.flat().map(x=>real(x,inflation)));

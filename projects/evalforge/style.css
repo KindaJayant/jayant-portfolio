@@ -268,19 +268,19 @@ footer {
 :root {
   --bg: white;
   --paper: white;
-  --ink: #211e33;
-  --accent: #5334ba;
-  --dim: #645f73;
+  --ink: var(--tone-211e33, #211e33);
+  --accent: var(--tone-5334ba, #5334ba);
+  --dim: var(--tone-645f73, #645f73);
   --on: white;
-  --line: #dedce7;
-  --bad: #ab2836;
-  --good: #146451;
+  --line: var(--tone-dedce7, #dedce7);
+  --bad: var(--tone-ab2836, #ab2836);
+  --good: var(--tone-146451, #146451);
 }
 h1 {
   font-weight: 600;
 }
 .verdict {
-  background: #f4f3fc;
+  background: var(--tone-f4f3fc, #f4f3fc);
   padding: 20px 24px;
   margin-bottom: 24px;
   border-left: 4px solid var(--accent);
@@ -296,7 +296,7 @@ section {
   border: none;
 }
 aside {
-  background: #fafafa;
+  background: var(--tone-fafafa, #fafafa);
   border-radius: 6px;
 }
 section p,
@@ -305,7 +305,7 @@ aside p {
   margin: 16px 0;
 }
 pre {
-  background: #efedf5;
+  background: var(--tone-efedf5, #efedf5);
   padding: 12px;
 }
 #bars > div {
@@ -320,15 +320,15 @@ pre {
   display: flex;
   gap: 2px;
   min-height: 18px;
-  background: #e8e4fa;
+  background: var(--tone-e8e4fa, #e8e4fa);
   overflow: hidden;
 }
 #bars i {
   flex: auto;
-  background: #795fd2;
+  background: var(--tone-795fd2, #795fd2);
 }
 #bars i.bad {
-  background: repeating-linear-gradient(135deg, #b63348 0 3px, #ffd7da 3px 6px);
+  background: repeating-linear-gradient(135deg, var(--tone-b63348, #b63348) 0 3px, var(--tone-ffd7da, #ffd7da) 3px 6px);
 }
 td button {
   padding: 0;
@@ -341,7 +341,7 @@ td button {
   text-underline-offset: 3px;
 }
 tr:has([aria-current="true"]) {
-  background: #f4f3fc;
+  background: var(--tone-f4f3fc, #f4f3fc);
 }
 td button:hover:not(:disabled) {
   color: var(--accent);

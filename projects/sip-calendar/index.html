@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="../editorial.css" />
     <script type="module" src="../editorial.mjs"></script>
     <script type="module" src="/study-views.mjs"></script>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../theme.css" />
 </head>
   <body>
     <header class="mast">
@@ -105,6 +107,11 @@
           <p id="rateText" aria-live="polite"></p>
           <div class="scroll" id="rateTable" role="region" aria-label="Annualised returns" tabindex="0"></div>
           <p class="fine">XIRR is the annual rate earned on dated payments. Real XIRR adjusts that rate for the assumed inflation above. The difference is in percentage points (pp). Swipe the table to see all columns.</p>
+          <h3>Was the extra return consistent?</h3>
+          <p id="relativeNote"></p><div id="relative"></div>
+          <details><summary>How to read the information ratio</summary>
+          <p>For each month I subtract the reference fund’s return from the selected fund’s return. I multiply the average difference by 12 and divide it by tracking error, the sample standard deviation of the differences times √12. Zero tracking error leaves the ratio undefined.</p>
+          <p>This uses consecutive month-end NAVs within the chosen window. Monthly contributions, debit day and assumed inflation affect other charts. A gold or debt fund can move differently from equities by design. Compare similar strategies before interpreting the result. <a href="https://admainnew.morningstar.com/directhelp/Glossary/Custom_Statistics/Information_Ratio.htm">Method reference ↗</a></p></details>
           <h3>How much did the starting month matter?</h3>
           <p>Each line spans the worst to best inflation-adjusted annual return over the full archive. The dot marks the median. The vertical tick marks zero.</p>
           <div id="rateRange"></div>

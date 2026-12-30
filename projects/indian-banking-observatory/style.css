@@ -1,10 +1,10 @@
 body.study {
-  --ink: #94efd4;
-  --bg: #101619;
-  --wash: #17352f;
-  --panel: #182226;
-  --muted: #b1c2c7;
-  --line: #344247;
+  --ink: var(--tone-94efd4, #94efd4);
+  --bg: var(--tone-101619, #101619);
+  --wash: var(--tone-17352f, #17352f);
+  --panel: var(--tone-182226, #182226);
+  --muted: var(--tone-b1c2c7, #b1c2c7);
+  --line: var(--tone-344247, #344247);
   background: var(--bg);
 }
 .intro {
@@ -26,7 +26,7 @@ h1 {
 }
 button[aria-pressed="true"] {
   background: var(--ink);
-  color: #112522;
+  color: var(--tone-112522, #112522);
   border-color: var(--ink);
   font-weight: 600;
 }
@@ -87,12 +87,12 @@ figcaption {
   text-align: right;
 }
 #ranking > div > div {
-  background: #29373b;
+  background: var(--tone-29373b, #29373b);
   border-radius: 3px;
 }
 #ranking i {
   display: block;
-  background: #7b92a0;
+  background: var(--tone-7b92a0, #7b92a0);
   height: 12px;
   border-radius: 3px;
 }
@@ -151,7 +151,7 @@ select {
   border: 0;
   border-radius: 5px;
   background: var(--bg);
-  color: #819496;
+  color: var(--tone-819496, #819496);
   line-height: 32px;
 }
 #calendar b {
@@ -165,15 +165,15 @@ select {
 }
 #calendar .low,
 .key span:nth-child(2):before {
-  background: #326365;
+  background: var(--tone-326365, #326365);
 }
 #calendar .mid,
 .key span:nth-child(3):before {
-  background: #6bc9ba;
+  background: var(--tone-6bc9ba, #6bc9ba);
 }
 #calendar .high,
 .key span:nth-child(4):before {
-  background: #ffc181;
+  background: var(--tone-ffc181, #ffc181);
 }
 .key {
   display: flex;
@@ -532,6 +532,6 @@ article strong {
 .baseRow{display:grid;grid-template-columns:76px 1fr 61px;align-items:center;gap:4px 8px;margin:14px 0}
 .baseRow strong{text-align:right}
 .baseRow small{grid-column:2/-1;color:var(--muted);font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
-.baseTrack{background:#303642}
+.baseTrack{background:var(--tone-303642, #303642)}
 .baseTrack i{display:block;background:var(--ink);height:8px}
 main .panel .caption a {text-decoration: underline; text-underline-offset: 3px;}
