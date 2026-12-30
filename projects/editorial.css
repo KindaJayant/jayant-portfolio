@@ -443,3 +443,14 @@ section,
   #lines label {column-gap:10px}
   #lines select {text-overflow:ellipsis}
 }
+
+main .study-feedback {
+  border-top: 1px solid #69748266;
+  margin: 2rem 0;
+  padding: 1.5rem 0;
+}
+main .study-feedback h2 {font-size: 1.2rem; margin:0}
+main .study-feedback p {max-width: 70ch; font-size: .96rem; line-height: 1.55}
+main .study-feedback div {display:flex; gap:.6rem 1.5rem; flex-wrap:wrap}
+main .study-feedback a {padding:.55rem 0; text-decoration:underline; text-underline-offset:.25em}
+main .study-feedback p:last-child {font-size:.86rem;color:#b4bfcc}

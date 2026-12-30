@@ -412,3 +412,17 @@ test("research accessibility and rendering diagnostics",async({page,browserName}
     expect(report.violations.filter(v=>["serious","critical"].includes(v[1]))).toEqual([]);
   }
 });
+
+test("feedback opens a draft with no visitor data",async({page})=>{
+  for(const path of ["sip-calendar","indian-banking-observatory"]){
+    await page.goto("/projects/"+path+"/");
+    const links=page.locator("#feedback a");
+    await expect(links).toHaveCount(2);
+    for(const link of await links.all()){
+      const u=new URL(await link.getAttribute("href"));
+      expect(u.protocol).toBe("mailto:");
+      expect(u.pathname).toBe("iamjayant246@gmail.com");
+      expect(u.searchParams.get("body")).toBeTruthy();
+    }
+  }
+});
