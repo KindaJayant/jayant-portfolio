@@ -1,3 +1,4 @@
+import {compareRates} from "./performance.mjs";
 import { plan, history } from "./compare.mjs";
 import { funds, days, median } from "./model.mjs";
 const $ = (id) => document.getElementById(id),
@@ -331,6 +332,9 @@ export function explore(data, codes) {
         )
         .join("") +
       "</table>";
+    const updateRates=()=>compareRates(data,picks,start,n,day);
+    $("reference").onchange=$("inflation").onchange=updateRates;
+    updateRates();
     $("riskSpan").value = n;
     risk();
     pause();

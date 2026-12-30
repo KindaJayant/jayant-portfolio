@@ -25,3 +25,7 @@ The study proposes an experiment. No checkout conversion, complaint reduction or
 ## Broker complaints
 
 The separate SCORES 2.0 view transcribes NSE member pages for 2516, 397, 2513 and 346. Each link is in the export. The visible extract did not expose calendar headings. P1 to P6 use continuity of opening and pending counts. brokers.mjs rejects broken chains and inconsistent balances. No inference about customer prevalence or resolution quality is possible.
+
+### Size adjustment
+
+At #base, switch between FY26 ombudsman escalations and cases per million reported customers at March 31, 2026. Five banks have matched inputs in this study. Each bank name links to the underlying customer figure. The annual flow divided by a rounded year-end stock is descriptive. HDFC and PNB denominators are lower bounds. Coverage, active status and the count of unique complainants vary or are unknown.

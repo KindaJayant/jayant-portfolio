@@ -55,3 +55,21 @@ for (const k of Object.keys(funds)) {
       );
   }
 }
+
+import {xirr,distribution} from './returns.mjs';
+for(const rate of [-0.5,0,0.1,2]) {
+ const line=[{date:"2024-03-01",paid:100}];
+ assert.ok(Math.abs(xirr(line,"2025-03-01",100*(1+rate))-rate)<1e-10);
+}
+for (const k of Object.keys(funds)) {
+ const data=parse(readFileSync(new URL(k+".csv",import.meta.url),"utf8"));
+ for(const n of [12,36,60,84,120]){
+  const rates=distribution(data,n,5,1000,plan);
+  for(const [i,r] of rates.entries()){
+    const p=plan(data,i,n,5,5000);
+    const npv=p.line.reduce((v,c)=>v-5000/Math.pow(1+r,(Date.parse(c.date)-Date.parse(p.line[0].date))/31536000000),0)+p.value/Math.pow(1+r,(Date.parse(data[i+n-1].end.date)-Date.parse(p.line[0].date))/31536000000);
+    assert.ok(Math.abs(npv)<0.001);
+  }
+ }
+}
+console.log("All rolling XIRRs reconcile at 5x the base deposit");

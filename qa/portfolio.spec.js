@@ -372,3 +372,37 @@ test("monthly download works before expanding and chart supports keys", async ({
   await expect(page.locator("#audit th").nth(2)).toContainText("UTI Nifty 50");
   expect((await page.locator("#savePlan").boundingBox()).y).toBeLessThan((await page.locator("#audit").boundingBox()).y);
 });
+
+test("fund scenarios and bank size adjustment",async({page})=>{
+  await page.goto("/projects/sip-calendar/#reliability");
+  await expect(page.locator("#rateTable tbody tr")).toHaveCount(3);
+  await expect(page.locator("#reliability h2").first()).toBeInViewport();
+  const first=page.locator("#rateTable tbody tr").first();
+  await expect(first).toContainText("Reference");
+  await page.locator("#inflation").selectOption("0");
+  expect(await first.locator("td").nth(1).innerText()).toBe(await first.locator("td").first().innerText());
+  await page.locator("#reference").selectOption("119707");
+  await expect(first).not.toContainText("Reference");
+  await page.goto("/projects/indian-banking-observatory/#base");
+  await expect(page.locator(".baseRow")).toHaveCount(5);
+  await expect(page.locator(".baseRow").first()).toContainText("Axis");
+  await page.locator("#scaleBy").selectOption("count");
+  await expect(page.locator(".baseRow").first()).toContainText("SBI");
+});
+
+test("research accessibility and rendering diagnostics",async({page,browserName})=>{
+  test.skip(browserName!=="chromium");
+  test.setTimeout(90000);
+  for(const [path,selector] of [["/#help-support","#indicator-access"],["/projects/sip-calendar/","#rateTable tr"],["/projects/indian-banking-observatory/","#baseChart .baseRow"]]){
+    await page.goto(path);
+    await page.locator(selector).first().waitFor();
+    await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
+    const report=await page.evaluate(async()=>{
+      const paints=performance.getEntriesByType("paint").map(x=>[x.name,Math.round(x.startTime)]);
+      const {violations}=await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
+      return {paints,violations:violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target)])};
+    });
+    console.log("AUDIT",path,JSON.stringify(report));
+    expect(report.violations.filter(v=>["serious","critical"].includes(v[1]))).toEqual([]);
+  }
+});
