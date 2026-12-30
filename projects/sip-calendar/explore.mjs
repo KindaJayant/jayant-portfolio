@@ -14,26 +14,26 @@ function options(id, items, selected) {
 function graph(el, seq, dates, point) {
   const w = Math.max(el.clientWidth, 215),
     bottom = 240,
-    max = Math.max(...seq.flat()) * 1.04 || 1;
+    low = Math.min(0, ...seq.flat()),
+    high = Math.max(0, ...seq.flat()),
+    extent = Math.max(Math.abs(low), high),
+    step = Math.max(1, Math.ceil(extent / (low < 0 && high > 0 ? 2 : 4))),
+    min = low < 0 ? (high > 0 ? -2 : -4) * step : 0,
+    unit = extent >= 1e7 ? 1e7 : extent >= 1e5 ? 1e5 : extent >= 1000 ? 1000 : 1,
+    suffix = {1:"",1000:"k",100000:"L",10000000:"Cr"}[unit];
   const x = (i) => 54 + ((w - 62) * i) / (dates.length - 1),
-    y = (v) => bottom - (v / max) * 220;
+    y = (v) => bottom - ((v - min) / (4 * step)) * 220;
   const label = (pos, row, t, anchor = "start") =>
     `<text x="${pos}" y="${row}" fill="#b6c4cc" font-size="11" text-anchor="${anchor}">${t}</text>`;
   let body = "";
   for (let i = 0; i < 5; i++) {
-    const v = (max * i) / 4;
+    const v = min + step * i;
     body +=
-      `<path d="M54 ${y(v)}H${w}" stroke="#33414a"/>` +
+      `<path d="M54 ${y(v)}H${w}" stroke="${v === 0 ? "#9dabb7" : "#33414a"}"/>` +
       label(
         0,
         y(v) + 4,
-        v >= 1e7
-          ? (v / 1e7).toFixed(1) + "Cr"
-          : v >= 1e5
-            ? (v / 1e5).toFixed(1) + "L"
-            : v >= 1000
-              ? Math.round(v / 1000) + "k"
-              : Math.round(v),
+        +(v / unit).toFixed(2) + suffix,
       );
   }
   seq.forEach(
@@ -56,7 +56,7 @@ function graph(el, seq, dates, point) {
       i === 0 ? "start" : idx === dates.length - 1 ? "end" : "middle",
     );
   }
-  el.innerHTML = `<svg width="100%" height="270" role="img" aria-label="Monthly balances in rupees, ${dates[0]} through ${dates.at(-1)}">${body}</svg>`;
+  el.innerHTML = `<svg width="100%" height="270" role="img" aria-label="${el.id === "pauseChart" ? "Continuous balance minus paused balance including cash" : "Monthly balances"} in rupees, ${dates[0]} through ${dates.at(-1)}">${body}</svg>`;
 }
 export function explore(data, codes) {
   const all = data[codes[0]],
@@ -242,13 +242,10 @@ export function explore(data, codes) {
       reserve = a.paid - b.paid,
       diff = a.value - (b.value + reserve);
     $("scenario").innerHTML =
-      `<small>${dates[0]} to ${dates.at(-1)} · ${rs(amount)} monthly · day ${day}</small><p><b>● Continuous ${rs(a.value)}</b> &nbsp; <b style="color:var(--peach)">● With cash ${rs(b.value + reserve)}</b></p>`;
+      `<small>${dates[0]} to ${dates.at(-1)} · ${rs(amount)} monthly · day ${day}</small><p><b>Continuous ${rs(a.value)}</b> &nbsp; <b style="color:var(--peach)">Paused + cash ${rs(b.value + reserve)}</b></p>`;
     graph(
       $("pauseChart"),
-      [
-        a.line.map((x) => x.value),
-        b.line.map((x, i) => x.value + a.line[i].paid - x.paid),
-      ],
+      [a.line.map((x, i) => x.value - (b.line[i].value + x.paid - b.line[i].paid))],
       dates,
     );
     $("gap").textContent =

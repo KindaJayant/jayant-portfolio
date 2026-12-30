@@ -136,6 +136,9 @@ function render() {
   base = +$("base").value;
   rows = data[$("fund").value];
   runs = testPlan(rows, h, base);
+  const wins = (day) => testPlan(rows, h, day).filter((r) => r.delta > 0).length;
+  $("sensitivity").textContent =
+    `The same strategy beat day 1 in ${wins(1)} of ${runs.length} periods and day 5 in ${wins(5)}. Adjacent periods share ${h - 1} months, so these are overlapping comparisons.`;
   const n = runs.filter((r) => r.delta > 0).length,
     t = runs.filter((r) => r.delta === 0).length;
   $("score").textContent = "Ahead in " + n + " of " + runs.length + " periods";

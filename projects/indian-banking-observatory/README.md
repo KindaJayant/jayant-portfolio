@@ -8,7 +8,7 @@ The decision is which bank to shortlist for a particular task. This analysis doe
 
 Serve the portfolio root with a static HTTP server. Open /projects/indian-banking-observatory/. The client joins context.json with the November 2026 sending and receiving tables in ../second-attempt/banks.csv. It takes the midpoint of the sixth and seventh sorted monthly technical decline rates from ../second-attempt/trends.csv and converts percentage points into declines per 10,000 attempts. The 83-month analysis and selection logic are in ../second-attempt/history.csv and ../second-attempt/backtest.mjs.
 
-The six senders with full histories are the six largest in the November table. Axis, ICICI and Kotak are additional private banks selected for comparison. This selection can bias historical results. One month of receiving data cannot establish a durable lead.
+All nine senders have 83 months of history. On 30 December 2026 I added the three missing histories. Axis displaced HDFC for the median monthly decline rate. The original six were the largest November senders. Axis, ICICI and Kotak are additional private banks selected for comparison. This selection can bias historical results. One month of receiving data cannot establish a durable lead.
 
 ### Source ledger, 29 December 2026
 
