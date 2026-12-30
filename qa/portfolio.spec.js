@@ -433,3 +433,17 @@ test("feedback opens a draft with no visitor data",async({page})=>{
     }
   }
 });
+
+test("case evidence fits phones and wide monitors", async ({ page }) => {
+  for (const width of [320, 1440, 2560]) {
+    await page.setViewportSize({width, height:850});
+    for (const id of ["ai-cost","help-support","stock-scoring","evaluation"]) {
+      await page.goto("/#" + id);
+      const pair = page.locator("#" + id + " .panes");
+      await expect(pair).toBeVisible();
+      await expect(pair.locator("section")).toHaveCount(2);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  }
+  await expect(page.locator(".cost-index tbody tr")).toHaveCount(3);
+});

@@ -409,3 +409,17 @@ h2.tag { font-size: inherit; }
 .stats a.stat { color: var(--ink); text-decoration: none; }
 .stats a.stat span { color: var(--soft); }
 .stats a.stat:is(:hover,:focus-visible) strong { color: var(--accent); }
+
+.story .comparison {margin: 1.6rem 0; line-height: 1.45; font-size: 1rem; color: var(--ink)}
+.comparison figcaption {font-weight:600; margin-bottom:.8rem}
+.comparison small {display:block; margin-top:.8rem; font-size:.9rem; color:var(--soft)}
+.panes {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 218px),1fr)); gap:12px}
+.panes section {padding:16px; border-radius:12px; background:var(--raise)}
+.panes section:last-child strong,.cost-index tbody td:last-child {color:var(--accent)}
+.panes section > div {display:grid; gap:2px; padding-top:10px; margin-top:10px; border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.panes span {color:var(--soft); font-size:.86rem}
+.panes b,.cost-index th {font-weight:500}
+.cost-index {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; font-size:clamp(.81rem,1vw,1rem)}
+.cost-index :is(th,td) {padding:12px 4px; text-align:right; border-bottom:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+.cost-index th:first-child {text-align:left; padding-left:0}
+.cost-index thead {color:var(--soft)}
