@@ -4,9 +4,9 @@ const views = [
     "typical",
     "Typical technical declines per 10,000 sends",
     "Dec 2025 – Nov 2026 · Median month · Lower is better",
-    "HDFC stayed below 10 technical declines per 10,000 in all twelve months. Its worst month reached nine. Bank of Baroda had the next lowest median, but reached 59 in June.",
-    "Six banks have full histories. Axis, ICICI and Kotak are excluded here.",
-    "https://payments.report/upi/banks",
+    "Axis recorded a median of 1 technical decline per 10,000 sends. Kotak was close at 1.5, but its worst month reached 36 compared with 3 for Axis.",
+    "Small gaps can reflect rounding. These rates describe bank traffic across all users.",
+    "https://payments.report/data/banks/axis-bank.json",
   ],
   [
     "in",

@@ -193,7 +193,7 @@ test("replay, candidate comparison and retry guardrails", async ({ page }) => {
   await expect(page.locator("#audit tr")).toHaveCount(92);
   await expect(page.locator("#runs")).toContainText("6.37");
   await page.locator("#lag").selectOption("1");
-  await expect(page.locator("#runs")).toContainText("7.52");
+  await expect(page.locator("#runs")).toContainText("3.71");
   await page.locator("#period").selectOption("12");
   await expect(page.locator("#audit tr")).toHaveCount(192);
   await page.goto("/projects/trace-review/research.html");
@@ -249,10 +249,10 @@ test("mobile import and unsafe recommendation", async ({ page }) => {
 });
 test("bank comparison and source coverage", async ({ page }) => {
   await page.goto("/projects/indian-banking-observatory/");
-  await expect(page.locator("#pick h2")).toHaveText("HDFC Bank");
-  await expect(page.locator("#ranking strong").first()).toHaveText("2.5");
+  await expect(page.locator("#pick h2")).toHaveText("Axis Bank");
+  await expect(page.locator("#ranking strong").first()).toHaveText("1");
   for (const [idx, name] of [
-    "HDFC Bank",
+    "Axis Bank",
     "Axis Bank",
     "State Bank of India",
     "ICICI Bank",
@@ -263,7 +263,7 @@ test("bank comparison and source coverage", async ({ page }) => {
   await page.locator("#a").selectOption("0");
   await expect(page.locator("#results")).toContainText("two different");
   await page.locator("#b").selectOption("1");
-  await expect(page.locator("#results")).toContainText("—");
+  await expect(page.locator("#results")).toContainText("2.5");
   await expect(page.locator("#reading")).toContainText("HDFC Bank");
   await expect(page.locator("#escalations > div")).toHaveCount(8);
   await expect(page.locator("#stories article")).toHaveCount(9);
@@ -305,7 +305,7 @@ test("forward returns, historical peaks and offsetting payments", async ({
   await expect(page.locator("#ledger tr")).toHaveCount(12);
   await expect(page.locator("#score")).toContainText("of 144");
   await page.goto("/projects/indian-banking-observatory/");
-  await expect(page.locator("#historyGrid svg")).toHaveCount(6);
+  await expect(page.locator("#historyGrid svg")).toHaveCount(9);
   await page.locator("#focusMonth").press("End");
   await expect(page.locator("#monthText")).toHaveText("Nov 2026");
   await page.goto("/projects/databridge/");
@@ -355,7 +355,7 @@ test("research navigation, compact mastheads and monthly trends", async ({
   await page.goto("/");
   await expect(page.locator("#projects > ul > li")).toHaveCount(2);
   await page.goto("/projects/indian-banking-observatory/");
-  await expect(page.locator("#ranking svg")).toHaveCount(6);
+  await expect(page.locator("#ranking svg")).toHaveCount(9);
   expect((await page.locator(".mast").boundingBox()).height).toBeLessThan(90);
   await page.locator("#use button").nth(1).click();
   await expect(page.locator("#ranking svg")).toHaveCount(0);

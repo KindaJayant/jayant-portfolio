@@ -25,7 +25,7 @@ def nav(doc, code, cutoff):
     check(covered==set(months('2013-01',cutoff)),f'{code}: missing or incomplete month')
     return rows
 
-def bank(doc, cutoff):
+def bank(doc, cutoff, extras):
     period=doc['latest']
     check('2026-11'<=period<=cutoff and all(doc['months'][s]==period for s in ('remitter','beneficiary')), 'Stale or mixed bank periods')
     rows=[]
@@ -42,6 +42,13 @@ def bank(doc, cutoff):
     check(len(dates)==12 and dates==list(months(dates[0],period)), 'Invalid trend period')
     trend=[['bank',*dates]]
     names=list(csv.reader((ROOT/'second-attempt/trends.csv').read_text().splitlines()))[1:]
+    for extra in extras:
+        rem=extra['series']['upi_rem']
+        check(rem['cols'][:5]==['ym','vol','appr','bd','td'],'Unexpected remitter columns')
+        rates={r[0]:r[4] for r in rem['rows']}
+        check(len(rates)==len(rem['rows']) and all(d in rates for d in dates),'Incomplete bank history')
+        if not any(x['name']==extra['name'] for x in series['banks']):
+            series['banks'].append(dict(name=extra['name'],td=[rates[d] for d in dates]))
     for name,*_ in names:
         item,=[x for x in series['banks'] if x['name']==name]
         values=item['td'][-12:]
@@ -62,10 +69,11 @@ def run(out):
     today=dt.datetime.now(dt.timezone.utc).date()
     cutoff=(today.replace(day=1)-dt.timedelta(days=1)).isoformat()[:7]
     urls=[BANKS]+[f'https://api.mfapi.in/mf/{k}' for k in CODES]
+    urls += [f'https://payments.report/data/banks/{slug}.json' for slug in ('axis-bank','icici-bank','kotak-mahindra-bank')]
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
         snapshots=list(pool.map(fetch,urls))
     doc=snapshots[0][0]
-    rows,trend=bank(doc,cutoff)
+    rows,trend=bank(doc,cutoff,[x[0] for x in snapshots[-3:]])
     manifest={'as_of_utc':str(today),'bank_month':doc['latest'],'fund_month':cutoff,
         'non_balancing_rows':[[r[0],r[1],round(sum(r[3:]),2)] for r in rows if abs(sum(r[3:])-100)>.02],
         'source_sha256':dict(zip(urls,[x[1] for x in snapshots])),'fund_rows':{},'historical_changes':{}}
