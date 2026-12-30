@@ -744,3 +744,5 @@ aside {
     font-size: 13px;
   }
 }
+
+#app:empty { min-height: 78vh; }

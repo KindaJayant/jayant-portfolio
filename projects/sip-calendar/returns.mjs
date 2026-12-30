@@ -11,6 +11,23 @@ export function xirr(line, end, terminal) {
   if (balance(lo)>=0) throw Error("No finite return");
   while(balance(hi)<0 && hi<1e9) hi*=2;
   if(balance(hi)<0) throw Error("Return outside range");
+  // A bounded Newton step usually converges in a few passes. Fall back to
+  // bisection for large moves or an ill-conditioned slope.
+  let rate=0.08;
+  for(let j=0;j<10;j++){
+    let gap=-terminal, slope=0;
+    for(let i=0;i<years.length;i++){
+      const term=payments[i]*(1+rate)**years[i];
+      gap+=term;
+      slope+=term*years[i]/(1+rate);
+    }
+    if(Math.abs(gap)<terminal*1e-13) return rate;
+    if(gap>0) hi=rate;
+    else lo=rate;
+    const candidate=rate-gap/slope;
+    if(!(candidate>lo && candidate<hi)) break;
+    rate=candidate;
+  }
   for(let i=0;i<52;i++){
     const mid=(lo+hi)/2;
     if(balance(mid)<0) lo=mid;

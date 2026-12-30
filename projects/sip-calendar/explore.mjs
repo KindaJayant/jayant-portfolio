@@ -141,8 +141,8 @@ export function explore(data, codes) {
           " losses in " +
           total +
           " windows";
-        b.setAttribute("aria-label", b.title);
         b.textContent = loss ? ((100 * loss) / total).toFixed(1) + "%" : "0%";
+        b.setAttribute("aria-label", b.textContent + " · " + b.title);
         b.style.background = loss
           ? "rgba(216,109,62," +
             Math.min(0.64, 0.1 + (loss / total) * 1.8) +
