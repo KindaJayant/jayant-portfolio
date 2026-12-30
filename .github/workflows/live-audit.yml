@@ -17,7 +17,7 @@ jobs:
       - name: Measure production pages
         run: |
           mkdir reports
-          for path in home databridge incident-atlas evalforge desktop; do
+          for path in home sip-calendar indian-banking-observatory databridge incident-atlas evalforge desktop; do
             url=https://jayantsinghbisht.vercel.app/
             options=""
             case "$path" in
@@ -63,13 +63,18 @@ jobs:
               print('SAFARI',driver.capabilities['browserVersion'])
               for route, selector, button, expected in [
                  ('#ai-cost','#ai-cost[open]',None,'OpenRouter'),
-                 ('projects/databridge/','table','clean','230.20'),
+                 ('projects/sip-calendar/','#rateTable tbody tr',None,'XIRR'),
+                 ('projects/indian-banking-observatory/','#baseChart .baseRow',None,'Axis'),
+                 ('projects/databridge/','#advanced summary','clean','230.20'),
                  ('projects/incident-atlas/','table','ongoing','No rollback'),
                  ('projects/evalforge/','table','v1','Eligible')]:
                   driver.get('https://jayantsinghbisht.vercel.app/'+route)
                   wait=WebDriverWait(driver,15)
                   wait.until(lambda d:d.find_element(By.CSS_SELECTOR,selector).is_displayed())
-                  if button: driver.find_element(By.ID,button).click()
+                  if button=='clean': driver.find_element(By.CSS_SELECTOR,selector).click()
+                  if button:
+                      wait.until(lambda d: d.find_element(By.ID,button).is_displayed())
+                      driver.find_element(By.ID,button).click()
                   wait.until(lambda d:expected in d.find_element(By.TAG_NAME,'body').text)
                   assert driver.execute_script('return document.documentElement.scrollWidth <= innerWidth')
                   print('PASS',route)
