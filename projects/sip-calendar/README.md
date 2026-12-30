@@ -18,6 +18,6 @@ The dashboard uses 30,757 unique within-scheme dated observations over 167 month
 
 ### Annualised performance
 
-The returns panel solves the dated cash-flow equation using bisection with actual days / 365. A second calculation discounts the flows back to the first purchase and checks that net present value is within ₹0.001 of zero for every day-five window across nine funds and five horizons. Reference funds are investable proxies with their own fees and NAV calendars. Inflation is a user-selected scenario. Real return = (1 + XIRR) / (1 + inflation) − 1. Windows overlap and the benchmark comparison excludes ties from wins.
+The returns panel solves the dated cash-flow equation using bounded Newton steps with a bisection fallback with actual days / 365. A second calculation discounts the flows back to the first purchase and checks that net present value is within ₹0.001 of zero for every day-five window across nine funds and five horizons. Reference funds are investable proxies with their own fees and NAV calendars. Inflation is a user-selected scenario. Real return = (1 + XIRR) / (1 + inflation) − 1. Windows overlap and the benchmark comparison excludes ties from wins.
 
 Run `node test.mjs` to reproduce the checks.
