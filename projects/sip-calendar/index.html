@@ -4,6 +4,7 @@
     <link rel="icon" href="/img/jayant.jpg" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href="../dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>The SIP Calendar | Jayant Singh Bisht</title>
     <meta
       name="description"
@@ -118,6 +119,16 @@
             >
           </div>
           <div id="riskRows"></div>
+          <h3>Did losses cluster around the same downturn?</h3>
+          <p class="fine">Each bar is one starting month, earliest first. Height shows total gain above the line or loss below it, relative to contributions. Tap a bar or choose a month.</p>
+          <div class="controls">
+            <label>Fund<select id="cohortFund"></select></label>
+            <label>Start month<select id="cohortDate"></select></label>
+            <button id="cohortWorst">Worst start</button>
+          </div>
+          <div id="cohortGraph" style="cursor:crosshair"></div>
+          <strong id="cohortResult" aria-live="polite"></strong>
+          <p id="cohortRun"></p>
           <h3>Does a longer horizon change the picture?</h3>
           <p id="contrast"></p>
           <p class="fine">

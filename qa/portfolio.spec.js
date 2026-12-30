@@ -329,6 +329,12 @@ test("SIP history, skipped cash, broker queues and filing checks", async ({
   await expect(page.locator("#wealth svg")).toBeVisible();
   await page.locator("#riskSpan").selectOption("12");
   await expect(page.locator("#sample")).toContainText("156 overlapping");
+  await page.locator("#cohortFund").selectOption("119132");
+  await expect(page.locator("#cohortDate option")).toHaveCount(156);
+  await page.locator("#cohortDate").selectOption("0");
+  await expect(page.locator("#cohortResult")).toContainText("2013-01 → 2013-12");
+  await page.locator("#cohortWorst").click();
+  await expect(page.locator("#cohortResult")).toContainText("1,20,000");
   await page.goto("/projects/indian-banking-observatory/#brokers");
   await expect(page.locator("#brokerDesc")).toContainText("634 received");
   await page.locator("#brokerTotals button").nth(2).click();

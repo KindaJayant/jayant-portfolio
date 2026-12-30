@@ -1,3 +1,4 @@
+import {drawCohorts} from "./cohorts.mjs";
 import {compareRates} from "./performance.mjs";
 import { plan, history } from "./compare.mjs";
 import { funds, days, median } from "./model.mjs";
@@ -158,6 +159,7 @@ export function explore(data, codes) {
       }
     }
   }
+  options("cohortFund", entries, 118778);
   function risk() {
     horizons();
     const h = num("riskSpan");
@@ -165,12 +167,15 @@ export function explore(data, codes) {
       const { samples, wins } = history(data[k], h, day, amount);
       return {
         k,
-        worst: samples[0],
+        samples, worst: samples[0],
         mid: median(samples.map((s) => s.gain)),
         loss: samples.length - wins,
         total: samples.length,
       };
     });
+    const update = () => drawCohorts(result.find(r => r.k === num("cohortFund")).samples, amount, h);
+    $("cohortFund").onchange = update;
+    update();
     result.sort(
       [
         (a, b) => a.loss - b.loss || b.worst.gain - a.worst.gain,

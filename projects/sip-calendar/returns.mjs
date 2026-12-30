@@ -1,7 +1,8 @@
 // Compounding each deposit to the final valuation date gives the same
 // root as discounting every dated cash flow to the first deposit.
 export function xirr(line, end, terminal) {
-  const years = line.map(({date}) => (Date.parse(end)-Date.parse(date))/31536000000);
+  const terminalDate = Date.parse(end);
+  const years = line.map(({date}) => (terminalDate-Date.parse(date))/31536000000);
   const payments = line.map(({paid}, i) => paid-(line[i-1]?.paid || 0));
   if (!(terminal>0) || !years.some(y=>y>0) || years.some(y=>!Number.isFinite(y)||y<0) || payments.some(v=>!(v>0))) throw Error("Invalid cash flow");
   function balance(rate) {
