@@ -321,7 +321,10 @@ export function explore(data, codes) {
         }),
       ]),
     ];
-    $("audit").innerHTML =
+    const ledger = $("audit").closest("details");
+    ledger.ontoggle = () => {
+      if (!ledger.open) return;
+      $("audit").innerHTML =
       "<table>" +
       cache
         .map(
@@ -337,6 +340,9 @@ export function explore(data, codes) {
         )
         .join("") +
       "</table>";
+    };
+    if (ledger.open) ledger.ontoggle();
+    else $("audit").replaceChildren();
     const updateRates=()=>compareRates(data,picks,start,n,day);
     $("reference").onchange=$("inflation").onchange=updateRates;
     updateRates();
