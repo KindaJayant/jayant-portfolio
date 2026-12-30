@@ -34,7 +34,7 @@ Run `node render.mjs` here after updating the bank snapshot to regenerate the op
 
 ### Does one unusual month change the comparison?
 
-Pair each bank with the other in the same calendar month. Count lower technical declines and ties separately. Remove one month at a time and check the sign of the median paired difference across all twelve omissions. This checks sensitivity to a single month. Rounded published rates can conceal small differences and the twelve months do not establish future performance.
+Pair each bank with the other in the same calendar month. Count lower technical declines and ties separately. Remove one month at a time and check the sign of the difference between the two bank medians across all twelve omissions. This checks sensitivity to a single month. Rounded published rates can conceal small differences and the twelve months do not establish future performance.
 
 ```mermaid
 flowchart LR
