@@ -254,10 +254,13 @@ try {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
+  const yieldUI = () => globalThis.scheduler?.yield?.() ?? new Promise(resolve => setTimeout(resolve, 0));
+  await yieldUI();
   explore(data, codes);
+  $("loading").hidden = true;
+  await yieldUI();
   $("lab").hidden = false;
   render();
-  $("loading").hidden = true;
   // The browser tries to resolve these fragments while the explorer is hidden.
   if (["#growth","#reliability","#pause","#timing","#methods"].includes(location.hash) && scrollY === 0) {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -265,6 +268,7 @@ try {
   new ResizeObserver(chart).observe($("plot"));
 } catch (e) {
   $("lab").hidden = true;
+  $("loading").hidden = false;
   $("loading").textContent =
     "The chart data could not load. Reload or use the source files below.";
   console.error(e);

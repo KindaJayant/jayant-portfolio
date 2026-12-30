@@ -47,6 +47,10 @@
         ><a href="#pause">Pauses</a><a href="#timing">Debit date</a
         ><a href="#methods">Sources</a>
       </nav>
+      <div id="loading" role="status">
+        <p>Reading daily prices for nine funds…</p>
+        <div aria-hidden="true"></div>
+      </div>
       <div id="explorer" hidden>
         <div id="growth" class="workspace">
           <div class="controls">
@@ -289,7 +293,7 @@
           <button id="export">Download selected runs ↓ CSV</button>
         </section>
       </div>
-      <p id="loading">Reading the daily NAV files…</p>
+
       <section>
         <small>03 &nbsp; / &nbsp; Product decision</small>
         <h2>Leave the “best date” badge out.</h2>
