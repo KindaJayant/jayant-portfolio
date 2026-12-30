@@ -25,7 +25,11 @@ export function parse(text) {
   return [...months].map(([month, rows], i) => {
     if (month !== new Date(Date.UTC(2013, i, 1)).toISOString().slice(0, 7))
       throw Error("Missing month");
-    const buys = days.map((d) => rows.find((r) => +r.date.slice(-2) >= d));
+    let cursor = 0;
+    const buys = days.map((d) => {
+      while (cursor < rows.length && +rows[cursor].date.slice(-2) < d) cursor++;
+      return rows[cursor];
+    });
     if (buys.some((v) => !v)) throw Error(month);
     return { month, buys, end: rows.at(-1) };
   });

@@ -59,7 +59,8 @@ function tabs(id, f) {
         f(i);
       }),
   );
-  buttons[0].click();
+  // The opening ranking is already rendered by render.mjs.
+  if (id !== "use") buttons[0].click();
 }
 tabs("use", view);
 function compare() {
@@ -148,6 +149,9 @@ $("escalations").innerHTML = banks
     return `<div><span>${d.short}</span><span>${fmt(a)} → ${fmt(b)}</span><b style="color:var(--${a > b ? "ink" : "second"})">${b > a ? "+" : ""}${Math.round(100 * (b / a - 1))}%</b></div>`;
   })
   .join("");
+$("themes").textContent = [...$("topic").options].slice(1)
+  .map(o => o.value + " · " + voices.filter(v => v[0] === o.value).length)
+  .join("   /   ") + ". These counts describe the selected sources. Reports may cover the same outage.";
 function stories() {
   const items = voices.filter(
     (r) => !$("topic").selectedIndex || r[0] === $("topic").value,

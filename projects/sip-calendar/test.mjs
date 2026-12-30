@@ -35,6 +35,14 @@ for (const k of Object.keys(funds)) {
     const r = history(data, h, 5, 5000),
       a = plan(data, 167 - h, h, 5, 5000),
       b = plan(data, 167 - h, h, 5, 5000, 2, 3);
+    for (const day of [1, 5, 25]) {
+      const actual = history(data, h, day, 5000).samples;
+      const expected = Array.from({length: 168 - h}, (_, i) => {
+        const p = plan(data, i, h, day, 5000);
+        return p.value / p.paid - 1;
+      }).sort((x,y) => x-y);
+      actual.forEach(({gain}, i) => assert.ok(Math.abs(gain - expected[i]) < 1e-11));
+    }
     assert.equal(r.samples.length, 168 - h);
     assert.equal(a.paid - b.paid, 15000);
     assert.ok(
