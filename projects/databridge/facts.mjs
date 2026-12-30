@@ -39,15 +39,17 @@ export const examples = [
   "Infosys | FY26 | Revenue | 178650 | crore",
 ];
 export function check(line) {
-  const parts = line.split("|").map((x) => x.trim());
-  const [company, period, metric, raw, unit] = parts;
+  const parts = line.split("|").map((x) => x.trim().toLowerCase());
+  const [company, period, metric, grouped, unit] = parts;
+  const raw = grouped?.replaceAll(",", "");
   const invalid = {
     label: "Review",
     reason:
-      "Use five fields, a positive number without commas and INR crore or million.",
+      "Use five fields, a positive amount and INR crore or million.",
   };
   if (
     parts.length !== 5 ||
+    !/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/.test(grouped) ||
     !/^\d{1,10}(\.\d{1,4})?$/.test(raw) ||
     +raw <= 0 ||
     !["crore", "million"].includes(unit)
@@ -55,7 +57,7 @@ export function check(line) {
     return invalid;
   const value = Number(raw) / (unit === "million" ? 10 : 1);
   const fact = facts.find(
-    (f) => f.company === company && f.period === period && f.metric === metric,
+    (f) => f.company.toLowerCase() === company && f.period.toLowerCase() === period && f.metric.toLowerCase() === metric,
   );
   if (!fact)
     return {

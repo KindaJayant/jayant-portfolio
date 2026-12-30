@@ -1,18 +1,45 @@
+// Parse records once for header mapping, validation and the preview table.
+export function records(input) {
+  if (typeof input !== "string" || input.length > 50000) throw Error("CSV too large");
+  const rows = [], text = input.trim();
+  let row = [], field = "", quoted = false, closed = false;
+  for (let i = 0; i <= text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === undefined) throw Error("Unclosed CSV quote");
+      if (c !== '"') field += c;
+      else if (text[i+1] === '"') { field += c; i++; }
+      else { quoted = false; closed = true; }
+    } else if (c === "," || c === "\n" || c === "\r" || c === undefined) {
+      row.push(field.trim());
+      field = "";
+      closed = false;
+      if (c !== ",") {
+        rows.push(row);
+        row = [];
+        if (c === "\r" && text[i+1] === "\n") i++;
+      }
+    } else if (closed) throw Error("Unexpected character after closing quote");
+    else if (c === '"') {
+      if (field) throw Error("Unexpected CSV quote");
+      quoted = true;
+    } else field += c;
+  }
+  return rows;
+}
 const validId = (x) => typeof x === "string" && /^[a-z0-9_-]{1,40}$/i.test(x);
 export function analyze({ csv, columns = [0, 1, 2], ledger = [] }) {
   if (
     typeof csv !== "string" ||
     csv.length > 50000 ||
-    csv.includes('"') ||
     !Array.isArray(columns) ||
     columns.length !== 3 ||
     new Set(columns).size !== 3 ||
     !Array.isArray(ledger) ||
     ledger.length > 5000
   )
-    throw Error("Use an unquoted CSV up to 50 KB and three distinct columns.");
-  const [head, ...lines] = csv.trim().split(/\r?\n/);
-  const names = head.split(",").map((x) => x.trim());
+    throw Error("Use a CSV up to 50 KB and three distinct columns.");
+  const [names, ...lines] = records(csv);
   if (
     names.some((x) => !x) ||
     new Set(names).size !== names.length ||
@@ -39,8 +66,7 @@ export function analyze({ csv, columns = [0, 1, 2], ledger = [] }) {
   const additions = [],
     errors = [],
     replays = [];
-  lines.forEach((line, i) => {
-    const cells = line.split(",").map((x) => x.trim());
+  lines.forEach((cells, i) => {
     const [id, customer, amount] = columns.map((k) => cells[k]);
     function fail(msg) {
       errors.push([i + 2, id || "—", msg]);

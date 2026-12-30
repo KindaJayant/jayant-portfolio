@@ -312,7 +312,7 @@ strong { color: var(--ink); font-weight: 500; }
 
 /* Reading and role-specific CV */
 .content, .card > *, .block { min-width: 0; overflow-wrap: anywhere; }
-.study, #resume { scroll-margin-top: 76px; }
+.study, #indicator-access, #resume { scroll-margin-top: 76px; }
 summary { cursor: pointer; }
 .study summary { list-style: none; }
 .study summary::-webkit-details-marker { display: none; }

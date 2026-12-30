@@ -456,13 +456,23 @@
     <script>
       function openStudy() {
         const target = document.getElementById(location.hash.slice(1));
-        if (target && target.matches('details.study')) {
-          target.open = true;
+        const study = target?.closest("details.study");
+        if (study) {
+          study.open = true;
           target.scrollIntoView();
         }
       }
       window.addEventListener("hashchange", openStudy);
       openStudy();
+      for (const study of document.querySelectorAll("details.study[id]")) {
+        study.querySelector("summary").addEventListener("click", () => {
+          requestAnimationFrame(() => {
+            const target = document.getElementById(location.hash.slice(1));
+            if (study.open) history.replaceState(null, "", "#" + study.id);
+            else if (target && study.contains(target)) history.replaceState(null, "", "#work");
+          });
+        });
+      }
     </script>
   </body>
 </html>
