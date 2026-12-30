@@ -493,3 +493,12 @@ th {
 }
 #pointLabel {display:flex;align-items:center;gap:8px;width:fit-content;font-size:13px}
 #pointLabel:before {content:"";width:24px;border-top:2px dashed #bcc4cd}
+#rateTable :is(th,td):first-child{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:110px}
+#rateRange{max-width:860px;font-size:14px}
+#rateRange>div{display:flex;justify-content:space-between;gap:8px}
+#rateRange .band{position:relative;height:6px;background:#272d36;margin:12px 5px}
+.band i,.band strong,.band em{position:absolute}
+.band i{height:100%;background:#44877d;border-radius:5px}
+.band strong{width:12px;height:12px;transform:translate(-50%,-3px);background:var(--sea);border-radius:50%}
+.band em{height:16px;top:-5px;border-left:1px solid white}
+#rateRange .band+div{color:var(--fog);margin-bottom:22px;font-size:13px}

@@ -527,3 +527,10 @@ article strong {
     gap: 12%;
   }
 }
+#base{margin-top:28px;scroll-margin-top:108px}
+#base label{display:block;max-width:390px;margin:22px 0}
+.baseRow{display:grid;grid-template-columns:76px 1fr 61px;align-items:center;gap:4px 8px;margin:14px 0}
+.baseRow strong{text-align:right}
+.baseRow small{grid-column:2/-1;color:var(--muted);font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
+.baseTrack{background:#303642}
+.baseTrack i{display:block;background:var(--ink);height:8px}

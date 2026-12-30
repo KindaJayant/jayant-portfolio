@@ -15,3 +15,9 @@ At 36 months versus day 5, the UTI Nifty 50 pick wins 38 of 96 windows, HDFC Gol
 ## Fund comparison
 
 The dashboard uses 30,757 unique within-scheme dated observations over 167 months. It compares a common investment window, rolling nominal loss counts and monthly closing NAV drawdown. Skipped contributions stay in zero-interest cash. Run test.mjs to reproduce all five horizons and check that changing the instalment does not change the loss frequency.
+
+### Annualised performance
+
+The returns panel solves the dated cash-flow equation using bisection with actual days / 365. A second calculation discounts the flows back to the first purchase and checks that net present value is within ₹0.001 of zero for every day-five window across nine funds and five horizons. Reference funds are investable proxies with their own fees and NAV calendars. Inflation is a user-selected scenario. Real return = (1 + XIRR) / (1 + inflation) − 1. Windows overlap and the benchmark comparison excludes ties from wins.
+
+Run `node test.mjs` to reproduce the checks.

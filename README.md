@@ -12,8 +12,8 @@ Check direct article links, tab order, focus, theme, zoom, mobile widths, print 
 
 ## Featured projects
 
-- [Indian Banking Observatory](projects/indian-banking-observatory/) compares bank reliability by payment use case.
-- [The SIP Calendar](projects/sip-calendar/) tests a date recommendation against future NAVs across four Indian funds.
+- [Indian Banking Observatory](projects/indian-banking-observatory/) compares banks by payment task. [Switch between volume and cases per million customers](https://jayantsinghbisht.vercel.app/projects/indian-banking-observatory/#base) for the five banks with matched FY26 figures.
+- [The SIP Calendar](projects/sip-calendar/) compares nine funds using 30,757 daily NAVs. [Check annualised returns, reference funds and inflation scenarios](https://jayantsinghbisht.vercel.app/projects/sip-calendar/#reliability).
 
 The portfolio also serves three browser demos at /projects/ with matching stateless POST functions under /api/. Each repository has a standalone Node server, input fixture and regression tests. DataBridge stores its demo ledger in local browser storage. Incident Atlas and EvalForge keep edits in memory.
 

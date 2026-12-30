@@ -184,9 +184,20 @@
           <h3>Did customers actually use the thread?</h3>
           <p>I checked who reopened each ticket. Staff can reopen a case before replying, so counting every reopening would overstate customer use. The event history confirmed that customers replied after closure and brought their cases back into the queue.</p>
           <p>The old form had no equivalent action. A before-and-after comparison would make the new workflow look worse simply because it records a problem the old one hid.</p>
-          <h3>What counts as a fix?</h3>
-          <p>Suppose a customer reports missing holdings. An agent sends an import guide and closes the ticket. If the customer replies that the holdings still look wrong, the team has evidence the first answer fell short. Silence is harder to interpret.</p>
-          <p>I would sample import cases and check for a successful import or customer confirmation within seven days. I’d report cases without either signal separately and review repeat contacts alongside time to first human reply.</p>
+          <h3 id="indicator-access">“I can’t see my indicator.” Where did setup fail?</h3>
+          <p>A missing chart indicator sounds like one support issue. It leaves the team with three different jobs. The customer may be signed into the wrong account, waiting for access, or struggling to find a script they already have.</p>
+          <p><a href="https://www.tradingview.com/support/solutions/43000653372-why-i-do-not-have-an-invite-only-scripts-tab-in-my-indicators-library/">TradingView’s documentation</a> explains why a generic walkthrough can fail. The invite-only tab appears after the account receives access to a script. Seeing the tab still doesn’t prove the requested script is available.</p>
+          <figure class="evidence">
+            <figcaption>Proposed setup check for first-time users</figcaption>
+            <dl>
+              <dt>Account</dt><dd>Ask users to compare their signed-in username with the one used for setup. Offer a correction path if they differ.</dd>
+              <dt>Access</dt><dd>Right account, missing script? Route the case to an access check. Keep the original conversation attached.</dd>
+              <dt>Discovery</dt><dd>If the script is listed, show how to add it to the chart. Ask whether it appeared.</dd>
+            </dl>
+          </figure>
+          <h3>How I’d decide whether to ship it</h3>
+          <p>First I’d label a sample of tickets by the step that failed. A mention of the indicator doesn’t establish an access problem. I’d keep unrelated questions and ambiguous reports separate.</p>
+          <p>Then I’d randomise first-time setup users between the existing guide and the setup check. Ask both groups the same question after 24 hours. Compare confirmed chart setups per assigned user, report nonresponses separately and track repeat contacts within seven days. If tickets fall while more people leave setup unfinished, I’d keep the existing guide.</p>
           <p><a href="#work">All studies ↑</a></p>
         </div></details>
 <details class="study" id="stock-scoring"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="14" y="12" width="132" height="22" rx="5"/><text x="136" y="27" text-anchor="end" font-size="11">10</text><rect class="mute" x="22" y="20" width="56" height="6" rx="3"/><rect class="tile" x="14" y="39" width="132" height="22" rx="5"/><text x="136" y="54" text-anchor="end" font-size="11">5</text><rect class="mute" x="22" y="47" width="44" height="6" rx="3"/><rect class="acc" x="14" y="66" width="132" height="22" rx="5"/><text class="on-acc" x="136" y="81" text-anchor="end" font-size="12">✓</text><rect class="dot" x="22" y="74" width="66" height="6" rx="3"/></svg></div><div><h3>When is a stock score too old to reuse? <span class="arrow" aria-hidden="true">↓</span></h3><p>I wrote rules for reusing stock research. In a separate historical test, the model could sometimes identify companies even after I removed their names.</p><ul class="chips"><li>System design</li><li>Scoring</li></ul></div></summary><div class="story">
@@ -253,12 +264,14 @@
             I held back documents where the date did not establish availability.
           </p>
           <p>
-            Even after masking names, the model sometimes guessed the issuer
-            from the remaining clues. That matters because it might also recall
-            what happened next. I treated the exercise as a check on the
-            evaluation design. It could not establish predictive accuracy or
-            the cost of a full scoring run.
+            I separated two tests. Could the model extract and calculate the right figures? Could it identify the issuer from the figures alone? I checked the same company examples with precise and coarser clues. The numerical checks passed, but the model still identified issuers in both versions.
           </p>
+          <figure class="evidence">
+            <figcaption>Decision from the initial masking experiment</figcaption>
+            <dl><dt>Keep</dt><dd>Use the arithmetic checks to catch extraction errors.</dd>
+            <dt>Hold</dt><dd>Withhold claims about forecasting. Recognising an issuer creates a route to future knowledge, even if it doesn’t prove the model used it.</dd>
+            <dt>Retest</dt><dd>Use fresh companies for the next identity test. Reusing the examples that shaped the masking rules would make the result harder to trust.</dd></dl>
+          </figure>
           <h3>What I would test next</h3>
           <p>
             Freeze the ranking before looking at subsequent fundamentals.

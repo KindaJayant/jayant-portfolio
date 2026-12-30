@@ -347,3 +347,28 @@ $("brokerCsv").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 };
+
+// FY26 flows divided by rounded March-end stocks, not customer probabilities.
+const denominators = [
+  ["SBI",530,"https://nsearchives.nseindia.com/annual_reports/AR_29279_SBIN_2025_2026_A_22551017_26052026223038.pdf#page=7"],
+  ["HDFC",100.6,"https://www.sec.gov/Archives/edgar/data/1144967/000119312526322004/d88195d20f.htm"],
+  ["Axis",54,"https://www.axis.bank.in/about-us/corporate-profile"],
+  ["PNB",185.3,"https://pnb.bank.in/downloadprocess.aspx?fid=zacSfEB%2BU3AXx5zzlTC0Ag%3D%3D#page=107"],
+  ["Kotak",52,"https://www.kotak.bank.in/content/dam/Kotak/investor-relation/Financial-Result/QuarterlyReport/FY-2026/q4/PressRelease/Q4FY26_Press-Release.pdf#page=2"],
+].map(([name,base,source])=>{
+  const count=banks.find(b=>b.short===name).complaints[1];
+  return {name,base,source,count,rate:count/base};
+});
+function adjusted() {
+  const key=$("scaleBy").value;
+  const ordered=[...denominators].sort((a,b)=>b[key]-a[key]);
+  $("baseChart").innerHTML=ordered.map(b=>`
+    <div class="baseRow">
+      <a href="${b.source}" aria-label="${b.name} customer source">${b.name} ↗</a>
+      <span class="baseTrack"><i style="width:${100*b[key]/ordered[0][key]}%"></i></span>
+      <strong>${Math.round(b[key]).toLocaleString('en-IN')}</strong>
+      <small>${b.count.toLocaleString("en-IN")} escalations · ${b.base}m${["PNB","HDFC"].includes(b.name)?"+":""} customers</small>
+    </div>`).join("");
+}
+$("scaleBy").onchange=adjusted;
+adjusted();

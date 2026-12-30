@@ -41,7 +41,7 @@
         </p>
       </div>
       <nav class="chapters" aria-label="Study sections">
-        <a href="#growth">Growth</a><a href="#reliability">Consistency</a
+        <a href="#growth">Growth</a><a href="#reliability">Returns &amp; risk</a
         ><a href="#pause">Pauses</a><a href="#timing">Debit date</a
         ><a href="#methods">Sources</a>
       </nav>
@@ -88,6 +88,21 @@
           </div>
         </div>
         <section id="reliability">
+          <small>Returns / Same monthly deposits</small>
+          <h2>Did the fund beat a simpler alternative?</h2>
+          <p>Use a Nifty 50 index fund as a comparison for Indian equities, or SBI Gilt for government debt. Gold, debt and small caps carry different risks. Beating the reference alone doesn’t make a fund a better fit.</p>
+          <div class="controls">
+            <label>Reference fund<select id="reference"><option value="120716">UTI Nifty 50</option><option value="119063">HDFC Nifty 50</option><option value="119707">SBI Gilt</option></select></label>
+            <label>Assumed annual inflation<select id="inflation"><option value="0">0%</option><option value="2">2%</option><option value="4" selected>4%</option><option value="6">6%</option><option value="8">8%</option></select></label>
+          </div>
+          <p id="rateText" aria-live="polite"></p>
+          <div class="scroll" id="rateTable" role="region" aria-label="Annualised returns" tabindex="0"></div>
+          <p class="fine">XIRR is the annual rate earned on dated payments. Real XIRR adjusts that rate for the assumed inflation above. The difference is in percentage points (pp). Swipe the table to see all columns.</p>
+          <h3>How much did the starting month matter?</h3>
+          <p>Each line spans the worst to best inflation-adjusted annual return over the full archive. The dot marks the median. The vertical tick marks zero.</p>
+          <div id="rateRange"></div>
+          <details><summary>Calculation and limitations</summary><p>Each contribution compounds from its purchase date to the last published NAV date of the final month, using actual days divided by 365. I solve for the rate that reproduces the ending value. Real return = (1 + XIRR) / (1 + assumed inflation) − 1. Inflation is a scenario, not measured historical CPI. Reference funds use their own published NAVs and trading dates. Ties count as neither wins nor losses. Overlapping periods are correlated. One-year plans annualise less than a full year of exposure.</p><a href="https://support.microsoft.com/en-us/excel/functions/xirr-function">XIRR convention ↗</a></details>
+        
           <small>Risk &nbsp; / &nbsp; All nine funds</small>
           <h2>How often did a SIP finish in the red?</h2>
           <p id="sample"></p>
