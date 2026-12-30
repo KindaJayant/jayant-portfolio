@@ -57,15 +57,16 @@
   <main id="main" class="content">
     <section id="about" class="block about" aria-label="About" data-stagger>
       <h2 class="block-title">About</h2>
-      <p data-reveal>I work on AI equity research for Indian investors at <a href="https://superinvesting.ai">SuperInvesting</a>. I started by testing seven research agents. When a single question could trigger seven drafts, I proposed a simpler design and led launch testing.</p>
-      <p data-reveal><a href="#ai-cost">Blended cost per million tokens fell 84.5% ↘</a> across our shared OpenRouter workspace from September to November 2026. Changes in usage and model mix also affect that comparison.</p>
+      <p data-reveal>I build AI research tools for Indian investors at <a href="https://superinvesting.ai">SuperInvesting</a>. I started by testing seven agents and tracing errors back to the handoffs between them.</p>
+      <p data-reveal>When one question could trigger seven drafts, I proposed <a href="#ai-cost">a single writer</a> and led launch testing. I also redesigned <a href="#help-support">how customers get help</a> when an answer leaves their problem unresolved.</p>
       <p data-reveal><a id="resume" href="/Jayant_Singh_Bisht_Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a></p>
-      <div class="stats" data-reveal><div class="stat"><strong class="num">350+</strong><span>Promptfoo test cases</span></div>
-<div class="stat"><strong class="num">7</strong><span>Research agents tested</span></div>
-<div class="stat"><strong class="num">5</strong><span>Systems compared in AFIB</span></div>
-<div class="stat"><strong class="num">95+</strong><span>Equity research questions</span></div>
-</div></section>
-<section class="block" id="work" aria-label="Case studies"><h2 class="block-title">Case studies</h2><details class="study" id="ai-cost"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100"><path class="line" d="M34 8 L80 50"/><circle class="mute" cx="28" cy="8" r="4"/><path class="line" d="M34 22 L80 50"/><circle class="mute" cx="28" cy="22" r="4"/><path class="line" d="M34 36 L80 50"/><circle class="mute" cx="28" cy="36" r="4"/><path class="line" d="M34 50 L80 50"/><circle class="mute" cx="28" cy="50" r="4"/><path class="line" d="M34 64 L80 50"/><circle class="mute" cx="28" cy="64" r="4"/><path class="line" d="M34 78 L80 50"/><circle class="mute" cx="28" cy="78" r="4"/><path class="line" d="M34 92 L80 50"/><circle class="mute" cx="28" cy="92" r="4"/><path class="line-acc" d="M80 50H130m-9 -9 9 9-9 9"/><circle class="acc" cx="80" cy="50" r="11"/></svg></div><div><h3>AI costs fell 84.5% per million tokens <span class="arrow" aria-hidden="true">↓</span></h3><p>Across our shared OpenRouter workspace, monthly spend fell 92.6% from September to November. I proposed a simpler chat architecture and led launch testing in October.</p><ul class="chips"><li>AI costs</li><li>Architecture</li></ul></div></summary><div class="story">
+      <div class="stats" data-reveal>
+        <a class="stat" href="#ai-cost"><strong class="num">84.5% ↓</strong><span>Shared AI cost per million tokens · Sep–Nov 2026</span></a>
+        <a class="stat" href="#evaluation"><strong class="num">350+</strong><span>Promptfoo tests across seven agents</span></a>
+        <a class="stat" href="#evaluation"><strong class="num">8.96/10</strong><span>Factual accuracy in our AFIB study</span></a>
+        <a class="stat" href="https://arxiv.org/abs/2603.08704"><strong class="num">95+</strong><span>Questions across five systems ↗</span></a>
+      </div></section>
+<section class="block" id="work" aria-label="Case studies"><h2 class="block-title">Case studies</h2><details class="study" id="ai-cost"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100"><path class="line" d="M34 8 L80 50"/><circle class="mute" cx="28" cy="8" r="4"/><path class="line" d="M34 22 L80 50"/><circle class="mute" cx="28" cy="22" r="4"/><path class="line" d="M34 36 L80 50"/><circle class="mute" cx="28" cy="36" r="4"/><path class="line" d="M34 50 L80 50"/><circle class="mute" cx="28" cy="50" r="4"/><path class="line" d="M34 64 L80 50"/><circle class="mute" cx="28" cy="64" r="4"/><path class="line" d="M34 78 L80 50"/><circle class="mute" cx="28" cy="78" r="4"/><path class="line" d="M34 92 L80 50"/><circle class="mute" cx="28" cy="92" r="4"/><path class="line-acc" d="M80 50H130m-9 -9 9 9-9 9"/><circle class="acc" cx="80" cy="50" r="11"/></svg></div><div><h3>From seven drafts to one writer <span class="arrow" aria-hidden="true">↓</span></h3><p>We moved to one writer. A week after launch, we had to fix a new problem. The assistant sometimes stopped looking for evidence too soon.</p><ul class="chips"><li>AI costs</li><li>Architecture</li></ul></div></summary><div class="story">
           <p>
             <b
               >I investigated why chat answers cost so much, proposed a simpler
@@ -111,7 +112,7 @@
             <div>September baseline <strong>100</strong></div><i class="baseline"></i>
             <div>November cost per million tokens <strong>15.5</strong></div><i class="rate"></i>
             <div>November spend <strong>7.4</strong></div><i class="spend"></i>
-            <small>Each measure starts at its own September value. The wider fall in spend means token volume also fell.</small>
+            <small>Each measure starts at its own September value. Dividing 7.4 by 15.5 puts November token volume at roughly 48% of September’s. Both inputs are rounded.</small>
           </figure>
           <h3>What changed in AI spending</h3>
           <p>
@@ -180,23 +181,15 @@
             <a href="/img/help-centre.webp"><img src="/img/help-centre.webp" loading="lazy" alt="Portfolio import help with broker instructions and an English or Hindi video"></a>
             <figcaption>Portfolio import help. The investor can switch languages or open My Tickets from the same screen.</figcaption>
           </figure>
-          <h3>The evidence I trust</h3>
-          <p>
-            The event history distinguishes customer replies that reopen a
-            thread from staff actions. I saw customers reopen existing threads. A reopening alone cannot tell me whether the original answer was good. The old system could not
-            record the same behaviour, so the two reopen rates would be
-            incomparable.
-          </p>
-          <h3>The next test</h3>
-          <p>
-            I would pair first human response time with the share of problems
-            that recur within seven days. For a portfolio help page, I would
-            check whether the customer completed the import afterward. Someone
-            who left without creating a ticket may have given up.
-          </p>
+          <h3>Did customers actually use the thread?</h3>
+          <p>I checked who reopened each ticket. Staff can reopen a case before replying, so counting every reopening would overstate customer use. The event history confirmed that customers replied after closure and brought their cases back into the queue.</p>
+          <p>The old form had no equivalent action. A before-and-after comparison would make the new workflow look worse simply because it records a problem the old one hid.</p>
+          <h3>What counts as a fix?</h3>
+          <p>Suppose a customer reports missing holdings. An agent sends an import guide and closes the ticket. If the customer replies that the holdings still look wrong, the team has evidence the first answer fell short. Silence is harder to interpret.</p>
+          <p>I would sample import cases and check for a successful import or customer confirmation within seven days. I’d report cases without either signal separately and review repeat contacts alongside time to first human reply.</p>
           <p><a href="#work">All studies ↑</a></p>
         </div></details>
-<details class="study" id="stock-scoring"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="14" y="12" width="132" height="22" rx="5"/><text x="136" y="27" text-anchor="end" font-size="11">10</text><rect class="mute" x="22" y="20" width="56" height="6" rx="3"/><rect class="tile" x="14" y="39" width="132" height="22" rx="5"/><text x="136" y="54" text-anchor="end" font-size="11">5</text><rect class="mute" x="22" y="47" width="44" height="6" rx="3"/><rect class="acc" x="14" y="66" width="132" height="22" rx="5"/><text class="on-acc" x="136" y="81" text-anchor="end" font-size="12">✓</text><rect class="dot" x="22" y="74" width="66" height="6" rx="3"/></svg></div><div><h3>When is a stock score too old to reuse? <span class="arrow" aria-hidden="true">↓</span></h3><p>I defined how SCOPE could reuse earlier research and invalidate a score when new evidence arrived.</p><ul class="chips"><li>System design</li><li>Scoring</li></ul></div></summary><div class="story">
+<details class="study" id="stock-scoring"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="14" y="12" width="132" height="22" rx="5"/><text x="136" y="27" text-anchor="end" font-size="11">10</text><rect class="mute" x="22" y="20" width="56" height="6" rx="3"/><rect class="tile" x="14" y="39" width="132" height="22" rx="5"/><text x="136" y="54" text-anchor="end" font-size="11">5</text><rect class="mute" x="22" y="47" width="44" height="6" rx="3"/><rect class="acc" x="14" y="66" width="132" height="22" rx="5"/><text class="on-acc" x="136" y="81" text-anchor="end" font-size="12">✓</text><rect class="dot" x="22" y="74" width="66" height="6" rx="3"/></svg></div><div><h3>When is a stock score too old to reuse? <span class="arrow" aria-hidden="true">↓</span></h3><p>I wrote rules for reusing stock research. In a separate historical test, the model could sometimes identify companies even after I removed their names.</p><ul class="chips"><li>System design</li><li>Scoring</li></ul></div></summary><div class="story">
           <p>
             <b
               >I defined requirements for SCOPE, an internal stock-scoring
@@ -305,7 +298,7 @@
             <dl><dt>Requested</dt><dd>Reliance Industries</dd><dt>Retrieved</dt><dd>Reliance Power</dd>
             <dt>Decision</dt><dd>Block the report. Retrieve evidence for the requested issuer or return an explicit error.</dd></dl>
           </figure>
-          <h3>How I would gate that case</h3>
+          <h3>How to block a wrong-company answer</h3>
           <p>
             Resolve the company first. Reject evidence for a different
             identifier. Require the fiscal period, units and source for each
@@ -316,8 +309,7 @@
           <h3>What we measured in AFIB</h3>
           <p>
             The March 2026 preprint compared five systems across more than 95
-            questions. SuperInvesting scored 8.96 out of 10 on factual accuracy
-            within that benchmark. I worked on the product being evaluated. The
+            questions. SuperInvesting averaged 8.96/10 for factual accuracy and 56.65/70 for analytical completeness. A correct figure can still leave out part of the requested analysis. I worked on the product being evaluated. The
             score depends on the chosen questions, systems and rubric. It is not
             independent certification or a percentage of error-free answers.
           </p>
@@ -339,7 +331,7 @@
           <div>
             <h3>Associate Product Manager · Super Trading App (SuperInvesting)</h3>
             <ul class="points">
-              <li>Proposed replacing up to seven specialist drafts with one writer. Across the shared workspace, blended cost per million tokens fell 84.5% from September to November.</li>
+              <li>Proposed a single writer for research chat and led launch checks for tool selection and source use. <a class="inline-link" href="#ai-cost">See the cost analysis ↓</a></li>
               <li>Built SQL cohort analyses for the Economic Times partnership.</li>
               <li>Redesigned customer support end to end: help centre, screenshot uploads, two-way ticket threads and AI ticket analysis.</li>
               <li>Defined sector-specific requirements for SCOPE, an internal scoring tool.</li>

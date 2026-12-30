@@ -406,3 +406,6 @@ h2.tag { font-size: inherit; }
   .shell { padding-top: clamp(24px, 4.5vh, 48px); }
   #about { scroll-margin-top: 132px; }
 }
+.stats a.stat { color: var(--ink); text-decoration: none; }
+.stats a.stat span { color: var(--soft); }
+.stats a.stat:is(:hover,:focus-visible) strong { color: var(--accent); }

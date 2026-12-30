@@ -101,8 +101,9 @@ test("local navigation timings", async ({ page }, info) => {
 test("phone interactions and cost context", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/#ai-cost");
-  await expect(page.locator("#ai-cost summary")).toContainText("84.5%");
-  await expect(page.locator("#ai-cost summary")).toContainText("92.6%");
+  await expect(page.locator(".stats a[href='#ai-cost']")).toContainText("84.5%");
+  await expect(page.locator("#ai-cost summary")).not.toContainText("84.5%");
+  await expect(page.locator("#ai-cost .story")).toContainText("92.6%");
   await page.goto("/projects/databridge/");
   await page.locator("#advanced summary").first().click();
   await page.locator("#swap").click();
