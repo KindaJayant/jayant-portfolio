@@ -29,3 +29,5 @@ The separate SCORES 2.0 view transcribes NSE member pages for 2516, 397, 2513 an
 ### Size adjustment
 
 At #base, switch between FY26 ombudsman escalations and cases per million reported customers at March 31, 2026. Five banks have matched inputs in this study. Each bank name links to the underlying customer figure. The annual flow divided by a rounded year-end stock is descriptive. HDFC and PNB denominators are lower bounds. Coverage, active status and the count of unique complainants vary or are unknown.
+
+Run `node render.mjs` here after updating the bank snapshot to regenerate the opening comparison. Run `node render.mjs --check` to verify it matches the data.

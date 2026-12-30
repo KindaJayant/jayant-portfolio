@@ -535,6 +535,3 @@ article strong {
 .baseTrack{background:#303642}
 .baseTrack i{display:block;background:var(--ink);height:8px}
 main .panel .caption a {text-decoration: underline; text-underline-offset: 3px;}
-
-.board:has(#ranking:empty) { min-height: 440px; }
-@media(max-width:980px){.board:has(#ranking:empty){min-height:750px}}
