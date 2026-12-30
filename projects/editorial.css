@@ -24,18 +24,18 @@ main .chapter > .lead {
 /* Shared reading grid for the two research studies */
 body,
 body.study {
-  --bg: #0e1015;
-  --surface: #171a21;
-  --line: #30343e;
+  --bg: var(--tone-0e1015, #0e1015);
+  --surface: var(--tone-171a21, #171a21);
+  --line: var(--tone-30343e, #30343e);
   --rule: var(--line);
   --paper: var(--surface);
   --panel: var(--surface);
-  --muted: #adb5c4;
+  --muted: var(--tone-adb5c4, #adb5c4);
   --fog: var(--muted);
-  --sea: #74e2c6;
+  --sea: var(--tone-74e2c6, #74e2c6);
   --accent: var(--sea);
   background: var(--bg);
-  color: #f6f7fa;
+  color: var(--tone-f6f7fa, #f6f7fa);
   width: 100%;
   margin: 0;
   font:
@@ -45,9 +45,9 @@ body.study {
   font-variant-numeric: tabular-nums;
 }
 body.study {
-  --ink: #9dbfff;
+  --ink: var(--tone-9dbfff, #9dbfff);
   --accent: var(--ink);
-  --wash: #1d2b43;
+  --wash: var(--tone-1d2b43, #1d2b43);
 }
 main,
 .mast,
@@ -158,9 +158,9 @@ main .panel,
 main button,
 main select {
   border-radius: 7px;
-  background: #20242d;
-  border: 1px solid #393f4a;
-  color: #edf1f7;
+  background: var(--tone-20242d, #20242d);
+  border: 1px solid var(--tone-393f4a, #393f4a);
+  color: var(--tone-edf1f7, #edf1f7);
   font-size: 15px;
   padding: 10px 12px;
 }
@@ -251,7 +251,7 @@ main :focus-visible {
   font-weight: 500;
 }
 #use button[aria-pressed="true"] {
-  color: #101827;
+  color: var(--tone-101827, #101827);
   background: var(--accent);
   border-color: var(--accent);
 }
@@ -277,11 +277,11 @@ main :focus-visible {
   gap: 8px;
 }
 #ranking > div > div {
-  background: #292e39;
+  background: var(--tone-292e39, #292e39);
 }
 #ranking i {
   height: 9px;
-  background: #758bab;
+  background: var(--tone-758bab, #758bab);
 }
 #ranking.hasTrend > div {
   grid-template-columns: 65px 1fr 48px 28%;
@@ -454,4 +454,17 @@ main .study-feedback h2 {font-size: 1.2rem; margin:0}
 main .study-feedback p {max-width: 70ch; font-size: .96rem; line-height: 1.55}
 main .study-feedback div {display:flex; gap:.6rem 1.5rem; flex-wrap:wrap}
 main .study-feedback a {padding:.55rem 0; text-decoration:underline; text-underline-offset:.25em}
-main .study-feedback p:last-child {font-size:.86rem;color:#b4bfcc}
+main .study-feedback p:last-child {font-size:.86rem;color:var(--tone-b4bfcc, #b4bfcc)}
+
+.robust,.relative-row {margin:1rem 0;padding:16px;border-radius:10px;background:var(--surface);font-variant-numeric:tabular-nums}
+.robust h3 {margin-top:0}
+.robust small,.relative-row small {color:var(--muted);font:inherit;font-size:14px;letter-spacing:normal;text-transform:none}
+.month-strip {display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-bottom:8px}
+.month-strip span {padding:7px 0;text-align:center;background:var(--line);border-radius:4px;font-weight:600;font-size:13px}
+.month-strip .first {background:var(--tone-90e1cb, #90e1cb);color:var(--tone-123329, #123329)}
+.month-strip .last {background:var(--tone-ffcb96, #ffcb96);color:var(--tone-441d09, #441d09)}
+.relative-row {display:grid;grid-template-columns:1fr auto;gap:9px}
+.relative-row small,.diverge {grid-column:1/-1}
+.diverge {position:relative;height:9px;background:var(--line);border-radius:2px}
+.diverge:after {content:"";position:absolute;left:50%;inset-block:-3px;width:1px;background:var(--muted)}
+.diverge i {position:absolute;height:100%;border-radius:2px}

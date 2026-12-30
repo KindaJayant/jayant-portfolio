@@ -1,3 +1,4 @@
+import {report} from './stability.mjs';
 import {ranking} from "./ranking.mjs";
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -88,7 +89,7 @@ function compare() {
         return `<div class="line">${cell(a, b)}<span>${label}</span>${cell(b, a)}</div>`;
       })
       .join("") +
-    `<p class="caption">${a.short} · ${a.reported.length} monthly downtime listings. ${b.short} · ${b.reported.length}. Reporting gaps prevent a fair uptime ranking.</p>`;
+    `<p class="caption">${a.short} · ${a.reported.length} monthly downtime listings. ${b.short} · ${b.reported.length}. Reporting gaps prevent a fair uptime ranking.</p>` + report(a,b,series);
 }
 for (const id of ["a", "b"]) {
   $(id).innerHTML = banks

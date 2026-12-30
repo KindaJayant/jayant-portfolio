@@ -4,15 +4,15 @@
 }
 :root {
   color-scheme: dark;
-  --paper: #101519;
-  --rule: #32393e;
-  --sea: #7de5ce;
-  --peach: #ffab83;
-  --fog: #aebbc3;
+  --paper: var(--tone-101519, #101519);
+  --rule: var(--tone-32393e, #32393e);
+  --sea: var(--tone-7de5ce, #7de5ce);
+  --peach: var(--tone-ffab83, #ffab83);
+  --fog: var(--tone-aebbc3, #aebbc3);
 }
 body {
-  background: #0c1013;
-  color: #f3f0e8;
+  background: var(--tone-0c1013, #0c1013);
+  color: var(--tone-f3f0e8, #f3f0e8);
   margin: auto;
   width: min(1140px, 90%);
   font:
@@ -97,7 +97,7 @@ small {
   color: var(--sea);
 }
 p {
-  color: #c2ccd1;
+  color: var(--tone-c2ccd1, #c2ccd1);
   max-width: 76ch;
 }
 section {
@@ -106,7 +106,7 @@ section {
   margin-top: 24px;
 }
 .panel {
-  background: #151b20;
+  background: var(--tone-151b20, #151b20);
   border: 1px solid var(--rule);
   border-radius: 18px;
   padding: clamp(16px, 3vw, 36px);
@@ -128,8 +128,8 @@ button {
   color: inherit;
   font: inherit;
   font-size: 15px;
-  border: 1px solid #44515a;
-  background: #1c2429;
+  border: 1px solid var(--tone-44515a, #44515a);
+  background: var(--tone-1c2429, #1c2429);
   padding: 12px;
   border-radius: 9px;
   cursor: pointer;
@@ -138,7 +138,7 @@ select,
 input {
   width: 100%;
   margin-top: 6px;
-  color: #faf6ef;
+  color: var(--tone-faf6ef, #faf6ef);
 }
 button:hover,
 button:focus-visible,
@@ -221,7 +221,7 @@ th {
 th {
   position: sticky;
   top: 0;
-  background: #1c2429;
+  background: var(--tone-1c2429, #1c2429);
 }
 #matrix {
   display: grid;
@@ -295,7 +295,7 @@ th {
   padding: 14px 0;
   border-block: 1px solid var(--rule);
   margin: 24px 0;
-  background: #0c1013;
+  background: var(--tone-0c1013, #0c1013);
   z-index: 4;
   position: sticky;
   top: 0;
@@ -452,7 +452,7 @@ th {
 .ledger summary {
   margin:0 90px 0 0;
   font-size:14px;
-  color:#e2e6ed;
+  color:var(--tone-e2e6ed, #e2e6ed);
   padding:11px 0;
   line-height:22px;
 }
@@ -470,11 +470,11 @@ th {
   border:0;
   font-size:14px;
 }
-#savePlan:hover {background:#223333}
+#savePlan:hover {background:var(--tone-223333, #223333)}
 #audit {margin-top:8px}
-#audit :is(td,th):first-child {position:sticky;left:0;background:#1c212a;text-align:left}
+#audit :is(td,th):first-child {position:sticky;left:0;background:var(--tone-1c212a, #1c212a);text-align:left}
 #audit th:first-child {z-index:2}
-#audit th {white-space:normal;min-width:110px;vertical-align:bottom;background:#1c212a}
+#audit th {white-space:normal;min-width:110px;vertical-align:bottom;background:var(--tone-1c212a, #1c212a)}
 .inspectChart {position:relative}
 #point {position:absolute;width:1px;height:1px;clip-path:inset(50%);bottom:0;left:0}
 .inspectChart:has(#point:focus-visible) #wealth {outline:2px solid var(--sea);border-radius:5px}
@@ -483,8 +483,8 @@ th {
   top:0;
   transform:translateX(-50%);
   max-width:82px;
-  background:#e4e8ee;
-  color:#10151b;
+  background:var(--tone-e4e8ee, #e4e8ee);
+  color:var(--tone-10151b, #10151b);
   font-size:12px;
   font-weight:600;
   border-radius:4px;
@@ -492,13 +492,13 @@ th {
   pointer-events:none;
 }
 #pointLabel {display:flex;align-items:center;gap:8px;width:fit-content;font-size:13px}
-#pointLabel:before {content:"";width:24px;border-top:2px dashed #bcc4cd}
+#pointLabel:before {content:"";width:24px;border-top:2px dashed var(--tone-bcc4cd, #bcc4cd)}
 #rateTable :is(th,td):first-child{text-align:left;position:sticky;left:0;background:var(--bg);white-space:normal;min-width:110px}
 #rateRange{max-width:860px;font-size:14px}
 #rateRange>div{display:flex;justify-content:space-between;gap:8px}
-#rateRange .band{position:relative;height:6px;background:#272d36;margin:12px 5px}
+#rateRange .band{position:relative;height:6px;background:var(--tone-272d36, #272d36);margin:12px 5px}
 .band i,.band strong,.band em{position:absolute}
-.band i{height:100%;background:#44877d;border-radius:5px}
+.band i{height:100%;background:var(--tone-44877d, #44877d);border-radius:5px}
 .band strong{width:12px;height:12px;transform:translate(-50%,-3px);background:var(--sea);border-radius:50%}
 .band em{height:16px;top:-5px;border-left:1px solid white}
 #rateRange .band+div{color:var(--fog);margin-bottom:22px;font-size:13px}

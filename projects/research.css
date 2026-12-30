@@ -4,14 +4,14 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #101316;
-  --panel: #181d22;
-  --line: #30373e;
-  --muted: #aeb9c3;
-  --text: #f2f5f6;
-  --ink: #72e3c1;
-  --second: #ffbb75;
-  --wash: #18302d;
+  --bg: var(--tone-101316, #101316);
+  --panel: var(--tone-181d22, #181d22);
+  --line: var(--tone-30373e, #30373e);
+  --muted: var(--tone-aeb9c3, #aeb9c3);
+  --text: var(--tone-f2f5f6, #f2f5f6);
+  --ink: var(--tone-72e3c1, #72e3c1);
+  --second: var(--tone-ffbb75, #ffbb75);
+  --wash: var(--tone-18302d, #18302d);
 }
 body {
   margin: 0;
@@ -27,12 +27,12 @@ body {
   overflow-wrap: anywhere;
 }
 .ai {
-  --ink: #bfabff;
-  --second: #72e3c1;
-  --wash: #2c263e;
-  --panel: #1b1c24;
-  --bg: #121318;
-  --line: #353540;
+  --ink: var(--tone-bfabff, #bfabff);
+  --second: var(--tone-72e3c1, #72e3c1);
+  --wash: var(--tone-2c263e, #2c263e);
+  --panel: var(--tone-1b1c24, #1b1c24);
+  --bg: var(--tone-121318, #121318);
+  --line: var(--tone-353540, #353540);
   background: var(--bg);
 }
 main,
@@ -159,7 +159,7 @@ p {
 #export,
 #note button {
   background: var(--ink);
-  color: #101619;
+  color: var(--tone-101619, #101619);
   border-radius: 9px;
 }
 .art,
@@ -259,7 +259,7 @@ textarea {
   max-width: 100%;
   background: var(--panel);
   color: var(--text);
-  border: 1px solid #48505a;
+  border: 1px solid var(--tone-48505a, #48505a);
   border-radius: 9px;
   padding: 10px 14px;
   min-height: 44px;
@@ -468,7 +468,7 @@ output {
 }
 .tiles i.miss {
   background: transparent;
-  border: 1px solid #7f8090;
+  border: 1px solid var(--tone-7f8090, #7f8090);
 }
 .scores td {
   background: linear-gradient(

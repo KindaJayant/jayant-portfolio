@@ -4,14 +4,14 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #101114;
-  --panel: #191b20;
-  --line: #32343b;
-  --quiet: #afb3c0;
-  --ink: #c4b4ff;
-  --white: #f6f5fb;
-  --green: #76ddbc;
-  --red: #ffa68c;
+  --bg: var(--tone-101114, #101114);
+  --panel: var(--tone-191b20, #191b20);
+  --line: var(--tone-32343b, #32343b);
+  --quiet: var(--tone-afb3c0, #afb3c0);
+  --ink: var(--tone-c4b4ff, #c4b4ff);
+  --white: var(--tone-f6f5fb, #f6f5fb);
+  --green: var(--tone-76ddbc, #76ddbc);
+  --red: var(--tone-ffa68c, #ffa68c);
 }
 body {
   background: var(--bg);
@@ -117,7 +117,7 @@ textarea {
   color: inherit;
   background: var(--panel);
   padding: 10px 15px;
-  border: 1px solid #434650;
+  border: 1px solid var(--tone-434650, #434650);
   border-radius: 8px;
   cursor: pointer;
   min-height: 43px;
@@ -137,7 +137,7 @@ button:hover {
 #approve,
 #export {
   background: var(--ink);
-  color: #1d1633;
+  color: var(--tone-1d1633, #1d1633);
   border-color: transparent;
 }
 #block,
@@ -240,8 +240,8 @@ aside > .row {
   border: none;
 }
 .tabs button[aria-pressed="true"] {
-  background: #34303f;
-  color: #e1d9ff;
+  background: var(--tone-34303f, #34303f);
+  color: var(--tone-e1d9ff, #e1d9ff);
 }
 nav {
   max-height: 590px;
@@ -257,10 +257,10 @@ nav button {
   padding: 14px 19px;
 }
 nav button:hover {
-  background: #23262d;
+  background: var(--tone-23262d, #23262d);
 }
 nav button[aria-current="true"] {
-  background: #2b273a;
+  background: var(--tone-2b273a, #2b273a);
   box-shadow: inset 3px 0 var(--ink);
 }
 nav small {
@@ -277,7 +277,7 @@ article {
   max-width: 48ch;
 }
 .evidence {
-  background: #101216;
+  background: var(--tone-101216, #101216);
   border-left: 2px solid var(--ink);
   padding: 13px 16px;
   border-radius: 0 9px 9px 0;
@@ -285,7 +285,7 @@ article {
 .evidence p,
 .answer p {
   margin-top: 6px;
-  color: #dcdde6;
+  color: var(--tone-dcdde6, #dcdde6);
 }
 .expected {
   margin: 13px 0 22px;
@@ -294,7 +294,7 @@ article {
   color: white;
 }
 .answer {
-  border: 1px solid #3a3e47;
+  border: 1px solid var(--tone-3a3e47, #3a3e47);
   border-radius: 12px;
   padding: 17px;
 }

@@ -267,15 +267,15 @@ footer {
 }
 :root {
   color-scheme: dark;
-  --bg: #0c1118;
-  --paper: #131b25;
-  --ink: #f3f6ff;
-  --dim: #acbdcd;
-  --line: #33404f;
-  --accent: #92ebcf;
-  --on: #10191a;
-  --bad: #ff968f;
-  --good: #92ebcf;
+  --bg: var(--tone-0c1118, #0c1118);
+  --paper: var(--tone-131b25, #131b25);
+  --ink: var(--tone-f3f6ff, #f3f6ff);
+  --dim: var(--tone-acbdcd, #acbdcd);
+  --line: var(--tone-33404f, #33404f);
+  --accent: var(--tone-92ebcf, #92ebcf);
+  --on: var(--tone-10191a, #10191a);
+  --bad: var(--tone-ff968f, #ff968f);
+  --good: var(--tone-92ebcf, #92ebcf);
 }
 section,
 aside,
@@ -311,7 +311,7 @@ td:first-child,
 }
 .db,
 .deploy {
-  color: #ffd184;
+  color: var(--tone-ffd184, #ffd184);
 }
 .rollback,
 .ok {
@@ -336,7 +336,7 @@ td:first-child,
     var(--line) 0 1px,
     transparent 1px 10%
   );
-  border-bottom: 1px solid #23303c;
+  border-bottom: 1px solid var(--tone-23303c, #23303c);
   margin: 0 8px;
 }
 .lane i {

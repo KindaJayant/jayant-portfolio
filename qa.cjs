@@ -20,3 +20,4 @@ for(const id of ["ai-cost","help-support","stock-scoring","evaluation"]){
  assert.ok(target.open)
 }
 console.log("Homepage links, studies, project routes and single résumé passed")
+require("node:child_process").execFileSync(process.execPath,["qa/analytics.mjs"],{stdio:"inherit"});

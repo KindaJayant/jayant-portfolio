@@ -21,3 +21,16 @@ The dashboard uses 30,757 unique within-scheme dated observations over 167 month
 The returns panel solves the dated cash-flow equation using bounded Newton steps with a bisection fallback with actual days / 365. A second calculation discounts the flows back to the first purchase and checks that net present value is within ₹0.001 of zero for every day-five window across nine funds and five horizons. Reference funds are investable proxies with their own fees and NAV calendars. Inflation is a user-selected scenario. Real return = (1 + XIRR) / (1 + inflation) − 1. Windows overlap and the benchmark comparison excludes ties from wins.
 
 Run `node test.mjs` to reproduce the checks.
+
+### How consistent was the difference?
+
+The information ratio compares monthly NAV returns with the selected reference fund. Annualised active return is 12 times the mean monthly difference. Tracking error is the sample standard deviation of those differences times √12. Zero tracking error leaves the ratio undefined. This measures fund behaviour independently of contribution timing. The reference is another fund, not a total-return index.
+
+```mermaid
+flowchart LR
+  NAV[Matched NAV dates] --> R[Monthly returns]
+  R --> D[Fund minus reference]
+  D --> IR[Information ratio]
+  NAV --> C[Dated cash flows]
+  C --> X[Investor XIRR]
+```

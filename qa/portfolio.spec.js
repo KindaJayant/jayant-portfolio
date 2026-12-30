@@ -447,3 +447,12 @@ test("case evidence fits phones and wide monitors", async ({ page }) => {
   }
   await expect(page.locator(".cost-index tbody tr")).toHaveCount(3);
 });
+test("studies inherit the portfolio theme and render comparisons", async ({page}) => {
+  await page.goto("/");
+  await page.locator(".theme-toggle:visible").first().click();
+  for (const [slug,selector,count] of [["sip-calendar",".relative-row",3],["indian-banking-observatory",".month-strip span",12]]) {
+    await page.goto("/projects/"+slug+"/");
+    await expect(page.locator("html")).toHaveCSS("color-scheme","light");
+    await expect(page.locator(selector)).toHaveCount(count);
+  }
+});
