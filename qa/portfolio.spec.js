@@ -16,6 +16,7 @@ for (const width of [320, 390, 430, 768, 1440, 1920, 2560]) {
       "/projects/second-attempt/",
       "/projects/trace-review/",
       "/projects/databridge/",
+      "/projects/databridge/recovery.html",
       "/projects/incident-atlas/",
       "/projects/evalforge/",
     ]) {
@@ -33,7 +34,7 @@ for (const width of [320, 390, 430, 768, 1440, 1920, 2560]) {
                     ? "#queue button"
                     : path.includes("second-attempt")
                       ? "#heat span"
-                      : "table",
+                      : path.endsWith("recovery.html") ? "#chart li" : "table",
           )
           .first(),
       ).toBeVisible();
@@ -62,7 +63,7 @@ test("case anchors, keyboard toggle, theme and single CV", async ({ page }) => {
   );
   await expect(page.locator("#lab,#role,textarea")).toHaveCount(0);
   await page.locator(".more-projects summary").click();
-  await expect(page.locator(".more-projects h3")).toHaveCount(8);
+  await expect(page.locator(".more-projects h3")).toHaveCount(7);
   expect(
     (await page.request.get("/Jayant_Singh_Bisht_Resume.pdf")).status(),
   ).toEqual(200);
@@ -360,7 +361,7 @@ test("research navigation, compact mastheads and monthly trends", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator("#projects > ul > li")).toHaveCount(2);
+  await expect(page.locator("#projects > ul > li")).toHaveCount(3);
   await page.goto("/projects/indian-banking-observatory/");
   await expect(page.locator("#ranking svg")).toHaveCount(9);
   expect((await page.locator(".mast").boundingBox()).height).toBeLessThan(90);
@@ -455,4 +456,14 @@ test("studies inherit the portfolio theme and render comparisons", async ({page}
     await expect(page.locator("html")).toHaveCSS("color-scheme","light");
     await expect(page.locator(selector)).toHaveCount(count);
   }
+});
+test("recovery evidence is visible from the homepage and fails closed", async ({page})=>{
+  await page.goto("/#projects");
+  await page.getByRole("link",{name:"DataBridge",exact:true}).click();
+  await expect(page.locator("#chart li")).toHaveCount(10);
+  await expect(page.locator("#result")).toContainText("one ₹399 credit");
+  await page.route("**/runs.json",r=>r.fulfill({json:[]}));
+  await page.reload();
+  await expect(page.locator("#result")).toContainText("Could not verify");
+  await expect(page.locator("#chart li")).toHaveCount(0);
 });

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What if the bank already paid? · DataBridge</title>
+  <meta name="description" content="Ten local tests of a worker crash after a simulated bank credit, with raw records and reproduction steps.">
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../theme.css">
+  <link rel="stylesheet" href="recovery.css">
+</head>
+<body>
+<header><strong>DataBridge</strong><a href="/#projects">Portfolio</a><a href="https://github.com/KindaJayant/databridge/tree/main/recovery">GitHub ↗</a></header>
+<main id="recovery">
+  <p class="date">Payment recovery &nbsp; / &nbsp; 30 Dec 2026</p>
+  <h1>The bank paid ₹399. The worker crashed. Should we retry?</h1>
+  <p class="intro">The merchant sees a pending payment. The bank has already credited the account. I interrupted a worker at that exact point to test whether a retry would pay the merchant twice.</p>
+  <ol class="sequence">
+    <li><span>01 &nbsp; Inbox</span><strong>100 deliveries</strong>Ten event IDs describe one payment. The queue accepts one job and flags 99 duplicates.</li>
+    <li><span>02 &nbsp; Crash</span><strong>1 credit, no reply</strong>The bank commits ₹399. The worker exits before it marks the job complete. The queue still says “sending”.</li>
+    <li><span>03 &nbsp; Restart</span><strong>₹0 paid again</strong>Two workers restart. One retries after the claim expires. The bank recognises the payment and returns the original receipt.</li>
+  </ol>
+  <h2>What I’d ship</h2>
+  <p>Retry automatically only when the receiving bank guarantees one credit per shop and payment ID. If that guarantee is missing, look up the transfer first. Route an uncertain result to a person. A queue alone cannot resolve a lost acknowledgement.</p>
+  <figure>
+    <figcaption><h2>Time from restart to confirmed recovery</h2>
+      <p id="result" aria-live="polite">Loading the ten local test records…</p>
+    </figcaption>
+    <ol id="chart" aria-label="Recovery time by run, measured from zero"></ol>
+    <p class="caption">The dashed line marks the median. Times include waiting for a 650 ms claim to expire and checking status every 100 ms. They measure this local setup, not a bank’s response time.</p>
+    <a href="runs.json" download>Download all ten runs ↓</a>
+  </figure>
+  <h2>What the test can’t prove</h2>
+  <p>Each run used one synthetic payment, two local HTTP services and fresh SQLite databases. The 100 messages test duplicates, not throughput across 100 customers. A separate request changed the amount and had to be rejected. No real funds or provider accounts were involved.</p>
+  <details><summary>Reproduce the experiment</summary>
+    <p>Use the <a href="https://github.com/KindaJayant/databridge/blob/d49ce69600f291a5d826b7e6c129d1e5db27d785/recovery/test.mjs">version tested here</a> with Node 26.13.0. From the repository root, run <code>npm run test:crash</code> ten times. Each successful run prints one JSON record. Check for exit code 42 on the interrupted worker, two attempts, a replayed receipt and one credit of 39,900 paise.</p>
+  </details>
+  <p class="links"><a href="./">Compare deposits and orders →</a> <a href="./#filings">Check AI claims against filings →</a></p>
+</main>
+<script type="module" src="recovery.mjs"></script>
+</body>
+</html>
