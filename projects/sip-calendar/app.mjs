@@ -258,6 +258,10 @@ try {
   $("lab").hidden = false;
   render();
   $("loading").hidden = true;
+  // The browser tries to resolve these fragments while the explorer is hidden.
+  if (["#growth","#reliability","#pause","#timing","#methods"].includes(location.hash) && scrollY === 0) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
   new ResizeObserver(chart).observe($("plot"));
 } catch (e) {
   $("lab").hidden = true;

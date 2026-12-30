@@ -376,6 +376,7 @@ test("monthly download works before expanding and chart supports keys", async ({
 test("fund scenarios and bank size adjustment",async({page})=>{
   await page.goto("/projects/sip-calendar/#reliability");
   await expect(page.locator("#rateTable tbody tr")).toHaveCount(3);
+  await expect(page.locator("#reliability h2").first()).toBeInViewport();
   const first=page.locator("#rateTable tbody tr").first();
   await expect(first).toContainText("Reference");
   await page.locator("#inflation").selectOption("0");
@@ -397,10 +398,11 @@ test("research accessibility and rendering diagnostics",async({page,browserName}
     await page.locator(selector).first().waitFor();
     await page.addScriptTag({path:require.resolve("axe-core/axe.min.js")});
     const report=await page.evaluate(async()=>{
+      const paints=performance.getEntriesByType("paint").map(x=>[x.name,Math.round(x.startTime)]);
       const {violations}=await window.axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}});
-      return {render:Math.round(performance.now()),violations:violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target)])};
+      return {paints,violations:violations.map(v=>[v.id,v.impact,v.nodes.length,v.nodes.slice(0,3).map(n=>n.target)])};
     });
     console.log("AUDIT",path,JSON.stringify(report));
-    expect(report.violations.filter(v=>v[1]==="critical")).toEqual([]);
+    expect(report.violations.filter(v=>["serious","critical"].includes(v[1]))).toEqual([]);
   }
 });

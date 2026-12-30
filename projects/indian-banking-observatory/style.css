@@ -534,3 +534,4 @@ article strong {
 .baseRow small{grid-column:2/-1;color:var(--muted);font:inherit;font-size:13px;letter-spacing:0;text-transform:none}
 .baseTrack{background:#303642}
 .baseTrack i{display:block;background:var(--ink);height:8px}
+main .panel .caption a {text-decoration: underline; text-underline-offset: 3px;}

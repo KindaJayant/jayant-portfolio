@@ -132,7 +132,7 @@
           </p>
           <p><a href="#work">All studies ↑</a></p>
         </div></details>
-<details class="study" id="help-support"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="16" y="16" width="92" height="30" rx="15"/><rect class="mute" x="30" y="28" width="52" height="6" rx="3"/><rect class="acc" x="52" y="54" width="92" height="30" rx="15"/><circle class="dot" cx="86" cy="69" r="3"/><circle class="dot" cx="98" cy="69" r="3"/><circle class="dot" cx="110" cy="69" r="3"/></svg></div><div><h3>When a reply closed the ticket <span class="arrow" aria-hidden="true">↓</span></h3><p>I redesigned a one-way form so customers could reply, attach screenshots and reopen an unresolved issue.</p><ul class="chips"><li>Support UX</li><li>Operations</li></ul></div></summary><div class="story">
+<details class="study" id="help-support"><summary class="card"><div class="thumb viz" aria-hidden="true"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="tile" x="16" y="16" width="92" height="30" rx="15"/><rect class="mute" x="30" y="28" width="52" height="6" rx="3"/><rect class="acc" x="52" y="54" width="92" height="30" rx="15"/><circle class="dot" cx="86" cy="69" r="3"/><circle class="dot" cx="98" cy="69" r="3"/><circle class="dot" cx="110" cy="69" r="3"/></svg></div><div><h3>When a reply closed the ticket <span class="arrow" aria-hidden="true">↓</span></h3><p>I redesigned a one-way form so customers could reopen their original thread. They initiated 357 of the 389 reopenings I reviewed.</p><ul class="chips"><li>Support UX</li><li>Operations</li></ul></div></summary><div class="story">
           <p>
             <b
               >I designed the customer journey and the support queue for
@@ -182,7 +182,13 @@
             <figcaption>Portfolio import help. The investor can switch languages or open My Tickets from the same screen.</figcaption>
           </figure>
           <h3>Did customers actually use the thread?</h3>
-          <p>I checked who reopened each ticket. Staff can reopen a case before replying, so counting every reopening would overstate customer use. The event history confirmed that customers replied after closure and brought their cases back into the queue.</p>
+          <p>I checked who reopened each ticket. Staff can reopen a case before replying, so counting every reopening would overstate customer use. I grouped reopening events by who triggered them.</p>
+          <figure class="evidence">
+            <figcaption>Ticket history through 28 December 2026</figcaption>
+            <div>Customer-initiated reopenings <strong>357 / 389</strong></div>
+            <i style="width:91.8%" aria-hidden="true"></i>
+            <small>91.8% of reopening events came from customers. A ticket can reopen more than once. This measures use of the reply path, not the proportion of tickets reopened or resolved successfully.</small>
+          </figure>
           <p>The old form had no equivalent action. A before-and-after comparison would make the new workflow look worse simply because it records a problem the old one hid.</p>
           <h3 id="indicator-access">“I can’t see my indicator.” Where did setup fail?</h3>
           <p>A missing chart indicator sounds like one support issue. It leaves the team with three different jobs. The customer may be signed into the wrong account, waiting for access, or struggling to find a script they already have.</p>
@@ -264,7 +270,7 @@
             I held back documents where the date did not establish availability.
           </p>
           <p>
-            I separated two tests. Could the model extract and calculate the right figures? Could it identify the issuer from the figures alone? I checked the same company examples with precise and coarser clues. The numerical checks passed, but the model still identified issuers in both versions.
+            I separated two tests. Could the model extract and calculate the right figures? Could it identify the issuer from the figures alone? I checked the same company examples with precise and coarser clues. The model passed all 20 extraction and arithmetic checks. In 3 of 10 masked identity trials, it correctly named the issuer. The trials reused company examples, so the result describes this pilot only.
           </p>
           <figure class="evidence">
             <figcaption>Decision from the initial masking experiment</figcaption>
