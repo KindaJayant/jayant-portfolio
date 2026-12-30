@@ -82,6 +82,11 @@
             but we were paying for intermediate prose that nobody outside the
             system read.
           </p>
+          <figure class="comparison">
+            <figcaption>One question · Which companies meet my screen?</figcaption>
+            <div class="panes"><section><strong>Earlier workflow</strong><div><span>Specialists</span><b>Up to seven drafts</b></div><div><span>Orchestrator</span><b>Reads and rewrites</b></div><div><span>Customer sees</span><b>One answer</b></div></section><section><strong>October redesign</strong><div><span>Tools</span><b>Return matching records</b></div><div><span>One writer</span><b>Checks the evidence</b></div><div><span>Customer sees</span><b>One answer</b></div></section></div>
+            <small>Simplified workflow. One writer can make several calls. The launch risk was stopping before the evidence was complete.</small>
+          </figure>
           <h3>The first change was smaller than the rebuild</h3>
           <p>
             In September we replaced one specialist with a code-based screener.
@@ -108,12 +113,17 @@
             through to the final answer. I do not have a matched historical
             quality scorecard to publish.
           </p>
-          <figure class="evidence">
-            <figcaption>Shared OpenRouter workspace · September 2026 = 100</figcaption>
-            <div>September baseline <strong>100</strong></div><i class="baseline"></i>
-            <div>November cost per million tokens <strong>15.5</strong></div><i class="rate"></i>
-            <div>November spend <strong>7.4</strong></div><i class="spend"></i>
-            <small>Each measure starts at its own September value. Dividing 7.4 by 15.5 puts November token volume at roughly 48% of September’s. Both inputs are rounded.</small>
+          <figure class="comparison">
+            <figcaption>Shared OpenRouter workspace · 2026</figcaption>
+            <table class="cost-index">
+              <thead><tr><th scope="col">Index</th><th scope="col">Sep</th><th scope="col">Nov</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Spend</th><td>100</td><td>7.4</td><td>−92.6%</td></tr>
+                <tr><th scope="row">Cost per million tokens</th><td>100</td><td>15.5</td><td>−84.5%</td></tr>
+                <tr><th scope="row">Token volume</th><td>100</td><td>≈48</td><td>≈−52%</td></tr>
+              </tbody>
+            </table>
+            <small>Each row starts at 100 in September. I estimated the volume index from the rounded figures above by dividing 7.4 by 15.5 and multiplying by 100.</small>
           </figure>
           <h3>What changed in AI spending</h3>
           <p>
@@ -157,10 +167,10 @@
             we would have built a chat interface on top of the same broken
             process.
           </p>
-          <figure class="evidence">
-            <figcaption>What happens after an agent replies?</figcaption>
-            <dl><dt>Before</dt><dd>Agent resolves the ticket. A customer with the same issue has to start again.</dd>
-            <dt>After</dt><dd>A customer replies in the closed thread. The issue returns to the queue with the original screenshots.</dd></dl>
+          <figure class="comparison">
+            <figcaption>A customer still sees the wrong share count</figcaption>
+            <div class="panes"><section><strong>Old form</strong><div><span>Agent responds</span><b>Marked resolved</b></div><div><span>Customer still needs help</span><b>Submit another form</b></div><div><span>Queue</span><b>A separate ticket</b></div></section><section><strong>Threaded support</strong><div><span>Agent responds</span><b>Reply in the thread</b></div><div><span>Customer replies after closure</span><b>Original case reopens</b></div><div><span>Queue</span><b>History and screenshot intact</b></div></section></div>
+            <small>Reconstructed example. The important signal is a customer returning to a case that staff considered closed.</small>
           </figure>
           <h3>Two sides of the workflow</h3>
           <p>
@@ -191,8 +201,8 @@
             <small>91.8% of reopening events came from customers. A ticket can reopen more than once. This measures use of the reply path, not the proportion of tickets reopened or resolved successfully.</small>
           </figure>
           <p>The old form had no equivalent action. A before-and-after comparison would make the new workflow look worse simply because it records a problem the old one hid.</p>
-          <h3 id="indicator-access">“I can’t see my indicator.” Where did setup fail?</h3>
-          <p>A missing chart indicator sounds like one support issue. It leaves the team with three different jobs. The customer may be signed into the wrong account, waiting for access, or struggling to find a script they already have.</p>
+          <h3 id="indicator-access">Why can’t customers find their indicator?</h3>
+          <p>Customers reported that their indicator was missing. That symptom alone doesn’t tell support what to fix. The customer may be signed into the wrong account, waiting for access, or struggling to find a script they already have.</p>
           <p><a href="https://www.tradingview.com/support/solutions/43000653372-why-i-do-not-have-an-invite-only-scripts-tab-in-my-indicators-library/">TradingView’s documentation</a> explains why a generic walkthrough can fail. The invite-only tab appears after the account receives access to a script. Seeing the tab still doesn’t prove the requested script is available.</p>
           <figure class="evidence">
             <figcaption>Proposed setup check for first-time users</figcaption>
@@ -231,11 +241,10 @@
             treatment for the same leverage ratio. The design separates model
             judgements from the code that applies weights and caps.
           </p>
-          <figure class="evidence">
-            <figcaption>Proposed score reuse rules · example</figcaption>
-            <dl><dt>Reuse</dt><dd>Same evidence, criteria, model and prompt version. Keep the saved ratings.</dd>
-            <dt>Reassess</dt><dd>An auditor resigns. Recheck governance even if the balance sheet is unchanged.</dd>
-            <dt>Exclude</dt><dd>The resignation became public after the historical cutoff. Keep it out of that backtest.</dd></dl>
+          <figure class="comparison">
+            <figcaption>Would you reuse yesterday’s score?</figcaption>
+            <div class="panes"><section><strong>Statement date alone</strong><div><span>Financials</span><b>Unchanged</b></div><div><span>Auditor resignation</span><b>Missed by the rule</b></div><div><span>Decision</span><b>Reuse saved score</b></div></section><section><strong>Proposed evidence check</strong><div><span>Financials</span><b>Unchanged</b></div><div><span>New public disclosure</span><b>Auditor resigned</b></div><div><span>Decision</span><b>Reassess governance</b></div></section></div>
+            <small>Hypothetical example. A historical run must exclude a resignation announced after its cutoff. Reuse also depends on the model, prompt and criteria staying the same.</small>
           </figure>
           <h3>Where repeatability ends</h3>
           <p>
@@ -313,15 +322,14 @@
             report looked complete even with the wrong company in the evidence.
             This example comes from my demo, not the published benchmark.
           </p>
-          <figure class="evidence">
-            <figcaption>Regression test · personal research demo</figcaption>
-            <dl><dt>Requested</dt><dd>Reliance Industries</dd><dt>Retrieved</dt><dd>Reliance Power</dd>
-            <dt>Decision</dt><dd>Block the report. Retrieve evidence for the requested issuer or return an explicit error.</dd></dl>
+          <figure class="comparison">
+            <figcaption>Two reports pass the same format check</figcaption>
+            <div class="panes"><section><strong>Control</strong><div><span>Requested</span><b>Reliance Industries</b></div><div><span>Report issuer</span><b>Reliance Industries</b></div><div><span>Sections</span><b>6 of 6</b></div><div><span>Result</span><b>Accept</b></div></section><section><strong>Wrong issuer</strong><div><span>Requested</span><b>Reliance Industries</b></div><div><span>Report issuer</span><b>Reliance Power</b></div><div><span>Sections</span><b>6 of 6</b></div><div><span>Result</span><b>Block</b></div></section></div>
+            <small>ResearchAgent test fixtures · <a href="https://github.com/KindaJayant/analyst-project/blob/58bdbc189a9246b4520e9c3eb9babd7e5e1b8444/evidence.test.mjs">Inspect the regression test ↗</a></small>
           </figure>
-          <h3>How to block a wrong-company answer</h3>
+          <h3>What the check still misses</h3>
           <p>
-            Resolve the company first. Reject evidence for a different
-            identifier. Require the fiscal period, units and source for each
+            My demo checks the quote symbol and the report’s company name. An unrelated news story can still slip through under a correct heading. I would require the fiscal period, units and source for each
             reported value. If a required fact remains unavailable, identify the
             gap and suppress the conclusion. A second language model should not
             be the sole check for an exact identifier.
